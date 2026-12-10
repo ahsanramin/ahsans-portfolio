@@ -90,7 +90,7 @@ function ImageUploadField({ name, label, initial }: { name: string; label: strin
       <input type="hidden" name={name} value={url} />
       {url && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="Uploaded preview" className="mb-3 h-36 w-full rounded-xl object-cover" />
+        <img src={url} alt="Uploaded preview" className="mb-3 h-40 w-full rounded-2xl border border-emerald-500/30 object-cover shadow-premium" />
       )}
       <div className="flex flex-wrap items-center gap-2">
         <label className={`btn-ghost cursor-pointer !px-4 !py-2 text-sm ${busy ? "pointer-events-none opacity-60" : ""}`}>
@@ -121,7 +121,16 @@ export default function DashboardPage() {
   }, [router]);
   useEffect(() => { void load(); }, [load]);
 
-  if (!data) return <section className="mx-auto max-w-7xl px-4 py-20 text-center"><p className="text-lg font-semibold">Loading dashboard...</p></section>;
+  if (!data) return (
+    <section className="mx-auto max-w-3xl px-4 py-16">
+      <div className="dash-loading">
+        <span className="dash-spinner" />
+        <p className="dossier-label">INDEX // CONTROL ROOM</p>
+        <p className="font-display text-2xl font-extrabold">Loading your <span className="gold-text">premium dashboard...</span></p>
+        <p className="text-white/80">Verifying your session and role access.</p>
+      </div>
+    </section>
+  );
 
   const role: Role = data.me.role;
   const canEdit = role === "admin" || role === "editor";
@@ -147,14 +156,14 @@ export default function DashboardPage() {
     return (
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-extrabold">{TITLES[name]}</h2>
+          <div><p className="dossier-label">CONTROL ROOM // {TITLES[name].toUpperCase()}</p><h2 className="mt-1 text-3xl font-extrabold">{TITLES[name]} <span className="chip align-middle">{items.length}</span></h2></div>
           {canEdit && <button className="btn-primary !py-2" onClick={() => { setCreating(true); setEditing(null); }}>+ Add New</button>}
         </div>
         {!canEdit && <p className="mt-3 rounded-xl bg-amber-50 p-3 font-medium text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">You have member (read-only) access. Ask the admin for editor access to make changes.</p>}
         {formItem && canEdit && (
           <form
             key={creating ? "new" : String(formItem.id)}
-            className="card mt-6 grid gap-4 p-6"
+            className="card dash-panel mt-6 grid gap-4"
             onSubmit={(e) => {
               e.preventDefault();
               const values = Object.fromEntries(new FormData(e.currentTarget).entries());
@@ -186,9 +195,9 @@ export default function DashboardPage() {
           </form>
         )}
         <div className="mt-6 grid gap-4">
-          {items.length === 0 && <p className="card p-6 text-center">Nothing here yet.{canEdit ? " Click “Add New” to create the first one." : ""}</p>}
+          {items.length === 0 && <div className="dash-empty"><p className="text-4xl">✨</p><p className="mt-2 font-display text-xl font-extrabold">Nothing here yet</p><p className="mt-1 opacity-80">{canEdit ? "Click “Add New” to create the first one." : "New content will appear here."}</p></div>}
           {items.map((item) => (
-            <div key={item.id} className="card flex flex-wrap items-center justify-between gap-3 p-5">
+            <div key={item.id} className="card dash-row flex flex-wrap items-center justify-between gap-3 p-5">
               <div>
                 <p className="font-bold">{itemTitle(item)}</p>
                 <p className="text-sm text-slate-500">{String(item.category || item.organization || item.role || item.date || item.level || "")}</p>
@@ -210,45 +219,53 @@ export default function DashboardPage() {
   };
 
   return (
-    <section className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:grid-cols-[260px_1fr] md:px-8">
-      <aside className="card h-fit p-5">
-        <div className="flex items-center gap-3">
+    <section className="dash-shell mx-auto grid max-w-7xl gap-6 px-4 py-10 md:grid-cols-[280px_1fr] md:px-8">
+      <aside className="card dash-sidebar h-fit p-5">
+        <div className="dash-profile"><p className="dossier-label mb-3">INDEX // CONTROL ROOM</p><div className="flex items-center gap-3">
           {data.me.image
             // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={data.me.image} alt={data.me.name} className="h-12 w-12 rounded-full object-cover" />
-            : <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald2 text-lg font-extrabold text-white">{data.me.name.charAt(0)}</span>}
+            ? <img src={data.me.image} alt={data.me.name} className="dash-avatar h-14 w-14 rounded-full object-cover" />
+            : <span className="dash-avatar flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-gold text-xl font-extrabold text-white">{data.me.name.charAt(0)}</span>}
           <div>
             <p className="font-bold leading-tight">{data.me.name}</p>
-            <p className="text-sm text-slate-500">{data.me.email}</p>
-            <span className="chip mt-1 capitalize">{role}</span>
+            <p className="break-all text-sm text-emerald-100/85">{data.me.email}</p>
+            <span className="chip mt-1.5 capitalize">● {role} access</span>
           </div>
-        </div>
-        <nav className="mt-6 grid gap-1.5">
+        </div></div>
+        <nav className="dash-nav-scroll mt-2 grid gap-1.5">
           {tabs.map((t) => (
             <button key={t.key} onClick={() => { setTab(t.key); setEditing(null); setCreating(false); }}
-              className={`rounded-xl px-4 py-2.5 text-left font-semibold transition ${tab === t.key ? "bg-emerald2 text-white" : "hover:bg-emerald2/10"}`}>{t.label}</button>
+              className={`dash-nav-btn ${tab === t.key ? "active" : ""}`}>{t.label}</button>
           ))}
         </nav>
         <button className="btn-ghost mt-6 w-full !py-2" onClick={async () => { await signOut(); router.push("/login"); router.refresh(); }}>Sign Out</button>
       </aside>
 
       <div>
-        {notice && <p className="mb-4 rounded-xl bg-emerald-50 p-3 font-medium text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">✅ {notice}</p>}
-        {error && <p className="mb-4 rounded-xl bg-red-50 p-3 font-medium text-red-700 dark:bg-red-500/10 dark:text-red-300">❌ {error}</p>}
+        {notice && <p className="dash-alert dash-alert-ok mb-4">✅ {notice}</p>}
+        {error && <p className="dash-alert dash-alert-err mb-4">❌ {error}</p>}
 
         {tab === "overview" && (
           <div>
-            <h2 className="text-2xl font-extrabold">Welcome, {data.me.name.split(" ")[0]} 👋</h2>
-            <p className="mt-1 text-slate-600 dark:text-slate-300">Role: <b className="capitalize">{role}</b>
+            <div className="dash-hero">
+              <p className="dossier-label">THE BUILDER // DASHBOARD</p>
+              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Welcome, <span className="gold-text">{data.me.name.split(" ")[0]}</span> 👋</h2>
+              <p className="mt-2 max-w-2xl leading-relaxed text-white/85">Role: <b className="capitalize text-emerald-300">{role}</b>
               {role === "admin" && " — full access: add, edit, delete everything, manage users and settings."}
               {role === "editor" && " — you can add and edit content (deleting and user management are admin-only)."}
               {role === "member" && " — read-only access to the dashboard."}
-            </p>
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <span className="eyebrow"><span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />System online</span>
+                <span className="chip">Next.js · MongoDB · Better Auth</span>
+              </div>
+            </div>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {Object.entries(data.stats).map(([key, value]) => (
-                <div key={key} className="card p-6 text-center">
-                  <p className="text-3xl font-extrabold text-emerald2">{value}</p>
-                  <p className="mt-1 font-medium capitalize">{key}</p>
+                <div key={key} className="card dash-stat p-6">
+                  <span className="dash-stat-icon">{({projects:"🚀",skills:"⚡",services:"🧩",testimonials:"⭐",posts:"📝",experience:"🎓",process:"🧭",messages:"✉️",unread:"🔔",users:"👥"} as Record<string,string>)[key] || "◆"}</span>
+                  <p className="dash-stat-num mt-4">{value}</p>
+                  <p className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.2em] opacity-75">{key}</p>
                 </div>
               ))}
             </div>
@@ -259,11 +276,11 @@ export default function DashboardPage() {
 
         {tab === "messages" && (
           <div>
-            <h2 className="text-2xl font-extrabold">Messages Inbox</h2>
+            <div><p className="dossier-label">COMMUNICATIONS DOSSIER</p><h2 className="mt-1 text-3xl font-extrabold">Messages <span className="gold-text">Inbox</span></h2></div>
             <div className="mt-6 grid gap-4">
-              {data.messages.length === 0 && <p className="card p-6 text-center">No messages yet. Contact-form submissions will appear here.</p>}
+              {data.messages.length === 0 && <div className="dash-empty"><p className="text-4xl">✉️</p><p className="mt-2 font-display text-xl font-extrabold">No messages yet</p><p className="mt-1 opacity-80">Contact-form submissions will appear here.</p></div>}
               {data.messages.map((m) => (
-                <div key={m.id} className={`card p-5 ${m.read ? "opacity-75" : "border-l-4 !border-l-emerald2"}`}>
+                <div key={m.id} className={`card dash-row p-5 ${m.read ? "opacity-75" : "border-l-4 !border-l-emerald-500"}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="font-bold">{m.subject} {!m.read && <span className="chip">New</span>}</p>
@@ -284,8 +301,8 @@ export default function DashboardPage() {
 
         {tab === "users" && role === "admin" && (
           <div>
-            <h2 className="text-2xl font-extrabold">Users & Roles</h2>
-            <form className="card mt-6 grid gap-4 p-6 md:grid-cols-2" onSubmit={(e) => {
+            <div><p className="dossier-label">ACCESS CONTROL // ROLES</p><h2 className="mt-1 text-3xl font-extrabold">Users & <span className="gold-text">Roles</span></h2></div>
+            <form className="card dash-panel mt-6 grid gap-4 md:grid-cols-2" onSubmit={(e) => {
               e.preventDefault();
               const values = Object.fromEntries(new FormData(e.currentTarget).entries());
               void run(() => api("/api/users", "POST", values), "User created.");
@@ -306,7 +323,7 @@ export default function DashboardPage() {
             </form>
             <div className="mt-6 grid gap-4">
               {data.users.map((u) => (
-                <div key={u.id} className="card flex flex-wrap items-center justify-between gap-3 p-5">
+                <div key={u.id} className="card dash-row flex flex-wrap items-center justify-between gap-3 p-5">
                   <div><p className="font-bold">{u.name}</p><p className="text-sm text-slate-500">{u.email}</p></div>
                   <div className="flex items-center gap-2">
                     <select className="input !w-auto !py-2 capitalize" value={u.role} disabled={u.id === data.me.id}
@@ -325,8 +342,8 @@ export default function DashboardPage() {
 
         {tab === "settings" && role === "admin" && (
           <div>
-            <h2 className="text-2xl font-extrabold">Profile & Site Settings</h2>
-            <form className="card mt-6 grid gap-4 p-6 md:grid-cols-2" onSubmit={(e) => {
+            <div><p className="dossier-label">DOSSIER // SITE IDENTITY</p><h2 className="mt-1 text-3xl font-extrabold">Profile & <span className="gold-text">Site Settings</span></h2></div>
+            <form className="card dash-panel mt-6 grid gap-4 md:grid-cols-2" onSubmit={(e) => {
               e.preventDefault();
               const values = Object.fromEntries(new FormData(e.currentTarget).entries());
               void run(() => api("/api/settings", "PUT", values), "Settings saved. The public site is updated.");
