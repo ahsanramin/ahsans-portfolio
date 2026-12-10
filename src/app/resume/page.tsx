@@ -47,7 +47,7 @@ export default async function ResumePage() {
     getSettings(), getCollection("projects"), getCollection("skills"), getCollection("services"),
   ]);
   const projectList = (projects.length ? projects : fallbackProjects)
-    .slice().sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+    .slice().sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99)).slice(0, 7);
   const skillGroups = skills.length
     ? Array.from(new Set(skills.map((x) => String(x.category || "Skills")))).map((g) => [
         g, skills.filter((x) => String(x.category || "Skills") === g).map((x) => String(x.name)).join(", "),
@@ -117,7 +117,7 @@ export default async function ResumePage() {
               <div className="mt-6 grid gap-4">
                 {[
                   ["Main Founder & Developer — Netrokona Collectorate School Website", "Designed, built and deployed the school's live full-stack web application: online admission with document uploads, notices, teachers, gallery, events, reviews, Google sign-in and a role-based admin dashboard used by the school.", "Live · Next.js · Express · MongoDB"],
-                  ["Full-Stack Project Developer", "Built and deployed complete client + server systems — school platforms, a legal services app, a doctor booking system, and this portfolio with its own role-based dashboard, image upload and contact inbox.", "7 real projects · Vercel"],
+                  ["Full-Stack Project Developer", "Built and deployed complete client + server systems — school platforms, a legal services app, a doctor booking system, and this portfolio with its own role-based dashboard, image upload and contact inbox.", "28 real projects · Vercel"],
                   ["Programming Hero — Complete Web Development Course (Batch 13)", "Certificate of Completion with Excellence. HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB.", "Certified · Excellence"],
                   ["Class 9 — Netrokona Collectorate School", "Student at Netrokona Collectorate School, Netrokona, Bangladesh, building real production software alongside studies.", "Netrokona, Bangladesh"],
                 ].map(([title, body, tag]) => (

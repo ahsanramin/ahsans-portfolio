@@ -124,8 +124,7 @@ export default async function HomePage() {
     getCollection("testimonials"), getCollection("posts"), getCollection("experience"), getCollection("process"),
   ]);
   const byOrder = [...projects].sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
-  const featured = byOrder.filter((p) => p.tier === "featured" || p.featured === "yes");
-  const featuredList = featured.length ? featured : byOrder.slice(0, 3);
+  const featuredList = byOrder.slice(0, 6);
   const more = byOrder.filter((p) => !featuredList.includes(p));
   const skillGroups = Array.from(new Set(skills.map((x) => String(x.category || "Skills"))));
   const firstName = s.name.split(" ")[0].toUpperCase();
