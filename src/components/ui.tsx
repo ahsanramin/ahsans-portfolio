@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Item, Settings } from "@/lib/types";
 import { useSession } from "@/lib/auth-client";
+import { projectCopy } from "@/lib/project-copy";
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
@@ -109,6 +110,7 @@ export function Footer({ settings }: { settings: Settings }) {
 
 export function ProjectCard({ project }: { project: Item }) {
   const tech = String(project.tech || "").split(",").map((t) => t.trim()).filter(Boolean);
+  const copy = projectCopy(project);
   return (
     <article className="card flex flex-col overflow-hidden">
       <div className="project-media">
@@ -118,14 +120,14 @@ export function ProjectCard({ project }: { project: Item }) {
       ) : (
         <div className="premium-bg flex h-52 items-center justify-center px-6 text-center text-3xl font-extrabold text-white"><span className="gold-text">{String(project.title)}</span></div>
       )}
-      <span className="chip absolute left-4 top-4 z-[1] !bg-[#04101f]/70 !text-emerald-300 backdrop-blur">{String(project.category || "Project")}</span>
+      <span className="chip absolute left-4 top-4 z-[1] !bg-[#04101f]/70 !text-emerald-300 backdrop-blur">{copy.kind} · {String(project.category || "Project")}</span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
         <h3 className="text-[1.35rem] font-extrabold leading-snug">{String(project.title)}</h3>
-        <p className="text-slate-600 dark:text-slate-300">{String(project.description)}</p>
-        {project.features ? (
+        <p className="leading-relaxed text-slate-600 dark:text-slate-300">{copy.description}</p>
+        {copy.features.length ? (
           <ul className="flex-1 space-y-1.5 text-sm">
-            {String(project.features).split(",").map((f) => f.trim()).filter(Boolean).slice(0, 5).map((f) => (
+            {copy.features.map((f) => (
               <li key={f} className="flex gap-2"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-gold text-[11px] font-extrabold text-white">✓</span>{f}</li>
             ))}
           </ul>
@@ -134,7 +136,7 @@ export function ProjectCard({ project }: { project: Item }) {
         <div className="flex flex-wrap gap-2 pt-2">
           <Link href={`/projects/${project.id}`} className="btn-primary !px-4 !py-2 text-sm">Details</Link>
           {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Live Site ↗</a> : null}
-          {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">GitHub ↗</a> : null}
+          {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Code ↗</a> : null}
         </div>
       </div>
     </article>

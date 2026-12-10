@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCollection, getSettings } from "@/lib/api";
 import { ContactForm } from "@/components/ui";
 import type { Item } from "@/lib/types";
+import { projectCopy } from "@/lib/project-copy";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,7 @@ const faqs = [
 
 function FeaturedProject({ project, flip }: { project: Item; flip: boolean }) {
   const tech = bullets(project.tech);
+  const copy = projectCopy(project);
   return (
     <article className="card grid overflow-hidden lg:grid-cols-2">
       <div className={`project-media min-h-72 ${flip ? "lg:order-2" : ""}`}>
@@ -47,16 +49,16 @@ function FeaturedProject({ project, flip }: { project: Item; flip: boolean }) {
         ) : (
           <div className="premium-bg flex h-full min-h-72 items-center justify-center px-8 text-center text-4xl font-extrabold text-white"><span className="gold-text">{String(project.title)}</span></div>
         )}
-        <span className="chip absolute left-4 top-4 z-[1] !bg-[#04101f]/75 !text-emerald-300 backdrop-blur">{String(project.category || "Featured")}</span>
+        <span className="chip absolute left-4 top-4 z-[1] !bg-[#04101f]/75 !text-emerald-300 backdrop-blur">{copy.kind} · {String(project.category || "Featured")}</span>
       </div>
       <div className="flex flex-col gap-4 p-7 md:p-10">
         <p className="font-mono text-xs font-bold tracking-[0.25em] text-emerald2">FEATURED PROJECT</p>
         <h3 className="text-3xl font-extrabold leading-tight">{String(project.title)}</h3>
-        <p className="leading-relaxed text-slate-600 dark:text-slate-300">{String(project.description)}</p>
+        <p className="leading-relaxed text-slate-600 dark:text-slate-300">{copy.description}</p>
         {project.problem ? <p className="text-sm leading-relaxed"><b className="text-emerald2">Problem:</b> {String(project.problem)}</p> : null}
-        {project.features ? (
+        {copy.features.length ? (
           <ul className="grid gap-2 text-sm sm:grid-cols-2">
-            {bullets(project.features).slice(0, 6).map((f) => (
+            {copy.features.map((f) => (
               <li key={f} className="flex gap-2"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-gold text-[11px] font-extrabold text-white">✓</span>{f}</li>
             ))}
           </ul>
@@ -74,6 +76,7 @@ function FeaturedProject({ project, flip }: { project: Item; flip: boolean }) {
 }
 
 function CompactProject({ project }: { project: Item }) {
+  const copy = projectCopy(project);
   return (
     <article className="card flex flex-col overflow-hidden">
       <div className="project-media">
@@ -83,15 +86,21 @@ function CompactProject({ project }: { project: Item }) {
         ) : (
           <div className="premium-bg flex h-40 items-center justify-center px-6 text-center text-2xl font-extrabold text-white"><span className="gold-text">{String(project.title)}</span></div>
         )}
-        <span className="chip absolute left-3 top-3 z-[1] !bg-[#04101f]/75 !text-emerald-300 backdrop-blur">{String(project.category || "Project")}</span>
+        <span className="chip absolute left-3 top-3 z-[1] !bg-[#04101f]/75 !text-emerald-300 backdrop-blur">{copy.kind} · {String(project.category || "Project")}</span>
       </div>
       <div className="flex flex-1 flex-col gap-2.5 p-5">
         <h3 className="text-lg font-extrabold leading-snug">{String(project.title)}</h3>
-        <p className="line-clamp-3 flex-1 text-sm text-slate-600 dark:text-slate-300">{String(project.description)}</p>
-        <div className="flex flex-wrap gap-1.5">{bullets(project.tech).slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}</div>
-        <div className="flex gap-2 pt-1">
+        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{copy.description}</p>
+        <ul className="flex-1 space-y-1.5 text-sm">
+          {copy.features.map((f) => (
+            <li key={f} className="flex gap-2"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-gold text-[11px] font-extrabold text-white">✓</span>{f}</li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-1.5">{bullets(project.tech).slice(0, 5).map((t) => <span key={t} className="chip">{t}</span>)}</div>
+        <div className="flex flex-wrap gap-2 pt-1">
           <Link href={`/projects/${project.id}`} className="btn-primary !px-4 !py-2 text-sm">Details</Link>
           {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Live ↗</a> : null}
+          {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Code ↗</a> : null}
         </div>
       </div>
     </article>
@@ -130,14 +139,16 @@ export default async function HomePage() {
           <div>
             <p className="dossier-label rise">INDEX // RECORD ACTIVE</p>
             {s.availabilityEnabled !== "no" && <span className="eyebrow rise mt-4"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> {s.availability}</span>}
-            <p className="rise rise-1 mt-7 font-mono text-sm font-bold tracking-[0.3em] text-emerald-300">HEY, I&apos;M</p>
+            <p className="rise rise-1 mt-7 text-2xl font-bold text-white/90">Hello, I&apos;m</p>
             <h1 className="rise rise-1 mt-2 text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.4rem]">
               <span className="gold-text">{s.name}</span>
             </h1>
-            <p className="rise rise-2 mt-5 font-mono text-lg font-extrabold tracking-wide md:text-2xl">FULL STACK DEVELOPER <span className="text-gold">//</span> NEXT.JS · NODE · MONGODB</p>
+            <p className="rise rise-2 mt-5 font-mono text-lg font-extrabold tracking-wide md:text-2xl"><span className="text-gold">&lt;/&gt;</span> Full-Stack Developer <span className="text-gold">//</span> NEXT.JS · NODE · MONGODB</p>
+            <p className="rise rise-2 mt-2 font-mono text-sm font-bold tracking-[0.2em] text-emerald-300">MongoDB • React • Next.js • Node.js</p>
             <p className="rise rise-2 mt-3 text-xl font-bold text-white/90">{s.headline}</p>
             <blockquote className="rise rise-2 mt-4 max-w-2xl border-l-2 border-gold pl-4 italic text-white/85">“I build complete web systems — premium interfaces, secure dashboards and clean APIs — with structured logic and polished design.”</blockquote>
-            <p className="rise rise-2 mt-4 max-w-2xl text-lg leading-relaxed text-white/85">{s.tagline}</p>
+            <p className="rise rise-2 mt-4 max-w-2xl text-lg leading-relaxed text-white/85">I am a passionate full-stack developer working with Next.js, React, Node.js, Express.js and MongoDB. I build fast, premium web applications with clean code and thoughtful UX — turning ideas into real, shipped products.</p>
+            <p className="rise rise-2 mt-2 max-w-2xl text-white/75">{s.tagline}</p>
             <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
               <Link href="#contact" className="btn-primary">Let&apos;s Collaborate →</Link>
               <Link href="#projects" className="btn-ghost !border-white/40 text-white">Explore Selected Works</Link>
@@ -186,13 +197,19 @@ export default async function HomePage() {
         <Title pre="Dossier &" gold="Background" />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
           <div className="card dossier-card p-7 md:p-10">
-            <p className="dossier-label">Professional Narrative</p><h3 className="mt-2 text-2xl font-extrabold">Who am I?</h3>
+            <p className="dossier-label">Professional Narrative</p>
+            <h3 className="mt-2 text-3xl font-extrabold leading-tight">Product-minded full-stack developer building <span className="gold-text">premium, readable</span> web systems.</h3>
             <p className="mt-4 text-lg leading-relaxed">{s.about}</p>
-            <h3 className="mt-8 text-2xl font-extrabold">What I do?</h3>
-            <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
               I build complete products end to end — premium frontend, secure backend APIs, MongoDB data,
               authentication with roles, admin dashboards and deployment — so a client gets one working
-              system, not disconnected pieces.
+              system, not disconnected pieces. Clear hierarchy, responsive layouts and motion that helps
+              the interface feel alive, never noisy.
+            </p>
+            <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">
+              From typography and spacing to database structure and server-side role checks, I care about
+              the details behind the visuals — so every page reads well at a glance and still feels
+              premium up close, on phone and desktop, in dark and light mode.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {["Full-Stack Development", "Next.js", "UI/UX Design", "Performance Optimisation", "Class 9 · Netrokona Collectorate School", "Main Founder & Developer — School Website", "Programming Hero Batch 13 — Excellence"].map((b) => <span key={b} className="chip">{b}</span>)}
@@ -201,7 +218,14 @@ export default async function HomePage() {
           <div className="grid gap-6">
             <div className="card p-6">
               <p className="text-3xl">📍</p><h3 className="mt-2 text-lg font-extrabold">Location</h3>
-              <div className="mt-2"><p className="fact-row"><b>Location</b><span>{s.location}</span></p><p className="fact-row"><b>Education</b><span>Class 9 · Netrokona Collectorate School</span></p><p className="fact-row"><b>Certificate</b><span>Programming Hero · Batch 13</span></p><p className="fact-row"><b>Projects</b><span>{projects.length} real projects</span></p></div>
+              <p className="mt-1 font-semibold">{s.location}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">Working remotely with clients everywhere.</p>
+              <div className="mt-2"><p className="fact-row"><b>Education</b><span>Class 9 · Netrokona Collectorate School</span></p><p className="fact-row"><b>Certificate</b><span>Programming Hero · Batch 13</span></p><p className="fact-row"><b>Projects</b><span>{projects.length} real projects</span></p></div>
+            </div>
+            <div className="card p-6">
+              <p className="text-3xl">🟢</p><h3 className="mt-2 text-lg font-extrabold">Available</h3>
+              <p className="mt-1 font-semibold text-emerald2">{s.availability}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">Open to freelance projects and new opportunities — websites, dashboards, booking systems and APIs.</p>
             </div>
             <div className="card p-6">
               <p className="text-3xl">🎓</p><h3 className="mt-2 text-lg font-extrabold">Education</h3>
@@ -424,19 +448,20 @@ router.post("/projects",
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 md:px-8">
         <Kicker>[ SECURE CORRESPONDENCE registry ]</Kicker>
         <Title pre="Communications" gold="Dossier" />
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Have a project in mind? Let&apos;s connect and discuss how I can help bring your idea to life.</p>
+        <h3 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight">A focused space to discuss your <span className="gold-text">project, idea, or opportunity.</span></h3>
+        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Have a project in mind, a role to discuss, or an idea worth building? Reach out and let&apos;s talk.</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
           <div className="card p-7 md:p-8">
             <h3 className="text-2xl font-extrabold">Get in touch today</h3>
             <p className="mt-2 text-slate-600 dark:text-slate-300">I&apos;m open to discussing new projects, creative ideas and opportunities to build premium web products.</p>
             {s.availabilityEnabled !== "no" && <p className="mt-2 font-semibold text-emerald2">● {s.availability}</p>}
             <div className="mt-5 grid gap-3">
-              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ Email Coordinate · {s.email}</a>
+              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ Email · Email Coordinate · {s.email}</a>
               <a href={`tel:+88${s.phone}`} className="btn-ghost justify-start">📞 Direct Line · {s.phone}</a>
               <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer" className="btn-ghost justify-start">💬 WhatsApp · {s.phone}</a>
-              <p className="btn-ghost justify-start">📍 Base Coordinate · {s.location}</p>
+              <p className="btn-ghost justify-start">📍 Location · Base Coordinate · {s.location}</p>
             </div>
-            <p className="mt-6 font-bold">Connect with me</p>
+            <p className="mt-6 font-bold">Connect with me on social media:</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <a href={s.github} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">GitHub ↗</a>
               <a href={s.linkedin} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">LinkedIn ↗</a>

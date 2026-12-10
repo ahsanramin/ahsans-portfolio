@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCollection } from "@/lib/api";
+import { projectCopy } from "@/lib/project-copy";
 export const dynamic = "force-dynamic";
 export default async function ProjectDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const projects = await getCollection("projects");
   const project = projects.find((p) => p.id === id);
   if (!project) notFound();
+  const copy = projectCopy(project);
   const tech = String(project.tech || "").split(",").map((t) => t.trim()).filter(Boolean);
   return (
     <section className="mx-auto max-w-5xl px-4 py-14 md:px-8">
@@ -19,17 +21,17 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
           <div className="premium-bg flex h-56 items-center justify-center px-6 text-center text-3xl font-extrabold text-white">{String(project.title)}</div>
         )}
         <div className="p-6 md:p-10">
-          <span className="chip">{String(project.category || "Project")}</span>
+          <span className="chip">{copy.kind} · {String(project.category || "Project")}</span>
           <h1 className="mt-3 text-3xl font-extrabold md:text-4xl">{String(project.title)}</h1>
-          <p className="mt-4 text-lg leading-relaxed">{String(project.longDescription || project.description)}</p>
+          <p className="mt-4 text-lg leading-relaxed">{copy.description}</p>
           {project.problem ? (<>
             <h2 className="mt-8 font-bold">The Problem</h2>
             <p className="mt-2 leading-relaxed">{String(project.problem)}</p>
           </>) : null}
-          {project.features ? (<>
+          {copy.features.length ? (<>
             <h2 className="mt-8 font-bold">Key Features</h2>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-              {String(project.features).split(",").map((f) => f.trim()).filter(Boolean).map((f) => (
+              {copy.features.map((f) => (
                 <li key={f} className="flex gap-2"><span className="text-emerald2">✓</span>{f}</li>
               ))}
             </ul>
