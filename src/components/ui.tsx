@@ -28,7 +28,7 @@ export function ThemeToggle() {
 export function Navbar({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
-  const links = [["Home", "/"], ["Projects", "/projects"], ["Blog", "/blog"], ["Contact", "/contact"]];
+  const links = [["Home", "/#home"], ["About", "/#about"], ["Services", "/#services"], ["Projects", "/projects"], ["Blog", "/blog"], ["Contact", "/#contact"]];
   return (
     <header className="sticky top-3 z-40 px-3 md:px-6">
       <nav className="glass mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
@@ -71,7 +71,7 @@ export function Navbar({ settings }: { settings: Settings }) {
 export function Footer({ settings }: { settings: Settings }) {
   return (
     <footer className="premium-bg mt-24 text-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4 md:px-8">
         <div>
           <p className="flex items-center gap-3 text-2xl font-extrabold"><span className="logo-mark">{settings.name.charAt(0)}</span><span className="gold-text">{settings.name}</span></p>
           <p className="mt-2 text-white/80">{settings.headline} — {settings.location}</p>
@@ -90,6 +90,13 @@ export function Footer({ settings }: { settings: Settings }) {
           <a href={settings.linkedin} target="_blank" rel="noreferrer" className="footer-link">LinkedIn ↗</a>
           <a href={settings.facebook} target="_blank" rel="noreferrer" className="footer-link">Facebook ↗</a>
           <a href={settings.instagram} target="_blank" rel="noreferrer" className="footer-link">Instagram ↗</a>
+        </div>
+        <div className="flex flex-col gap-2">
+          <p className="font-bold text-gold">Status</p>
+          <p className="text-emerald-300">● {settings.availability}</p>
+          <p className="text-white/80">{settings.location}</p>
+          <Link href="/login" className="footer-link">Login</Link>
+          <Link href="/register" className="footer-link">Register</Link>
         </div>
       </div>
       <p className="border-t border-white/10 py-4 text-center text-sm text-white/70">© {new Date().getFullYear()} {settings.name}. Crafted with Next.js, TypeScript & MongoDB.</p>
