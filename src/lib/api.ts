@@ -68,6 +68,7 @@ export async function getCollection(name: string): Promise<Item[]> {
     items = items.filter((item) => !removed.has(String(item.id)) && item.title !== "React Fundamentals" && item.title !== "Foundation Program Assignment 1");
     for (const item of items) {
       if (PROJECT_IMAGES[String(item.id)]) item.image = PROJECT_IMAGES[String(item.id)];
+      if (String(item.id) === "digitools") item.liveUrl = "https://digi-tools-black.vercel.app/";
     }
   }
   return items;
