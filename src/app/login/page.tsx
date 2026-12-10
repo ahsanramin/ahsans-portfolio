@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
+import { LogoImage } from "@/components/ui";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,7 +19,7 @@ export default function LoginPage() {
   return (
     <section className="premium-bg -mb-20 px-4 py-16"><div className="mx-auto flex max-w-md flex-col">
       <div className="card auth-card p-8 md:p-10">
-        <span className="logo-mark mb-5">A</span>
+        <LogoImage size={72} className="mb-5" />
         <h1 className="text-3xl font-extrabold">Dashboard <span className="gold-text">Login</span></h1>
         <p className="mt-2 text-slate-600 dark:text-slate-300">Sign in to manage portfolio content. Access is role-based: admin, editor or member.</p>
 

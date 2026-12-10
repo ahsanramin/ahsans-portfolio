@@ -169,6 +169,7 @@ export default async function HomePage() {
             <div className="rise rise-3 mt-8 flex flex-wrap gap-3">
               <Link href="#contact" className="btn-primary">Let&apos;s Collaborate →</Link>
               <Link href="#projects" className="btn-ghost !border-white/40 text-white">Explore Selected Works</Link>
+              <Link href="/resume" className="btn-ghost !border-gold/70 text-white">📄 View Resume</Link>
               <a href={s.github} target="_blank" rel="noreferrer" className="btn-ghost !border-white/40 text-white">GitHub ↗</a>
             </div>
             <div className="rise rise-4 mt-7 flex flex-wrap items-center gap-2 text-sm font-bold text-white/80">

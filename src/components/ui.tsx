@@ -5,6 +5,16 @@ import type { Item, Settings } from "@/lib/types";
 import { useSession } from "@/lib/auth-client";
 import { projectCopy } from "@/lib/project-copy";
 
+/** Ahsan's photo as the site logo — premium emerald/gold gradient ring. */
+export function LogoImage({ size = 44, className = "" }: { size?: number; className?: string }) {
+  return (
+    <span className={`logo-photo ${className}`} style={{ width: size, height: size }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.png" alt="Ahsan Labib Ramin" width={size} height={size} />
+    </span>
+  );
+}
+
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
@@ -29,11 +39,11 @@ export function ThemeToggle() {
 export function Navbar({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
-  const links = [["Home", "/#home"], ["About", "/#about"], ["Services", "/#services"], ["Projects", "/projects"], ["Blog", "/blog"], ["Contact", "/#contact"]];
+  const links = [["Home", "/#home"], ["About", "/#about"], ["Services", "/#services"], ["Projects", "/projects"], ["Resume", "/resume"], ["Blog", "/blog"], ["Contact", "/#contact"]];
   return (
     <header className="sticky top-3 z-40 px-3 md:px-6">
       <nav className="glass mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
-        <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold"><span className="logo-mark">{settings.name.charAt(0)}</span><span>{settings.name.split(" ")[0]}<span className="gold-text">.dev</span></span>
+        <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold"><LogoImage size={44} /><span>{settings.name.split(" ")[0]}<span className="gold-text">.dev</span></span>
           {settings.availabilityEnabled !== "no" && <span title={settings.availability} className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" />}</Link>
         <div className="hidden items-center gap-6 md:flex">
           {links.map(([label, href]) => <Link key={href} href={href} className="nav-link">{label}</Link>)}
@@ -74,7 +84,7 @@ export function Footer({ settings }: { settings: Settings }) {
     <footer className="premium-bg mt-24 text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4 md:px-8">
         <div>
-          <p className="flex items-center gap-3 text-2xl font-extrabold"><span className="logo-mark">{settings.name.charAt(0)}</span><span className="gold-text">{settings.name}</span></p>
+          <p className="flex items-center gap-3 text-2xl font-extrabold"><LogoImage size={52} /><span className="gold-text">{settings.name}</span></p>
           <p className="mt-2 text-white/80">{settings.headline} — {settings.location}</p>
           <p className="mt-2 leading-relaxed text-white/75">Building premium, responsive, full-stack web applications with Next.js, Node.js and MongoDB.</p>
           <p className="mt-2 text-emerald-300">{settings.availability}</p>
@@ -82,7 +92,7 @@ export function Footer({ settings }: { settings: Settings }) {
         <div className="flex flex-col gap-2">
           <p className="font-bold text-gold">About</p>
           <Link href="/#about" className="footer-link">About Me</Link><Link href="/blog" className="footer-link">Blog</Link>
-          <Link href="/projects" className="footer-link">Work</Link><Link href="/#services" className="footer-link">Services</Link>
+          <Link href="/projects" className="footer-link">Work</Link><Link href="/resume" className="footer-link">Resume / CV</Link><Link href="/#services" className="footer-link">Services</Link>
           <p className="mt-3 font-bold text-gold">Resources</p>
           <Link href="/contact" className="footer-link">Contact</Link><Link href="/dashboard" className="footer-link">Dashboard</Link>
         </div>
