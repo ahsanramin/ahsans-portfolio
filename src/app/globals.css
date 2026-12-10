@@ -273,3 +273,15 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
 .faq-item summary::after { content: "+"; float: right; color: #059669; font-weight: 800; }
 .dark .faq-item summary::after { color: #34d399; }
 .faq-item[open] summary::after { content: "−"; }
+
+/* ===== Dossier / index identity layer ===== */
+.index-pill{font-family:ui-monospace,monospace;letter-spacing:.18em}
+.dossier-label{font-family:ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#34d399}
+.dossier-card{position:relative}
+.dossier-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:linear-gradient(180deg,#10b981,#d4af37)}
+.fact-row{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px dashed rgba(16,185,129,.35);font-size:.95rem}
+.fact-row b{font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.tech-index{list-style:none}
+.tech-index li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed rgba(16,185,129,.3);font-family:ui-monospace,monospace;font-size:.92rem}
+.tech-index li span:first-child::before{content:"▸ ";color:#d4af37}
+@media (prefers-reduced-motion:reduce){.marquee-track,.rise,.stat-pop{animation:none!important}}

@@ -128,12 +128,15 @@ export default async function HomePage() {
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 md:grid-cols-[1.15fr_.85fr] md:px-8 md:pb-20">
           <div>
-            {s.availabilityEnabled !== "no" && <span className="eyebrow rise"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> {s.availability}</span>}
+            <p className="dossier-label rise">INDEX // RECORD ACTIVE</p>
+            {s.availabilityEnabled !== "no" && <span className="eyebrow rise mt-4"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> {s.availability}</span>}
             <p className="rise rise-1 mt-7 font-mono text-sm font-bold tracking-[0.3em] text-emerald-300">HEY, I&apos;M</p>
             <h1 className="rise rise-1 mt-2 text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.4rem]">
               <span className="gold-text">{s.name}</span>
             </h1>
-            <p className="rise rise-2 mt-5 text-2xl font-extrabold md:text-[2rem]">{s.headline}</p>
+            <p className="rise rise-2 mt-5 font-mono text-lg font-extrabold tracking-wide md:text-2xl">FULL STACK DEVELOPER <span className="text-gold">//</span> NEXT.JS · NODE · MONGODB</p>
+            <p className="rise rise-2 mt-3 text-xl font-bold text-white/90">{s.headline}</p>
+            <blockquote className="rise rise-2 mt-4 max-w-2xl border-l-2 border-gold pl-4 italic text-white/85">“I build complete web systems — premium interfaces, secure dashboards and clean APIs — with structured logic and polished design.”</blockquote>
             <p className="rise rise-2 mt-4 max-w-2xl text-lg leading-relaxed text-white/85">{s.tagline}</p>
             <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
               <Link href="#contact" className="btn-primary">Let&apos;s Collaborate →</Link>
@@ -179,11 +182,11 @@ export default async function HomePage() {
 
       {/* ===== ABOUT ===== */}
       <section id="about" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 md:px-8">
-        <Kicker>THE BUILDER</Kicker>
-        <Title pre="About" gold="Me" />
+        <Kicker>[01/04] // THE BIOGRAPHY</Kicker>
+        <Title pre="Dossier &" gold="Background" />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
-          <div className="card p-7 md:p-10">
-            <h3 className="text-2xl font-extrabold">Who am I?</h3>
+          <div className="card dossier-card p-7 md:p-10">
+            <p className="dossier-label">Professional Narrative</p><h3 className="mt-2 text-2xl font-extrabold">Who am I?</h3>
             <p className="mt-4 text-lg leading-relaxed">{s.about}</p>
             <h3 className="mt-8 text-2xl font-extrabold">What I do?</h3>
             <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">
@@ -198,7 +201,7 @@ export default async function HomePage() {
           <div className="grid gap-6">
             <div className="card p-6">
               <p className="text-3xl">📍</p><h3 className="mt-2 text-lg font-extrabold">Location</h3>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">Based in {s.location}, working remotely with clients everywhere.</p>
+              <div className="mt-2"><p className="fact-row"><b>Location</b><span>{s.location}</span></p><p className="fact-row"><b>Education</b><span>Class 9 · Netrokona Collectorate School</span></p><p className="fact-row"><b>Certificate</b><span>Programming Hero · Batch 13</span></p><p className="fact-row"><b>Projects</b><span>{projects.length} real projects</span></p></div>
             </div>
             <div className="card p-6">
               <p className="text-3xl">🎓</p><h3 className="mt-2 text-lg font-extrabold">Education</h3>
@@ -214,7 +217,7 @@ export default async function HomePage() {
 
       {/* ===== CAPABILITIES ===== */}
       <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
-        <Kicker>CAPABILITIES</Kicker>
+        <Kicker>[01/04] // CAPABILITIES</Kicker>
         <Title pre="What I Can Build For" gold="You" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map(([icon, title, desc]) => (
@@ -230,7 +233,7 @@ export default async function HomePage() {
 
       {/* ===== ENGINE ROOM ===== */}
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8">
-        <Kicker>BACKEND</Kicker>
+        <Kicker>[02/04] // BACKEND DOSSIER</Kicker>
         <Title pre="Building the Engine" gold="Room" />
         <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
           <div className="grid gap-6 sm:grid-cols-2">
@@ -262,7 +265,7 @@ router.post("/projects",
 
       {/* ===== METHODOLOGY ===== */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <Kicker>METHODOLOGY</Kicker>
+        <Kicker>[02/04] // METHODOLOGY</Kicker>
         <Title pre="How I Bring Ideas to" gold="Life" />
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {(process.length ? [...process].sort((a, b) => String(a.step).localeCompare(String(b.step))) : [
@@ -285,17 +288,18 @@ router.post("/projects",
 
       {/* ===== TECH STACK ===== */}
       <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
-        <Kicker>TECH STACK</Kicker>
-        <Title pre="My Tech Stack &" gold="Skills" />
+        <Kicker>[02/04] // SKILLS</Kicker>
+        <Title pre="Technical" gold="Index" />
+        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">My Tech Stack — technologies and tools I use to build fast, modern web applications.</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => (
             <div key={group} className="card p-7">
               <h3 className="text-lg font-extrabold"><span className="gold-text">{group}</span></h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {skills.filter((x) => x.category === group).map((skill) => (
-                  <span key={skill.id} className="chip !px-3.5 !py-1.5 !text-sm" title={String(skill.description || "")}>{String(skill.name)}</span>
+              <ul className="tech-index mt-4">
+                {skills.filter((x) => x.category === group).map((skill, i) => (
+                  <li key={skill.id} title={String(skill.description || "")}><span>{String(skill.name)}</span><span className="text-gold">{String(i + 1).padStart(2, "0")}</span></li>
                 ))}
-              </div>
+              </ul>
               {skills.filter((x) => x.category === group && x.description).slice(0, 2).map((skill) => (
                 <p key={skill.id} className="mt-3 text-sm text-slate-600 dark:text-slate-300"><b>{String(skill.name)}:</b> {String(skill.description)}</p>
               ))}
@@ -306,7 +310,7 @@ router.post("/projects",
 
       {/* ===== SERVICES (numbered) ===== */}
       <section id="services" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 md:px-8">
-        <Kicker>SERVICES</Kicker>
+        <Kicker>[02/04] // SERVICES INDEX</Kicker>
         <Title pre="Services I" gold="Provide" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((svc, i) => (
@@ -328,7 +332,7 @@ router.post("/projects",
 
       {/* ===== FEATURED PROJECTS (large) ===== */}
       <section id="projects" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-8 md:px-8">
-        <Kicker>RECENT PROJECTS · SELECTED WORKS</Kicker>
+        <Kicker>[03/04] // PROJECTS</Kicker>
         <Title pre="Featured" gold="Projects" />
         <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Recent projects built with Next.js, React, Node.js, Express.js and MongoDB — real systems with live sites and dashboards.</p>
         <div className="mt-8 grid gap-8">
@@ -340,7 +344,7 @@ router.post("/projects",
       {more.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><Kicker>PORTFOLIO</Kicker><Title pre="More" gold="Projects" /></div>
+            <div><Kicker>[03/04] // MORE PROJECTS</Kicker><Title pre="More" gold="Projects" /></div>
             <Link href="/projects" className="btn-ghost !py-2">Search & Filter All →</Link>
           </div>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -351,10 +355,10 @@ router.post("/projects",
 
       {/* ===== JOURNEY / EXPERIENCE & EDUCATION ===== */}
       <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-        <Kicker>QUALIFICATION</Kicker>
+        <Kicker>[01/04] // ACADEMIC CHRONICLES</Kicker>
         <Title pre="Qualification &" gold="Journey" />
         <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">My Educational Journey — school, certification and real project experience, in one timeline.</p>
-        <div className="mt-5 flex flex-wrap gap-2"><span className="chip">🎓 Education</span><span className="chip">🏆 Certification</span><span className="chip">💼 Project Experience</span></div>
+        <div className="mt-5 flex flex-wrap gap-2"><span className="chip">🎓 Education</span><span className="chip">🏆 Certification</span><span className="chip">💼 Project Experience</span><a href={s.github} target="_blank" rel="noreferrer" className="chip">🐙 GitHub Contributions ↗</a></div>
         <div className="relative mt-10 grid gap-6 border-l-2 border-emerald2/30 pl-6 md:ml-4">
           {experience.map((e) => (
             <div key={e.id} className="card relative p-7">
@@ -371,7 +375,7 @@ router.post("/projects",
 
       {/* ===== TESTIMONIALS (real only) ===== */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <Kicker>TESTIMONIALS</Kicker>
+        <Kicker>[03/04] // TESTIMONIALS</Kicker>
         <Title pre="Client" gold="Words" />
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.length === 0 && <div className="card p-8 text-center text-slate-600 dark:text-slate-300 sm:col-span-2 lg:col-span-3">Real client testimonials will appear here as projects are delivered. No fake reviews — ever.</div>}
@@ -388,7 +392,7 @@ router.post("/projects",
       {/* ===== BLOG ===== */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><Kicker>BLOG</Kicker><Title pre="Latest" gold="Articles" /></div>
+          <div><Kicker>[03/04] // FIELD NOTES</Kicker><Title pre="Latest" gold="Articles" /></div>
           <Link href="/blog" className="btn-ghost !py-2">All Articles →</Link>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -405,7 +409,7 @@ router.post("/projects",
 
       {/* ===== FAQ ===== */}
       <section className="mx-auto max-w-4xl px-4 py-12 md:px-8">
-        <div className="text-center"><Kicker>FAQ</Kicker><Title pre="Common" gold="Questions" /></div>
+        <div className="text-center"><Kicker>[04/04] // FAQ</Kicker><Title pre="Common" gold="Questions" /></div>
         <div className="mt-8 grid gap-4">
           {faqs.map(([q, a]) => (
             <details key={q} className="card faq-item p-6">
@@ -418,8 +422,8 @@ router.post("/projects",
 
       {/* ===== CONTACT ===== */}
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 md:px-8">
-        <Kicker>CONTACT ME</Kicker>
-        <Title pre="Contact" gold="Me" />
+        <Kicker>[ SECURE CORRESPONDENCE registry ]</Kicker>
+        <Title pre="Communications" gold="Dossier" />
         <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Have a project in mind? Let&apos;s connect and discuss how I can help bring your idea to life.</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
           <div className="card p-7 md:p-8">
@@ -427,10 +431,10 @@ router.post("/projects",
             <p className="mt-2 text-slate-600 dark:text-slate-300">I&apos;m open to discussing new projects, creative ideas and opportunities to build premium web products.</p>
             {s.availabilityEnabled !== "no" && <p className="mt-2 font-semibold text-emerald2">● {s.availability}</p>}
             <div className="mt-5 grid gap-3">
-              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ Email Me · {s.email}</a>
-              <a href={`tel:+88${s.phone}`} className="btn-ghost justify-start">📞 Call Me · {s.phone}</a>
+              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ Email Coordinate · {s.email}</a>
+              <a href={`tel:+88${s.phone}`} className="btn-ghost justify-start">📞 Direct Line · {s.phone}</a>
               <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer" className="btn-ghost justify-start">💬 WhatsApp · {s.phone}</a>
-              <p className="btn-ghost justify-start">📍 Location · {s.location}</p>
+              <p className="btn-ghost justify-start">📍 Base Coordinate · {s.location}</p>
             </div>
             <p className="mt-6 font-bold">Connect with me</p>
             <div className="mt-3 flex flex-wrap gap-2">
