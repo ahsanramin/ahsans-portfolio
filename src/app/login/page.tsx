@@ -17,8 +17,9 @@ export default function LoginPage() {
 
   return (
     <section className="premium-bg -mb-20 px-4 py-16"><div className="mx-auto flex max-w-md flex-col">
-      <div className="card p-8">
-        <h1 className="text-2xl font-extrabold">Dashboard <span className="gold-text">Login</span></h1>
+      <div className="card auth-card p-8 md:p-10">
+        <span className="logo-mark mb-5">A</span>
+        <h1 className="text-3xl font-extrabold">Dashboard <span className="gold-text">Login</span></h1>
         <p className="mt-2 text-slate-600 dark:text-slate-300">Sign in to manage portfolio content. Access is role-based: admin, editor or member.</p>
 
         <button

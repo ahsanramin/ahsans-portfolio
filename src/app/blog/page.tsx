@@ -5,7 +5,8 @@ export default async function BlogPage() {
   const posts = await getCollection("posts");
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
-      <h1 className="section-title">Blog & <span className="gold-text">Articles</span></h1>
+      <p className="index-pill">09 / BLOG</p>
+      <h1 className="section-title mt-3">Blog & <span className="gold-text">Articles</span></h1>
       {posts.length === 0 ? <p className="card mt-8 p-8 text-center">No articles yet. Check back soon.</p> : (
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (

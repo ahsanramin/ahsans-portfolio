@@ -5,7 +5,8 @@ export default async function ContactPage() {
   const s = await getSettings();
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
-      <h1 className="section-title">Contact <span className="gold-text">Me</span></h1>
+      <p className="index-pill">10 / CONTACT</p>
+      <h1 className="section-title mt-3">Contact <span className="gold-text">Me</span></h1>
       <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">{s.availability}. Tell me about your project and I will reply as soon as possible.</p>
       <div className="mt-8 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
         <div className="card p-6 md:p-8">

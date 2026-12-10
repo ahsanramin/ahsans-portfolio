@@ -15,7 +15,7 @@ export function ThemeToggle() {
   return (
     <button
       aria-label="Toggle dark mode"
-      className="rounded-full border border-slate-300 dark:border-white/20 px-3 py-1.5 text-sm"
+      className="rounded-full border border-emerald-600/30 dark:border-white/20 bg-white/60 dark:bg-white/5 px-3.5 py-1.5 text-sm font-bold shadow-sm transition hover:border-gold hover:shadow-glow"
       onClick={() => {
         const next = !dark; setDark(next);
         document.documentElement.classList.toggle("dark", next);
@@ -30,12 +30,12 @@ export function Navbar({ settings }: { settings: Settings }) {
   const { data: session } = useSession();
   const links = [["Home", "/"], ["Projects", "/projects"], ["Blog", "/blog"], ["Contact", "/contact"]];
   return (
-    <header className="sticky top-0 z-40 glass">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
-        <Link href="/" className="flex items-center gap-2 text-lg font-extrabold">{settings.name.split(" ")[0]}<span className="gold-text">.dev</span>
-          {settings.availabilityEnabled !== "no" && <span title={settings.availability} className="h-2.5 w-2.5 rounded-full bg-emerald-500" />}</Link>
+    <header className="sticky top-3 z-40 px-3 md:px-6">
+      <nav className="glass mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
+        <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold"><span className="logo-mark">{settings.name.charAt(0)}</span><span>{settings.name.split(" ")[0]}<span className="gold-text">.dev</span></span>
+          {settings.availabilityEnabled !== "no" && <span title={settings.availability} className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" />}</Link>
         <div className="hidden items-center gap-6 md:flex">
-          {links.map(([label, href]) => <Link key={href} href={href} className="font-medium hover:text-emerald2">{label}</Link>)}
+          {links.map(([label, href]) => <Link key={href} href={href} className="nav-link">{label}</Link>)}
           <ThemeToggle />
           {session?.user ? (
             <Link href="/dashboard" className="btn-primary !px-5 !py-2">Dashboard</Link>
@@ -52,8 +52,8 @@ export function Navbar({ settings }: { settings: Settings }) {
         </div>
       </nav>
       {open && (
-        <div className="flex flex-col gap-2 px-4 pb-4 md:hidden">
-          {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-medium hover:bg-emerald2/10">{label}</Link>)}
+        <div className="glass mx-auto mt-2 flex max-w-7xl flex-col gap-2 rounded-3xl p-3 md:hidden">
+          {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} className="nav-link">{label}</Link>)}
           {session?.user ? (
             <Link href="/dashboard" onClick={() => setOpen(false)} className="btn-primary text-center !py-2">Dashboard</Link>
           ) : (
@@ -70,26 +70,26 @@ export function Navbar({ settings }: { settings: Settings }) {
 
 export function Footer({ settings }: { settings: Settings }) {
   return (
-    <footer className="premium-bg mt-20 text-white">
+    <footer className="premium-bg mt-24 text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-8">
         <div>
-          <p className="text-xl font-extrabold">{settings.name}</p>
+          <p className="flex items-center gap-3 text-2xl font-extrabold"><span className="logo-mark">{settings.name.charAt(0)}</span><span className="gold-text">{settings.name}</span></p>
           <p className="mt-2 text-white/80">{settings.headline} — {settings.location}</p>
           <p className="mt-2 text-emerald-300">{settings.availability}</p>
         </div>
         <div className="flex flex-col gap-2">
           <p className="font-bold text-gold">Quick Links</p>
-          <Link href="/projects">Projects</Link><Link href="/blog">Blog</Link>
-          <Link href="/contact">Contact</Link><Link href="/dashboard">Dashboard</Link>
+          <Link href="/projects" className="footer-link">Projects</Link><Link href="/blog" className="footer-link">Blog</Link>
+          <Link href="/contact" className="footer-link">Contact</Link><Link href="/dashboard" className="footer-link">Dashboard</Link>
         </div>
         <div className="flex flex-col gap-2">
           <p className="font-bold text-gold">Connect</p>
-          <a href={`mailto:${settings.email}`}>{settings.email}</a>
-          <a href={`https://wa.me/88${settings.phone}`} target="_blank" rel="noreferrer">WhatsApp: {settings.phone}</a>
-          <a href={settings.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a href={settings.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={settings.facebook} target="_blank" rel="noreferrer">Facebook</a>
-          <a href={settings.instagram} target="_blank" rel="noreferrer">Instagram</a>
+          <a className="footer-link" href={`mailto:${settings.email}`}>{settings.email}</a>
+          <a href={`https://wa.me/88${settings.phone}`} target="_blank" rel="noreferrer" className="footer-link">WhatsApp: {settings.phone}</a>
+          <a href={settings.github} target="_blank" rel="noreferrer" className="footer-link">GitHub ↗</a>
+          <a href={settings.linkedin} target="_blank" rel="noreferrer" className="footer-link">LinkedIn ↗</a>
+          <a href={settings.facebook} target="_blank" rel="noreferrer" className="footer-link">Facebook ↗</a>
+          <a href={settings.instagram} target="_blank" rel="noreferrer" className="footer-link">Instagram ↗</a>
         </div>
       </div>
       <p className="border-t border-white/10 py-4 text-center text-sm text-white/70">© {new Date().getFullYear()} {settings.name}. Crafted with Next.js, TypeScript & MongoDB.</p>
@@ -101,20 +101,22 @@ export function ProjectCard({ project }: { project: Item }) {
   const tech = String(project.tech || "").split(",").map((t) => t.trim()).filter(Boolean);
   return (
     <article className="card flex flex-col overflow-hidden">
+      <div className="project-media">
       {project.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={String(project.image)} alt={String(project.title)} className="h-44 w-full object-cover" />
+        <img src={String(project.image)} alt={String(project.title)} className="h-52 w-full object-cover" />
       ) : (
-        <div className="premium-bg flex h-44 items-center justify-center px-6 text-center text-2xl font-extrabold text-white">{String(project.title)}</div>
+        <div className="premium-bg flex h-52 items-center justify-center px-6 text-center text-3xl font-extrabold text-white"><span className="gold-text">{String(project.title)}</span></div>
       )}
+      <span className="chip absolute left-4 top-4 z-[1] !bg-[#04101f]/70 !text-emerald-300 backdrop-blur">{String(project.category || "Project")}</span>
+      </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <span className="chip w-fit">{String(project.category || "Project")}</span>
-        <h3 className="text-xl font-bold">{String(project.title)}</h3>
+        <h3 className="text-[1.35rem] font-extrabold leading-snug">{String(project.title)}</h3>
         <p className="text-slate-600 dark:text-slate-300">{String(project.description)}</p>
         {project.features ? (
           <ul className="flex-1 space-y-1.5 text-sm">
             {String(project.features).split(",").map((f) => f.trim()).filter(Boolean).slice(0, 5).map((f) => (
-              <li key={f} className="flex gap-2"><span className="text-emerald2">✓</span>{f}</li>
+              <li key={f} className="flex gap-2"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-gold text-[11px] font-extrabold text-white">✓</span>{f}</li>
             ))}
           </ul>
         ) : <span className="flex-1" />}
@@ -175,7 +177,7 @@ export function ProjectExplorer({ projects }: { projects: Item[] }) {
         <div className="flex flex-wrap gap-2">
           {categories.map((c) => (
             <button key={c} onClick={() => setCategory(c)}
-              className={`rounded-full px-4 py-2 text-sm font-semibold ${category === c ? "bg-emerald2 text-white" : "border border-slate-300 dark:border-white/20"}`}>{c}</button>
+              className={`rounded-full px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 ${category === c ? "bg-gradient-to-r from-emerald-600 via-emerald-500 to-gold text-white shadow-glow" : "border border-emerald-600/30 dark:border-white/20 bg-white/50 dark:bg-white/5 hover:border-gold"}`}>{c}</button>
           ))}
         </div>
       </div>

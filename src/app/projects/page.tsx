@@ -7,8 +7,8 @@ export default async function ProjectsPage() {
   const featured = byOrder.filter((p) => p.tier === "featured" || p.featured === "yes");
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
-      <p className="font-mono text-sm font-bold tracking-widest text-emerald2">03 / PROJECTS</p>
-      <h1 className="section-title mt-1">Featured <span className="gold-text">Case Studies</span></h1>
+      <p className="index-pill">03 / PROJECTS</p>
+      <h1 className="section-title mt-3">Featured <span className="gold-text">Case Studies</span></h1>
       <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Real full-stack projects with real users — school systems, dashboards and booking platforms.</p>
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {(featured.length ? featured : byOrder.slice(0, 3)).map((p) => <ProjectCard key={p.id} project={p} />)}
