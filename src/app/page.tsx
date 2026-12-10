@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCollection, getSettings } from "@/lib/api";
 import { ContactForm } from "@/components/ui";
+import { Counter, PortfolioAssistant } from "@/components/widgets";
 import type { Item } from "@/lib/types";
 import { projectCopy } from "@/lib/project-copy";
 
@@ -8,26 +9,30 @@ export const dynamic = "force-dynamic";
 
 const bullets = (v: unknown) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
 
+/** MH Shanto-style section label: small kicker above a big two-tone title. */
 function Kicker({ children }: { children: React.ReactNode }) {
   return <p className="index-pill">{children}</p>;
 }
 function Title({ pre, gold }: { pre: string; gold: string }) {
   return <h2 className="section-title mt-3">{pre} <span className="gold-text">{gold}</span></h2>;
 }
+function Sub({ children }: { children: React.ReactNode }) {
+  return <p className="mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300">{children}</p>;
+}
 
 const capabilities = [
   ["🧩", "Interactive Next.js Systems", "Server-rendered full-stack websites and web apps with React, Next.js and TypeScript — fast first paint, clean component architecture."],
-  ["🔐", "Secure APIs & Session Control", "REST APIs with Express, email + Google sign-in, role-based access for admin, editor and member dashboards."],
-  ["🗄️", "Database Modeling", "MongoDB collections designed around real workflows — content, users, messages, orders and settings that stay easy to manage."],
-  ["🎨", "Premium Responsive UI", "Navy, emerald and gold premium design with glass, glow and motion — readable in dark and light, on phone to desktop."],
+  ["🔐", "Secure APIs & Session Control", "REST APIs with Express, email + Google sign-in, and role-based access for admin, editor and member dashboards."],
+  ["🗄️", "Database Modeling", "MongoDB collections designed around real workflows — content, users, messages and settings that stay easy to manage."],
+  ["🎨", "Premium Responsive UI", "Navy, emerald and gold premium design with glass, glow and motion — readable in dark and light, phone to desktop."],
   ["🚀", "Deployment & Performance", "Vercel deployment for client and server, image upload, caching and performance tuning for real visitors."],
   ["🛠️", "Bug Fixing & Features", "React / Next.js bug diagnosis, responsive fixes and new features added to existing projects without breaking them."],
 ];
 const engine = [
-  ["Scalable APIs", "Express routes split by resource — content, auth, upload, messages — with validation and clear error responses."],
-  ["Secure Auth", "Better Auth sessions, Google + email/password, and server-side role checks on every protected action."],
-  ["Data Modeling", "MongoDB documents shaped for the dashboard first, so adding, editing and deleting content stays simple."],
-  ["Performance", "Server-rendered pages, optimized images and no heavy animation blocking the first screen."],
+  ["⚡", "Scalable APIs", "Express routes split by resource — content, auth, upload, messages — with validation and clear error responses."],
+  ["🛡️", "Secure Auth", "Better Auth sessions, Google + email/password sign-in, and server-side role checks on every protected action."],
+  ["🗄️", "Data Modeling", "MongoDB documents shaped for the dashboard first, so adding, editing and deleting content stays simple."],
+  ["🚀", "Performance", "Server-rendered pages, optimized images and no heavy animation blocking the first screen."],
 ];
 const faqs = [
   ["What can you build for me?", "Premium websites, school/coaching and business sites, e-commerce and booking systems, dashboards with role-based access, REST APIs, redesigns and bug fixing — with Next.js, React, Node.js, Express.js and MongoDB."],
@@ -36,6 +41,12 @@ const faqs = [
   ["Is the website responsive and fast?", "Yes — mobile-first responsive layouts, dark/light mode, and performance checks before launch."],
   ["Do you provide support after launch?", "Yes, basic maintenance, small fixes and feature additions can be arranged after delivery."],
 ];
+const fallbackProcess = [
+  { id: "1", step: "01", title: "Discovery", description: "Understand the goal, users and must-have features, then define the roadmap.", deliverables: "Scope,Timeline,Price" },
+  { id: "2", step: "02", title: "Design", description: "Premium layout, colours and user flow agreed before code.", deliverables: "UI direction,Pages,Content plan" },
+  { id: "3", step: "03", title: "Development", description: "Frontend, backend, database and dashboard built together.", deliverables: "Working features,Admin panel,Testing" },
+  { id: "4", step: "04", title: "Launch", description: "Testing, deployment and live verification, then handover with guidance.", deliverables: "Live website,Checks,Support" },
+] as Item[];
 
 function FeaturedProject({ project, flip }: { project: Item; flip: boolean }) {
   const tech = bullets(project.tech);
@@ -118,43 +129,49 @@ export default async function HomePage() {
   const more = byOrder.filter((p) => !featuredList.includes(p));
   const skillGroups = Array.from(new Set(skills.map((x) => String(x.category || "Skills"))));
   const firstName = s.name.split(" ")[0].toUpperCase();
-  const techStrip = ["Next.js", "React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Better Auth", "REST APIs", "Vercel"];
-  const stats: [string, string, string][] = [
-    ["🚀", `${projects.length}+`, "Real Projects Built"],
-    ["🧰", `${skills.length}+`, "Technologies & Tools"],
-    ["🏆", "Batch 13", "Programming Hero — Excellence"],
-    ["🔐", "3 Roles", "Admin · Editor · Member Systems"],
+  const steps = process.length ? [...process].sort((a, b) => String(a.step).localeCompare(String(b.step))) : fallbackProcess;
+  // Truthful stats only — counts from real dashboard data, no invented metrics.
+  const stats: [string, number, string, string][] = [
+    ["🚀", projects.length, "+", "Real Projects Built"],
+    ["🧰", skills.length, "+", "Technologies & Tools"],
+    ["🛠️", services.length, "", "Services Offered"],
+    ["🔐", 3, "", "Dashboard Roles"],
+    ["🏆", 13, "", "Programming Hero Batch"],
+    ["🎓", 9, "", "Class — Netrokona Collectorate"],
+    ["🧱", 2, "", "Apps per System (Client + Server)"],
+    ["🧭", steps.length, "", "Step Delivery Process"],
   ];
 
   return (
     <div>
-      {/* ===== HERO — bold name marquee + professional intro ===== */}
+      {/* ===== HERO — name marquee, availability, Hey intro, photo, stats ===== */}
       <section id="home" className="premium-bg text-white">
         <div className="name-marquee" aria-hidden="true">
           <div className="marquee-track flex w-max whitespace-nowrap">
             {Array.from({ length: 8 }).map((_, i) => <span key={i} className="name-outline">{firstName} <span className="name-solid">—</span>&nbsp;</span>)}
           </div>
         </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 md:grid-cols-[1.15fr_.85fr] md:px-8 md:pb-20">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-8 md:grid-cols-[1.15fr_.85fr] md:px-8">
           <div>
-            <p className="dossier-label rise">INDEX // RECORD ACTIVE</p>
-            {s.availabilityEnabled !== "no" && <span className="eyebrow rise mt-4"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> {s.availability}</span>}
-            <p className="rise rise-1 mt-7 text-2xl font-bold text-white/90">Hello, I&apos;m</p>
-            <h1 className="rise rise-1 mt-2 text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.4rem]">
-              <span className="gold-text">{s.name}</span>
+            {s.availabilityEnabled !== "no" && <span className="eyebrow rise"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> Available for new projects</span>}
+            <p className="rise rise-1 mt-7 text-3xl font-extrabold text-white/90">Hey,</p>
+            <h1 className="rise rise-1 mt-1 text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.2rem]">
+              I&apos;m <span className="gold-text">{s.name}</span>
             </h1>
-            <p className="rise rise-2 mt-5 font-mono text-lg font-extrabold tracking-wide md:text-2xl"><span className="text-gold">&lt;/&gt;</span> Full-Stack Developer <span className="text-gold">//</span> NEXT.JS · NODE · MONGODB</p>
-            <p className="rise rise-2 mt-2 font-mono text-sm font-bold tracking-[0.2em] text-emerald-300">MongoDB • React • Next.js • Node.js</p>
-            <p className="rise rise-2 mt-3 text-xl font-bold text-white/90">{s.headline}</p>
-            <blockquote className="rise rise-2 mt-4 max-w-2xl border-l-2 border-gold pl-4 italic text-white/85">“I build complete web systems — premium interfaces, secure dashboards and clean APIs — with structured logic and polished design.”</blockquote>
-            <p className="rise rise-2 mt-4 max-w-2xl text-lg leading-relaxed text-white/85">I am a passionate full-stack developer working with Next.js, React, Node.js, Express.js and MongoDB. I build fast, premium web applications with clean code and thoughtful UX — turning ideas into real, shipped products.</p>
+            <p className="rise rise-2 mt-5 text-2xl font-extrabold md:text-3xl"><span className="text-gold">&lt;/&gt;</span> Full-Stack Developer</p>
+            <p className="rise rise-2 mt-2 font-mono text-sm font-bold tracking-[0.2em] text-emerald-300">NEXT.JS • REACT • NODE.JS • EXPRESS.JS • MONGODB</p>
+            <p className="rise rise-2 mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
+              I build complete, production-ready web systems — premium Next.js interfaces, secure Express
+              REST APIs, MongoDB data, Google + email authentication and role-based dashboards that real
+              people use every day.
+            </p>
             <p className="rise rise-2 mt-2 max-w-2xl text-white/75">{s.tagline}</p>
-            <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
+            <div className="rise rise-3 mt-8 flex flex-wrap gap-3">
               <Link href="#contact" className="btn-primary">Let&apos;s Collaborate →</Link>
               <Link href="#projects" className="btn-ghost !border-white/40 text-white">Explore Selected Works</Link>
               <a href={s.github} target="_blank" rel="noreferrer" className="btn-ghost !border-white/40 text-white">GitHub ↗</a>
             </div>
-            <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-2 text-sm font-bold text-white/80">
+            <div className="rise rise-4 mt-7 flex flex-wrap items-center gap-2 text-sm font-bold text-white/80">
               <span>Follow me:</span>
               <a className="social-pill" href={s.github} target="_blank" rel="noreferrer">GitHub</a>
               <a className="social-pill" href={s.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
@@ -168,81 +185,82 @@ export default async function HomePage() {
               <img src={s.photo} alt={s.name} className="aspect-[4/5] w-full object-cover" />
             </div>
             <span className="float-chip -left-3 top-8 sm:-left-8">⚡ Next.js · MongoDB</span>
-            <span className="float-chip -right-2 bottom-16 sm:-right-6">🏆 Programming Hero · Batch 13</span>
+            <span className="float-chip -right-2 top-1/3 sm:-right-6">🏆 Programming Hero · Batch 13</span>
+            <span className="float-chip -left-2 bottom-16 sm:-left-6">🚀 {projects.length} Real Projects</span>
             <p className="mt-5 text-center font-bold">{s.name} <span className="text-gold">·</span> {s.location}</p>
           </div>
         </div>
-        {/* animated stats strip */}
+        {/* animated stats grid */}
         <div className="relative border-t border-white/10 bg-black/20 backdrop-blur">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 md:grid-cols-4 md:px-8">
-            {stats.map(([icon, n, l], i) => (
-              <div key={l} className={`stat-pop px-3 py-6 text-center`} style={{ animationDelay: `${i * 0.12}s` }}>
-                <p className="text-xl">{icon}</p>
-                <p className="gold-text mt-1 text-3xl font-extrabold">{n}</p>
-                <p className="mt-1 text-sm font-semibold text-white/80">{l}</p>
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 sm:grid-cols-4 md:px-8">
+            {stats.map(([icon, n, suffix, label], i) => (
+              <div key={label} className="stat-pop px-3 py-6 text-center" style={{ animationDelay: `${i * 0.08}s` }}>
+                <p className="text-xl" aria-hidden="true">{icon}</p>
+                <p className="gold-text mt-1 text-3xl font-extrabold"><Counter value={n} suffix={suffix} /></p>
+                <p className="mt-1 text-sm font-semibold text-white/80">{label}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="overflow-hidden border-t border-white/10 py-3" aria-hidden="true">
-          <div className="marquee-track flex w-max gap-10 whitespace-nowrap px-4 font-display text-base font-bold tracking-wide text-white/75">
-            {[...techStrip, ...techStrip].map((t, i) => <span key={i}>{t} <span className="text-gold">✦</span></span>)}
-          </div>
-        </div>
       </section>
 
-      {/* ===== ABOUT ===== */}
+      {/* ===== THE BUILDER / ABOUT ME ===== */}
       <section id="about" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 md:px-8">
-        <Kicker>[01/04] // THE BIOGRAPHY</Kicker>
-        <Title pre="Dossier &" gold="Background" />
+        <Kicker>The Builder</Kicker>
+        <Title pre="About" gold="Me" />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
-          <div className="card dossier-card p-7 md:p-10">
-            <p className="dossier-label">Professional Narrative</p>
-            <h3 className="mt-2 text-3xl font-extrabold leading-tight">Product-minded full-stack developer building <span className="gold-text">premium, readable</span> web systems.</h3>
-            <p className="mt-4 text-lg leading-relaxed">{s.about}</p>
+          <div className="card p-7 md:p-10">
+            <p className="text-lg leading-relaxed">{s.about}</p>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              I build complete products end to end — premium frontend, secure backend APIs, MongoDB data,
-              authentication with roles, admin dashboards and deployment — so a client gets one working
-              system, not disconnected pieces. Clear hierarchy, responsive layouts and motion that helps
-              the interface feel alive, never noisy.
+              I engineer complete systems end to end: premium responsive frontend, optimized REST APIs with
+              Node.js and Express, secure authentication with roles, MongoDB data modeling, admin dashboards
+              and Vercel deployment — so a client receives one working product, not disconnected pieces.
             </p>
             <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">
-              From typography and spacing to database structure and server-side role checks, I care about
-              the details behind the visuals — so every page reads well at a glance and still feels
-              premium up close, on phone and desktop, in dark and light mode.
+              My school website runs live for real guardians, teachers and students, and every project here
+              is built the same way: clear hierarchy, readable design in dark and light, and code structured
+              to stay maintainable as it grows.
             </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-3xl border border-emerald-600/25 bg-emerald-500/10 p-5 dark:border-white/15">
+                <p className="text-3xl">🛡️</p>
+                <h3 className="mt-2 text-lg font-extrabold">REST APIs &amp; Auth</h3>
+                <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">Google + email sign-in, sessions &amp; role security</p>
+              </div>
+              <div className="rounded-3xl border border-emerald-600/25 bg-emerald-500/10 p-5 dark:border-white/15">
+                <p className="text-3xl">☁️</p>
+                <h3 className="mt-2 text-lg font-extrabold">Cloud &amp; Deployment</h3>
+                <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">Vercel client + server, optimized live releases</p>
+              </div>
+            </div>
             <div className="mt-6 flex flex-wrap gap-2">
-              {["Full-Stack Development", "Next.js", "UI/UX Design", "Performance Optimisation", "Class 9 · Netrokona Collectorate School", "Main Founder & Developer — School Website", "Programming Hero Batch 13 — Excellence"].map((b) => <span key={b} className="chip">{b}</span>)}
+              {["Full-Stack Development", "Next.js", "UI/UX Design", "Performance Optimisation", "Class 9 · Netrokona Collectorate School", "Programming Hero Batch 13 — Excellence"].map((b) => <span key={b} className="chip">{b}</span>)}
             </div>
           </div>
-          <div className="grid gap-6">
+          <div className="grid content-start gap-6">
             <div className="card p-6">
               <p className="text-3xl">📍</p><h3 className="mt-2 text-lg font-extrabold">Location</h3>
               <p className="mt-1 font-semibold">{s.location}</p>
               <p className="text-sm text-slate-600 dark:text-slate-300">Working remotely with clients everywhere.</p>
-              <div className="mt-2"><p className="fact-row"><b>Education</b><span>Class 9 · Netrokona Collectorate School</span></p><p className="fact-row"><b>Certificate</b><span>Programming Hero · Batch 13</span></p><p className="fact-row"><b>Projects</b><span>{projects.length} real projects</span></p></div>
             </div>
             <div className="card p-6">
               <p className="text-3xl">🟢</p><h3 className="mt-2 text-lg font-extrabold">Available</h3>
               <p className="mt-1 font-semibold text-emerald2">{s.availability}</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">Open to freelance projects and new opportunities — websites, dashboards, booking systems and APIs.</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">Websites, dashboards, booking systems and APIs.</p>
             </div>
             <div className="card p-6">
               <p className="text-3xl">🎓</p><h3 className="mt-2 text-lg font-extrabold">Education</h3>
               <p className="mt-1 text-slate-600 dark:text-slate-300">Class 9 at Netrokona Collectorate School; Programming Hero Complete Web Development Course, Batch 13 — Certificate of Completion with Excellence.</p>
             </div>
-            <div className="card p-6">
-              <p className="text-3xl">💡</p><h3 className="mt-2 text-lg font-extrabold">Beyond Coding</h3>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">I study, build real projects for my school and community, and keep learning modern web architecture and UI craft.</p>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ===== CAPABILITIES ===== */}
+      {/* ===== CAPABILITIES FRAMEWORK ===== */}
       <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
-        <Kicker>[01/04] // CAPABILITIES</Kicker>
-        <Title pre="What I Can Build For" gold="You" />
+        <Kicker>Capabilities Framework</Kicker>
+        <Title pre="What I Can Build For Your" gold="Team" />
+        <Sub>End-to-end full-stack systems focused on security, speed and real-world impact — from first screen to admin dashboard.</Sub>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map(([icon, title, desc]) => (
             <div key={title} className="card group p-7">
@@ -255,15 +273,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ===== ENGINE ROOM ===== */}
+      {/* ===== SERVER-SIDE MASTERY / ENGINE ROOM ===== */}
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8">
-        <Kicker>[02/04] // BACKEND DOSSIER</Kicker>
+        <Kicker>Server-Side Mastery</Kicker>
         <Title pre="Building the Engine" gold="Room" />
+        <Sub>I don&apos;t just build websites; I engineer the backend behind them — database architecture, secure authentication and APIs that stay fast under real use.</Sub>
         <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
           <div className="grid gap-6 sm:grid-cols-2">
-            {engine.map(([title, desc]) => (
+            {engine.map(([icon, title, desc]) => (
               <div key={title} className="card p-6">
-                <h3 className="text-lg font-extrabold"><span className="gold-text">{title}</span></h3>
+                <p className="text-3xl">{icon}</p>
+                <h3 className="mt-3 text-lg font-extrabold"><span className="gold-text">{title}</span></h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{desc}</p>
               </div>
             ))}
@@ -289,17 +309,14 @@ router.post("/projects",
 
       {/* ===== METHODOLOGY ===== */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <Kicker>[02/04] // METHODOLOGY</Kicker>
+        <Kicker>Methodology</Kicker>
         <Title pre="How I Bring Ideas to" gold="Life" />
+        <Sub>A structured approach so every project is delivered with precision — agreed scope first, verified live at the end.</Sub>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {(process.length ? [...process].sort((a, b) => String(a.step).localeCompare(String(b.step))) : [
-            { id: "1", step: "01", title: "Discovery", description: "Understand the goal, users and must-have features.", deliverables: "Scope,Timeline,Price" },
-            { id: "2", step: "02", title: "Design", description: "Premium layout, colours and user flow agreed first.", deliverables: "UI direction,Pages,Content plan" },
-            { id: "3", step: "03", title: "Development", description: "Frontend, backend, database and dashboard built together.", deliverables: "Working features,Admin panel,Testing" },
-            { id: "4", step: "04", title: "Launch", description: "Deploy, verify live, and hand over with guidance.", deliverables: "Live website,Checks,Support" },
-          ] as Item[]).map((step) => (
+          {steps.map((step, i) => (
             <div key={step.id} className="card p-7">
-              <p className="gold-text font-mono text-5xl font-extrabold">{String(step.step || "")}</p>
+              <p className="text-3xl">{["🔎", "🏛️", "💻", "✨"][i % 4]}</p>
+              <p className="gold-text mt-2 font-mono text-5xl font-extrabold">{String(step.step || String(i + 1).padStart(2, "0"))}</p>
               <h3 className="mt-3 text-xl font-extrabold">{String(step.title)}</h3>
               <p className="mt-2 text-slate-600 dark:text-slate-300">{String(step.description)}</p>
               <ul className="mt-3 space-y-1.5 text-sm">
@@ -310,18 +327,35 @@ router.post("/projects",
         </div>
       </section>
 
-      {/* ===== TECH STACK ===== */}
+      {/* ===== TECHNICAL EXPERTISE / TECH STACK ===== */}
       <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
-        <Kicker>[02/04] // SKILLS</Kicker>
-        <Title pre="Technical" gold="Index" />
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">My Tech Stack — technologies and tools I use to build fast, modern web applications.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Kicker>Technical Expertise</Kicker>
+        <Title pre="My Tech" gold="Stack" />
+        <Sub>Tools and technologies I use to build modern, scalable applications.</Sub>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((group) => (
+            <div key={group} className="card p-6">
+              <h3 className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-emerald2">{group}</h3>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {skills.filter((x) => x.category === group).map((skill) => <span key={skill.id} className="chip">{String(skill.name)}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== STRUCTURED CAPABILITIES / TECHNICAL SKILLS ===== */}
+      <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
+        <Kicker>Structured Capabilities</Kicker>
+        <Title pre="Technical Skills &" gold="Specialties" />
+        <Sub>Organized into specialties — premium frontend, secure backend, data and delivery.</Sub>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {skillGroups.map((group) => (
             <div key={group} className="card p-7">
-              <h3 className="text-lg font-extrabold"><span className="gold-text">{group}</span></h3>
+              <h3 className="text-xl font-extrabold"><span className="gold-text">{group}</span></h3>
               <ul className="tech-index mt-4">
                 {skills.filter((x) => x.category === group).map((skill, i) => (
-                  <li key={skill.id} title={String(skill.description || "")}><span>{String(skill.name)}</span><span className="text-gold">{String(i + 1).padStart(2, "0")}</span></li>
+                  <li key={skill.id}><span>{String(skill.name)}</span><span className="text-gold">{String(i + 1).padStart(2, "0")}</span></li>
                 ))}
               </ul>
               {skills.filter((x) => x.category === group && x.description).slice(0, 2).map((skill) => (
@@ -333,8 +367,8 @@ router.post("/projects",
       </section>
 
       {/* ===== SERVICES (numbered) ===== */}
-      <section id="services" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 md:px-8">
-        <Kicker>[02/04] // SERVICES INDEX</Kicker>
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 md:px-8">
+        <Kicker>Services</Kicker>
         <Title pre="Services I" gold="Provide" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((svc, i) => (
@@ -354,35 +388,100 @@ router.post("/projects",
         </div>
       </section>
 
-      {/* ===== FEATURED PROJECTS (large) ===== */}
-      <section id="projects" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-8 md:px-8">
-        <Kicker>[03/04] // PROJECTS</Kicker>
-        <Title pre="Featured" gold="Projects" />
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Recent projects built with Next.js, React, Node.js, Express.js and MongoDB — real systems with live sites and dashboards.</p>
-        <div className="mt-8 grid gap-8">
+      {/* ===== SELECTED WORKS / PORTFOLIO ===== */}
+      <section id="projects" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 md:px-8">
+        <Kicker>Selected Works</Kicker>
+        <Title pre="My" gold="Portfolio" />
+        <Sub>Real projects built with Next.js, React, Node.js, Express.js and MongoDB — live systems with dashboards, booking flows and APIs.</Sub>
+        <h3 className="mt-10 font-mono text-sm font-bold uppercase tracking-[0.25em] text-emerald2">Featured Projects</h3>
+        <div className="mt-5 grid gap-8">
           {featuredList.map((p, i) => <FeaturedProject key={p.id} project={p} flip={i % 2 === 1} />)}
+        </div>
+        {more.length > 0 && (
+          <>
+            <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
+              <h3 className="font-mono text-sm font-bold uppercase tracking-[0.25em] text-emerald2">More Projects</h3>
+              <Link href="/projects" className="btn-ghost !py-2">Search &amp; Filter All →</Link>
+            </div>
+            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((p) => <CompactProject key={p.id} project={p} />)}
+            </div>
+          </>
+        )}
+      </section>
+
+      {/* ===== TECHNICAL DEPTH / BEHIND THE SCENES ===== */}
+      <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
+        <Kicker>Technical Depth</Kicker>
+        <Title pre="Behind the" gold="Scenes" />
+        <Sub>A glimpse into the clean, structured code behind the dashboards — auth, roles and content APIs.</Sub>
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="code-window" aria-hidden="true">
+            <div className="code-head"><span className="code-dot bg-red-400" /><span className="code-dot bg-amber-400" /><span className="code-dot bg-emerald-400" /><span className="ml-2 font-mono text-xs text-white/70">auth / roles.ts</span></div>
+            <pre className="overflow-x-auto p-6 font-mono text-[13px] leading-6 text-emerald-100">{`// One account, three clear roles
+const roleFor = (email: string) =>
+  email === ADMIN_EMAIL ? "admin" : "member";
+
+export function requireRole(...roles) {
+  return async (req, res, next) => {
+    const session = await auth.api
+      .getSession({ headers: req.headers });
+    if (!session) return res.status(401)
+      .json({ success: false });
+    if (!roles.includes(session.user.role))
+      return res.status(403)
+        .json({ success: false });
+    next();
+  };
+}`}</pre>
+          </div>
+          <div className="grid content-start gap-6">
+            {[
+              ["🔐", "Authentication first", "Google and email/password sign-in with first-party session cookies, so login works smoothly on the live domain."],
+              ["🧩", "Dashboard-managed content", "Projects, skills, services, blog and messages are edited from the dashboard — this page reads them live from the API."],
+              ["🖼️", "Image upload pipeline", "Admins upload project images from the dashboard; the server validates type and size before storing them."],
+            ].map(([icon, title, desc]) => (
+              <div key={title} className="card p-6">
+                <h3 className="text-lg font-extrabold">{icon} <span className="gold-text">{title}</span></h3>
+                <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">{desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ===== MORE PROJECTS (compact) ===== */}
-      {more.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><Kicker>[03/04] // MORE PROJECTS</Kicker><Title pre="More" gold="Projects" /></div>
-            <Link href="/projects" className="btn-ghost !py-2">Search & Filter All →</Link>
+      {/* ===== ACADEMIC EXCELLENCE ===== */}
+      <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
+        <Kicker>Academic Excellence</Kicker>
+        <Title pre="Consistency is" gold="Key" />
+        <Sub>Dedication and performance during specialized training at Programming Hero — verified by certificate, not invented scores.</Sub>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="card p-7 text-center">
+            <p className="text-5xl">🏆</p>
+            <h3 className="mt-3 text-xl font-extrabold">Certificate of Completion with Excellence</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">Programming Hero — Complete Web Development Course</p>
+            <span className="chip mt-4">✓ Verified Certificate</span>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {more.map((p) => <CompactProject key={p.id} project={p} />)}
+          <div className="card p-7 text-center">
+            <p className="gold-text font-mono text-5xl font-extrabold">13</p>
+            <h3 className="mt-3 text-xl font-extrabold">Batch 13</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB.</p>
+            <span className="chip mt-4">✓ Full-Stack Curriculum</span>
           </div>
-        </section>
-      )}
+          <div className="card p-7 text-center">
+            <p className="text-5xl">🎓</p>
+            <h3 className="mt-3 text-xl font-extrabold">Class 9 — Netrokona Collectorate School</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">Studying and building real systems for my own school at the same time.</p>
+            <span className="chip mt-4">✓ Student Developer</span>
+          </div>
+        </div>
+      </section>
 
-      {/* ===== JOURNEY / EXPERIENCE & EDUCATION ===== */}
+      {/* ===== EVOLUTION / JOURNEY ===== */}
       <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-        <Kicker>[01/04] // ACADEMIC CHRONICLES</Kicker>
-        <Title pre="Qualification &" gold="Journey" />
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">My Educational Journey — school, certification and real project experience, in one timeline.</p>
-        <div className="mt-5 flex flex-wrap gap-2"><span className="chip">🎓 Education</span><span className="chip">🏆 Certification</span><span className="chip">💼 Project Experience</span><a href={s.github} target="_blank" rel="noreferrer" className="chip">🐙 GitHub Contributions ↗</a></div>
+        <Kicker>Evolution</Kicker>
+        <Title pre="Journey &" gold="Milestones" />
+        <Sub>From classroom to full-stack codebases — a continuous journey of learning and building.</Sub>
         <div className="relative mt-10 grid gap-6 border-l-2 border-emerald2/30 pl-6 md:ml-4">
           {experience.map((e) => (
             <div key={e.id} className="card relative p-7">
@@ -397,9 +496,9 @@ router.post("/projects",
         </div>
       </section>
 
-      {/* ===== TESTIMONIALS (real only) ===== */}
+      {/* ===== TESTIMONIALS (real only) + BLOG ===== */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <Kicker>[03/04] // TESTIMONIALS</Kicker>
+        <Kicker>Testimonials</Kicker>
         <Title pre="Client" gold="Words" />
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.length === 0 && <div className="card p-8 text-center text-slate-600 dark:text-slate-300 sm:col-span-2 lg:col-span-3">Real client testimonials will appear here as projects are delivered. No fake reviews — ever.</div>}
@@ -411,12 +510,8 @@ router.post("/projects",
             </figure>
           ))}
         </div>
-      </section>
-
-      {/* ===== BLOG ===== */}
-      <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><Kicker>[03/04] // FIELD NOTES</Kicker><Title pre="Latest" gold="Articles" /></div>
+        <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
+          <div><Kicker>Field Notes</Kicker><Title pre="Latest" gold="Articles" /></div>
           <Link href="/blog" className="btn-ghost !py-2">All Articles →</Link>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -431,9 +526,9 @@ router.post("/projects",
         </div>
       </section>
 
-      {/* ===== FAQ ===== */}
+      {/* ===== F.A.Q ===== */}
       <section className="mx-auto max-w-4xl px-4 py-12 md:px-8">
-        <div className="text-center"><Kicker>[04/04] // FAQ</Kicker><Title pre="Common" gold="Questions" /></div>
+        <div className="text-center"><Kicker>F.A.Q</Kicker><Title pre="Common" gold="Questions" /></div>
         <div className="mt-8 grid gap-4">
           {faqs.map(([q, a]) => (
             <details key={q} className="card faq-item p-6">
@@ -444,24 +539,23 @@ router.post("/projects",
         </div>
       </section>
 
-      {/* ===== CONTACT ===== */}
+      {/* ===== CONTACT ME / GET IN TOUCH ===== */}
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 md:px-8">
-        <Kicker>[ SECURE CORRESPONDENCE registry ]</Kicker>
-        <Title pre="Communications" gold="Dossier" />
-        <h3 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight">A focused space to discuss your <span className="gold-text">project, idea, or opportunity.</span></h3>
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Have a project in mind, a role to discuss, or an idea worth building? Reach out and let&apos;s talk.</p>
+        <Kicker>Contact Me</Kicker>
+        <Title pre="Get in" gold="Touch" />
+        <Sub>Have a project in mind, a role to discuss, or an idea worth building? Talk to me — or write me your project below.</Sub>
         <div className="mt-8 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
           <div className="card p-7 md:p-8">
-            <h3 className="text-2xl font-extrabold">Get in touch today</h3>
+            <h3 className="text-2xl font-extrabold">Talk to me</h3>
             <p className="mt-2 text-slate-600 dark:text-slate-300">I&apos;m open to discussing new projects, creative ideas and opportunities to build premium web products.</p>
-            {s.availabilityEnabled !== "no" && <p className="mt-2 font-semibold text-emerald2">● {s.availability}</p>}
+            {s.availabilityEnabled !== "no" && <p className="mt-2 font-semibold text-emerald2">● Available for new projects</p>}
             <div className="mt-5 grid gap-3">
-              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ Email · Email Coordinate · {s.email}</a>
-              <a href={`tel:+88${s.phone}`} className="btn-ghost justify-start">📞 Direct Line · {s.phone}</a>
+              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ Email · {s.email}</a>
+              <a href={`tel:+88${s.phone}`} className="btn-ghost justify-start">📞 Call · {s.phone}</a>
               <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer" className="btn-ghost justify-start">💬 WhatsApp · {s.phone}</a>
-              <p className="btn-ghost justify-start">📍 Location · Base Coordinate · {s.location}</p>
+              <p className="btn-ghost justify-start">📍 Location · {s.location}</p>
             </div>
-            <p className="mt-6 font-bold">Connect with me on social media:</p>
+            <p className="mt-6 font-bold">Connect with me:</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <a href={s.github} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">GitHub ↗</a>
               <a href={s.linkedin} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">LinkedIn ↗</a>
@@ -469,7 +563,27 @@ router.post("/projects",
               <a href={s.instagram} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">Instagram ↗</a>
             </div>
           </div>
-          <ContactForm />
+          <div>
+            <h3 className="mb-4 text-2xl font-extrabold">Write me your <span className="gold-text">project</span></h3>
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+
+      {/* ===== PORTFOLIO ASSISTANT (rule-based, honest label) ===== */}
+      <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
+        <div className="text-center">
+          <Kicker>Portfolio Assistant</Kicker>
+          <Title pre="Ask About My" gold="Work" />
+          <p className="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Ask anything about my skills, projects or services — answered instantly from real portfolio data.</p>
+        </div>
+        <div className="mt-8">
+          <PortfolioAssistant data={{
+            name: s.name, email: s.email, phone: s.phone, github: s.github, location: s.location,
+            projects: byOrder.map((p) => String(p.title)),
+            skills: skills.map((x) => String(x.name)),
+            services: services.map((x) => String(x.title)),
+          }} />
         </div>
       </section>
 
@@ -477,8 +591,8 @@ router.post("/projects",
       <section className="premium-bg mt-10 text-white">
         <div className="mx-auto max-w-5xl px-4 py-20 text-center md:px-8">
           <p className="font-mono text-sm font-bold tracking-[0.3em] text-emerald-300">READY WHEN YOU ARE</p>
-          <h2 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">Your idea, <span className="gold-text">built premium.</span></h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/85">Tell me about your project — website, dashboard, booking system or API — and let&apos;s turn it into a fast, polished product.</p>
+          <h2 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">Your vision, <span className="gold-text">built with care.</span></h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/85">Let&apos;s collaborate to build something premium, fast and genuinely useful on the web.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link href="#contact" className="btn-primary">Start a Project →</Link>
             <Link href="/projects" className="btn-ghost !border-white/40 text-white">View My Work</Link>
