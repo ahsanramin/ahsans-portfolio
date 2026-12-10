@@ -26,7 +26,7 @@ const FIELDS: Record<string, { key: string; label: string; textarea?: boolean }[
   skills: [{ key: "name", label: "Skill Name" }, { key: "category", label: "Capability Group" }, { key: "description", label: "What I can build with it", textarea: true }],
   services: [
     { key: "title", label: "Title" }, { key: "icon", label: "Icon (emoji)" },
-    { key: "description", label: "Description", textarea: true }, { key: "deliverables", label: "Deliverables (comma separated)", textarea: true }, { key: "price", label: "Price" },
+    { key: "description", label: "Description", textarea: true }, { key: "deliverables", label: "Deliverables (comma separated)", textarea: true },
   ],
   testimonials: [
     { key: "name", label: "Client Name" }, { key: "role", label: "Client Role / Company" },

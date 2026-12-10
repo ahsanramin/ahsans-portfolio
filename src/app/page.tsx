@@ -379,7 +379,6 @@ router.post("/projects",
               <ul className="mt-3 flex-1 space-y-1.5 text-sm">
                 {bullets(svc.deliverables).map((d) => <li key={d} className="flex gap-2"><span className="text-emerald2">✓</span>{d}</li>)}
               </ul>
-              {svc.price ? <p className="gold-text mt-4 text-lg font-extrabold">{String(svc.price)}</p> : null}
             </div>
           ))}
         </div>

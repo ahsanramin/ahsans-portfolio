@@ -62,6 +62,9 @@ const PROJECT_IMAGES: Record<string, string> = {
 };
 export async function getCollection(name: string): Promise<Item[]> {
   let items = await apiGet<Item[]>(`/api/content/${name}`, []);
+  if (name === "services") {
+    for (const item of items) delete item.price;
+  }
   if (name === "projects") {
     // Removed from the portfolio at the owner's request.
     const removed = new Set(["react-fundamentals", "foundation-program-assignment-1"]);
