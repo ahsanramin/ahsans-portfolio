@@ -66,7 +66,7 @@ export async function getCollection(name: string): Promise<Item[]> {
   const items = await apiGet<Item[]>(`/api/content/${name}`, []);
   if (name === "projects") {
     for (const item of items) {
-      if (!item.image && PROJECT_IMAGES[String(item.id)]) item.image = PROJECT_IMAGES[String(item.id)];
+      if (PROJECT_IMAGES[String(item.id)]) item.image = PROJECT_IMAGES[String(item.id)];
     }
   }
   return items;

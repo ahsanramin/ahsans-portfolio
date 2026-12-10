@@ -184,9 +184,6 @@ export default async function HomePage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/profile.jpg" alt={s.name} width={512} height={640} className="aspect-[4/5] w-full object-cover" />
             </div>
-            <span className="float-chip -left-3 top-8 sm:-left-8">⚡ Next.js · MongoDB</span>
-            <span className="float-chip -right-2 top-1/3 sm:-right-6">🏆 Programming Hero · Batch 13</span>
-            <span className="float-chip -left-2 bottom-16 sm:-left-6">🚀 {projects.length} Real Projects</span>
             <p className="mt-5 text-center font-bold">{s.name} <span className="text-gold">·</span> {s.location}</p>
           </div>
         </div>
