@@ -8,7 +8,7 @@ export const fallbackSettings: Settings = {
   tagline: "Next.js, React, Node.js, Express.js & MongoDB — premium websites, web apps, dashboards and APIs.",
   about: "Full-stack web developer from Netrokona, Bangladesh. Class 9 student at Netrokona Collectorate School and Programming Hero Complete Web Development Course (Batch 13) graduate with Certificate of Completion with Excellence.",
   location: "Netrokona, Bangladesh",
-  photo: "https://github.com/ahsanramin.png",
+  photo: "/profile.jpg",
   email: "ahsanramin25@gmail.com", phone: "01791709212",
   facebook: "https://www.facebook.com/ahsanramin25/",
   linkedin: "https://www.linkedin.com/in/ahsan-labib-ramin/",
@@ -28,8 +28,25 @@ export async function apiGet<T>(path: string, fallback: T): Promise<T> {
 
 export async function getSettings(): Promise<Settings> {
   const s = await apiGet<Settings>("/api/settings", fallbackSettings);
-  // Old ImgBB profile photo is broken ("service unavailable") — use GitHub avatar.
-  if (!s.photo || s.photo.includes("i.ibb.co/S4Q46kFP")) s.photo = "https://github.com/ahsanramin.png";
+  // Bundled local photo — external avatar/ImgBB URLs proved unreliable in hero.
+  if (!s.photo || s.photo.includes("i.ibb.co/S4Q46kFP") || s.photo.includes("github.com/ahsanramin.png")) s.photo = "/profile.jpg";
   return s;
 }
-export const getCollection = (name: string) => apiGet<Item[]>(`/api/content/${name}`, []);
+const PROJECT_IMAGES: Record<string, string> = {
+  "netrokona-collectorate-school": "/projects/netrokona-collectorate-school.jpg",
+  "oasis-biam-laboratory-school": "/projects/oasis-biam-laboratory-school.jpg",
+  legalease: "/projects/legalease.jpg",
+  docappoint: "/projects/docappoint.jpg",
+  "book-vibe": "/projects/book-vibe.jpg",
+  "hero-io": "/projects/hero-io.jpg",
+  "ahsans-portfolio": "/projects/ahsans-portfolio.jpg",
+};
+export async function getCollection(name: string): Promise<Item[]> {
+  const items = await apiGet<Item[]>(`/api/content/${name}`, []);
+  if (name === "projects") {
+    for (const item of items) {
+      if (!item.image && PROJECT_IMAGES[String(item.id)]) item.image = PROJECT_IMAGES[String(item.id)];
+    }
+  }
+  return items;
+}

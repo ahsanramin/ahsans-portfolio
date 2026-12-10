@@ -43,6 +43,12 @@ const COPY: Record<string, { kind: string; description: string; features: string
       "An app-store style interface with searchable app listings, detail pages and an install / uninstall flow. Charts visualise app data while the layout stays fast and responsive from phone to desktop.",
     features: ["App listings & search", "Install / uninstall flow", "Data visualisation charts", "Responsive store layout"],
   },
+  "ahsans-portfolio": {
+    kind: "Full Stack",
+    description:
+      "This premium portfolio itself: a separate Next.js client and Express server with Google and email sign-in, a role-based dashboard, project image upload, blog, resume page and contact inbox — all managed without touching code.",
+    features: ["Role-based admin dashboard", "Project image upload", "Google + email sign-in", "Resume & contact inbox"],
+  },
 };
 
 const split = (v: unknown) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);

@@ -16,12 +16,13 @@ const bullets = (v: unknown) => String(v || "").split(",").map((x) => x.trim()).
 
 /** Truthful fallback so the CV is complete even if the API is unreachable. */
 const fallbackProjects = [
-  { id: "netrokona-collectorate-school", title: "Netrokona Collectorate School", category: "School Website", tech: "Next.js, TypeScript, React, Node.js, Express.js, MongoDB, Tailwind CSS", liveUrl: "https://netrokona-collectorate-school.vercel.app", githubUrl: "https://github.com/ahsanramin/Netrokona-Collectorate-School", order: "1" },
-  { id: "oasis-biam-laboratory-school", title: "Oasis Biam Laboratory School", category: "School Website", tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS", githubUrl: "https://github.com/ahsanramin/Oasis-Biam-Laboratory-School", order: "2" },
-  { id: "legalease", title: "LegalEase", category: "Web Application", tech: "React, Node.js, Express.js, MongoDB, Firebase Auth", githubUrl: "https://github.com/ahsanramin/LEGALEASE-CLIENT-SIDE", order: "3" },
-  { id: "docappoint", title: "DocAppoint", category: "Booking System", tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS", githubUrl: "https://github.com/ahsanramin/DocAppoint-client", order: "4" },
-  { id: "book-vibe", title: "BOOK-VIBE", category: "Web Application", tech: "React, React Router, Tailwind CSS, JavaScript", liveUrl: "https://book-vibe-lime-delta.vercel.app/", githubUrl: "https://github.com/ahsanramin/BOOK-VIBE", order: "5" },
-  { id: "hero-io", title: "HERO.IO", category: "Web Application", tech: "React, React Router, Tailwind CSS, Recharts", liveUrl: "https://hero-io-jade.vercel.app/", githubUrl: "https://github.com/ahsanramin/HERO.IO", order: "6" },
+  { id: "netrokona-collectorate-school", title: "Netrokona Collectorate School", category: "School Website", tech: "Next.js, TypeScript, React, Node.js, Express.js, MongoDB, Tailwind CSS", liveUrl: "https://netrokona-collectorate-school.vercel.app", githubUrl: "https://github.com/ahsanramin/Netrokona-Collectorate-School", image: "/projects/netrokona-collectorate-school.jpg", order: "1" },
+  { id: "oasis-biam-laboratory-school", title: "Oasis Biam Laboratory School", category: "School Website", tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS", liveUrl: "https://oasis-biam-laboratory-school.vercel.app", githubUrl: "https://github.com/ahsanramin/Oasis-Biam-Laboratory-School", image: "/projects/oasis-biam-laboratory-school.jpg", order: "2" },
+  { id: "legalease", title: "LegalEase", category: "Web Application", tech: "React, Node.js, Express.js, MongoDB, Firebase Auth", liveUrl: "https://legalease-client-side.vercel.app", githubUrl: "https://github.com/ahsanramin/LEGALEASE-CLIENT-SIDE", image: "/projects/legalease.jpg", order: "3" },
+  { id: "docappoint", title: "DocAppoint", category: "Booking System", tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS", liveUrl: "https://doc-appoint-client-one.vercel.app", githubUrl: "https://github.com/ahsanramin/DocAppoint-client", image: "/projects/docappoint.jpg", order: "4" },
+  { id: "book-vibe", title: "BOOK-VIBE", category: "Web Application", tech: "React, React Router, Tailwind CSS, JavaScript", liveUrl: "https://book-vibe-lime-delta.vercel.app/", githubUrl: "https://github.com/ahsanramin/BOOK-VIBE", image: "/projects/book-vibe.jpg", order: "5" },
+  { id: "hero-io", title: "HERO.IO", category: "Web Application", tech: "React, React Router, Tailwind CSS, Recharts", liveUrl: "https://hero-io-jade.vercel.app/", githubUrl: "https://github.com/ahsanramin/HERO.IO", image: "/projects/hero-io.jpg", order: "6" },
+  { id: "ahsans-portfolio", title: "Ahsan Labib Ramin — Portfolio", category: "Portfolio Website", tech: "Next.js, TypeScript, Tailwind CSS, Express.js, MongoDB, Better Auth", liveUrl: "https://ahsans-labib-ramin-portfolio.vercel.app", githubUrl: "https://github.com/ahsanramin/ahsans-portfolio", image: "/projects/ahsans-portfolio.jpg", order: "7" },
 ] as Item[];
 
 const fallbackSkills = [
@@ -105,7 +106,7 @@ export default async function ResumePage() {
               <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer">💬 WhatsApp: {s.phone}</a>
               <a href={s.github} target="_blank" rel="noreferrer">🐙 github.com/ahsanramin</a>
               <a href={s.linkedin} target="_blank" rel="noreferrer">💼 linkedin.com/in/ahsan-labib-ramin</a>
-              <a href="https://ahsans-portfolio-black.vercel.app" target="_blank" rel="noreferrer">🌐 ahsans-portfolio-black.vercel.app</a>
+              <a href="https://ahsans-labib-ramin-portfolio.vercel.app" target="_blank" rel="noreferrer">🌐 ahsans-labib-ramin-portfolio.vercel.app</a>
             </div>
           </header>
 
@@ -116,7 +117,7 @@ export default async function ResumePage() {
               <div className="mt-6 grid gap-4">
                 {[
                   ["Main Founder & Developer — Netrokona Collectorate School Website", "Designed, built and deployed the school's live full-stack web application: online admission with document uploads, notices, teachers, gallery, events, reviews, Google sign-in and a role-based admin dashboard used by the school.", "Live · Next.js · Express · MongoDB"],
-                  ["Full-Stack Project Developer", "Built and deployed complete client + server systems — school platforms, a legal services app, a doctor booking system, and this portfolio with its own role-based dashboard, image upload and contact inbox.", "6 real projects · Vercel"],
+                  ["Full-Stack Project Developer", "Built and deployed complete client + server systems — school platforms, a legal services app, a doctor booking system, and this portfolio with its own role-based dashboard, image upload and contact inbox.", "7 real projects · Vercel"],
                   ["Programming Hero — Complete Web Development Course (Batch 13)", "Certificate of Completion with Excellence. HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB.", "Certified · Excellence"],
                   ["Class 9 — Netrokona Collectorate School", "Student at Netrokona Collectorate School, Netrokona, Bangladesh, building real production software alongside studies.", "Netrokona, Bangladesh"],
                 ].map(([title, body, tag]) => (
@@ -139,6 +140,10 @@ export default async function ResumePage() {
                   const copy = projectCopy(p);
                   return (
                     <div key={p.id} className="resume-row">
+                      {p.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={String(p.image)} alt={String(p.title)} width={160} height={120} className="h-24 w-32 shrink-0 rounded-2xl object-cover print:hidden" />
+                      ) : null}
                       <div className="min-w-0">
                         <h3 className="text-lg font-extrabold">
                           <span className="mr-2 font-mono text-sm text-emerald2">{String(i + 1).padStart(2, "0")}</span>

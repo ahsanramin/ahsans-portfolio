@@ -183,7 +183,7 @@ export default async function HomePage() {
           <div className="rise rise-2 relative mx-auto w-full max-w-sm">
             <div className="photo-frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.photo} alt={s.name} className="aspect-[4/5] w-full object-cover" />
+              <img src="/profile.jpg" alt={s.name} width={512} height={640} className="aspect-[4/5] w-full object-cover" />
             </div>
             <span className="float-chip -left-3 top-8 sm:-left-8">⚡ Next.js · MongoDB</span>
             <span className="float-chip -right-2 top-1/3 sm:-right-6">🏆 Programming Hero · Batch 13</span>
