@@ -10,7 +10,7 @@ export default function RegisterPage() {
   const [busy, setBusy] = useState(false);
 
   return (
-    <section className="mx-auto flex max-w-md flex-col px-4 py-16">
+    <section className="premium-bg -mb-20 px-4 py-16"><div className="mx-auto flex max-w-md flex-col">
       <div className="card p-8">
         <h1 className="text-2xl font-extrabold">Create <span className="gold-text">Account</span></h1>
         <p className="mt-2 text-slate-600 dark:text-slate-300">Register to access the dashboard. New accounts start with member access.</p>
@@ -61,7 +61,7 @@ export default function RegisterPage() {
         <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-300">
           Already have an account? <Link href="/login" className="font-bold text-emerald2 hover:underline">Login</Link>
         </p>
-      </div>
+      </div></div>
     </section>
   );
 }

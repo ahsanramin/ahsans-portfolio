@@ -26,5 +26,10 @@ export async function apiGet<T>(path: string, fallback: T): Promise<T> {
   } catch { return fallback; }
 }
 
-export const getSettings = () => apiGet<Settings>("/api/settings", fallbackSettings);
+export async function getSettings(): Promise<Settings> {
+  const s = await apiGet<Settings>("/api/settings", fallbackSettings);
+  // Old ImgBB profile photo is broken ("service unavailable") — use GitHub avatar.
+  if (!s.photo || s.photo.includes("i.ibb.co/S4Q46kFP")) s.photo = "https://github.com/ahsanramin.png";
+  return s;
+}
 export const getCollection = (name: string) => apiGet<Item[]>(`/api/content/${name}`, []);
