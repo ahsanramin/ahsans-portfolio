@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getCollection } from "@/lib/api";
+export const dynamic = "force-dynamic";
+export default async function ProjectDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const projects = await getCollection("projects");
+  const project = projects.find((p) => p.id === id);
+  if (!project) notFound();
+  const tech = String(project.tech || "").split(",").map((t) => t.trim()).filter(Boolean);
+  return (
+    <section className="mx-auto max-w-5xl px-4 py-14 md:px-8">
+      <Link href="/projects" className="font-semibold text-emerald2">← All Projects</Link>
+      <div className="card mt-6 overflow-hidden">
+        {project.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={String(project.image)} alt={String(project.title)} className="max-h-96 w-full object-cover" />
+        ) : (
+          <div className="premium-bg flex h-56 items-center justify-center px-6 text-center text-3xl font-extrabold text-white">{String(project.title)}</div>
+        )}
+        <div className="p-6 md:p-10">
+          <span className="chip">{String(project.category || "Project")}</span>
+          <h1 className="mt-3 text-3xl font-extrabold md:text-4xl">{String(project.title)}</h1>
+          <p className="mt-4 text-lg leading-relaxed">{String(project.longDescription || project.description)}</p>
+          {project.features ? (<>
+            <h2 className="mt-8 font-bold">Key Features</h2>
+            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              {String(project.features).split(",").map((f) => f.trim()).filter(Boolean).map((f) => (
+                <li key={f} className="flex gap-2"><span className="text-emerald2">✓</span>{f}</li>
+              ))}
+            </ul>
+          </>) : null}
+          <h2 className="mt-8 font-bold">Tech Stack</h2>
+          <div className="mt-2 flex flex-wrap gap-2">{tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-primary">Live Website ↗</a> : null}
+            {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost">View Code on GitHub ↗</a> : null}
+            <Link href="/contact" className="btn-ghost">Build Something Like This</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

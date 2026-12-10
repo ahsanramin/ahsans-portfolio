@@ -1,0 +1,30 @@
+import type { Item, Settings } from "./types";
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+export const fallbackSettings: Settings = {
+  name: "Ahsan Labib Ramin",
+  headline: "Full-Stack Web Developer",
+  tagline: "Next.js, React, Node.js, Express.js & MongoDB — premium websites, web apps, dashboards and APIs.",
+  about: "Full-stack web developer from Netrokona, Bangladesh. Class 9 student at Netrokona Collectorate School and Programming Hero Complete Web Development Course (Batch 13) graduate with Certificate of Completion with Excellence.",
+  location: "Netrokona, Bangladesh",
+  photo: "https://i.ibb.co/S4Q46kFP/b97c00b49bae.jpg",
+  email: "ahsanramin25@gmail.com", phone: "01791709212",
+  facebook: "https://www.facebook.com/ahsanramin25/",
+  linkedin: "https://www.linkedin.com/in/ahsan-labib-ramin/",
+  instagram: "https://www.instagram.com/ahsanramin25/",
+  github: "https://github.com/ahsanramin",
+  availability: "Available for freelance projects", availabilityEnabled: "yes",
+};
+
+/** Server-side fetch from the portfolio server API (no-store: always fresh). */
+export async function apiGet<T>(path: string, fallback: T): Promise<T> {
+  try {
+    const res = await fetch(`${API_URL}${path}`, { cache: "no-store" });
+    const json = await res.json().catch(() => null);
+    return json?.success ? (json.data as T) : fallback;
+  } catch { return fallback; }
+}
+
+export const getSettings = () => apiGet<Settings>("/api/settings", fallbackSettings);
+export const getCollection = (name: string) => apiGet<Item[]>(`/api/content/${name}`, []);

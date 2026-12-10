@@ -1,0 +1,170 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { Item, Settings } from "@/lib/types";
+
+export function ThemeToggle() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const isDark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDark(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
+  return (
+    <button
+      aria-label="Toggle dark mode"
+      className="rounded-full border border-slate-300 dark:border-white/20 px-3 py-1.5 text-sm"
+      onClick={() => {
+        const next = !dark; setDark(next);
+        document.documentElement.classList.toggle("dark", next);
+        localStorage.setItem("theme", next ? "dark" : "light");
+      }}
+    >{dark ? "☀️ Light" : "🌙 Dark"}</button>
+  );
+}
+
+export function Navbar({ settings }: { settings: Settings }) {
+  const [open, setOpen] = useState(false);
+  const links = [["Home", "/"], ["Projects", "/projects"], ["Blog", "/blog"], ["Contact", "/contact"], ["Dashboard", "/dashboard"]];
+  return (
+    <header className="sticky top-0 z-40 glass">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+        <Link href="/" className="flex items-center gap-2 text-lg font-extrabold">{settings.name.split(" ")[0]}<span className="gold-text">.dev</span>
+          {settings.availabilityEnabled !== "no" && <span title={settings.availability} className="h-2.5 w-2.5 rounded-full bg-emerald-500" />}</Link>
+        <div className="hidden items-center gap-6 md:flex">
+          {links.map(([label, href]) => <Link key={href} href={href} className="font-medium hover:text-emerald2">{label}</Link>)}
+          <ThemeToggle />
+          <Link href="/contact" className="btn-primary !px-5 !py-2">Hire Me</Link>
+        </div>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button aria-label="Menu" className="rounded-lg border px-3 py-1.5" onClick={() => setOpen(!open)}>☰</button>
+        </div>
+      </nav>
+      {open && (
+        <div className="flex flex-col gap-2 px-4 pb-4 md:hidden">
+          {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-medium hover:bg-emerald2/10">{label}</Link>)}
+        </div>
+      )}
+    </header>
+  );
+}
+
+export function Footer({ settings }: { settings: Settings }) {
+  return (
+    <footer className="premium-bg mt-20 text-white">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-8">
+        <div>
+          <p className="text-xl font-extrabold">{settings.name}</p>
+          <p className="mt-2 text-white/80">{settings.headline} — {settings.location}</p>
+          <p className="mt-2 text-emerald-300">{settings.availability}</p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <p className="font-bold text-gold">Quick Links</p>
+          <Link href="/projects">Projects</Link><Link href="/blog">Blog</Link>
+          <Link href="/contact">Contact</Link><Link href="/dashboard">Dashboard</Link>
+        </div>
+        <div className="flex flex-col gap-2">
+          <p className="font-bold text-gold">Connect</p>
+          <a href={`mailto:${settings.email}`}>{settings.email}</a>
+          <a href={`https://wa.me/88${settings.phone}`} target="_blank" rel="noreferrer">WhatsApp: {settings.phone}</a>
+          <a href={settings.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={settings.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={settings.facebook} target="_blank" rel="noreferrer">Facebook</a>
+          <a href={settings.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </div>
+      <p className="border-t border-white/10 py-4 text-center text-sm text-white/70">© {new Date().getFullYear()} {settings.name}. Crafted with Next.js, TypeScript & MongoDB.</p>
+    </footer>
+  );
+}
+
+export function ProjectCard({ project }: { project: Item }) {
+  const tech = String(project.tech || "").split(",").map((t) => t.trim()).filter(Boolean);
+  return (
+    <article className="card flex flex-col overflow-hidden">
+      {project.image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={String(project.image)} alt={String(project.title)} className="h-44 w-full object-cover" />
+      ) : (
+        <div className="premium-bg flex h-44 items-center justify-center px-6 text-center text-2xl font-extrabold text-white">{String(project.title)}</div>
+      )}
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <span className="chip w-fit">{String(project.category || "Project")}</span>
+        <h3 className="text-xl font-bold">{String(project.title)}</h3>
+        <p className="text-slate-600 dark:text-slate-300">{String(project.description)}</p>
+        {project.features ? (
+          <ul className="flex-1 space-y-1.5 text-sm">
+            {String(project.features).split(",").map((f) => f.trim()).filter(Boolean).slice(0, 5).map((f) => (
+              <li key={f} className="flex gap-2"><span className="text-emerald2">✓</span>{f}</li>
+            ))}
+          </ul>
+        ) : <span className="flex-1" />}
+        <div className="flex flex-wrap gap-1.5">{tech.slice(0, 5).map((t) => <span key={t} className="chip">{t}</span>)}</div>
+        <div className="flex flex-wrap gap-2 pt-2">
+          <Link href={`/projects/${project.id}`} className="btn-primary !px-4 !py-2 text-sm">Details</Link>
+          {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Live Site ↗</a> : null}
+          {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">GitHub ↗</a> : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function ContactForm() {
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  return (
+    <form
+      className="card grid gap-4 p-6 md:p-8"
+      onSubmit={async (e) => {
+        e.preventDefault(); setBusy(true); setStatus("");
+        const form = new FormData(e.currentTarget);
+        const res = await fetch("/api/messages", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(form.entries())),
+        });
+        const json = await res.json().catch(() => null);
+        setBusy(false);
+        if (json?.success) { setStatus("✅ Message sent successfully. I will reply soon!"); e.currentTarget.reset(); }
+        else setStatus(`❌ ${json?.message || "Something went wrong. Please try again."}`);
+      }}
+    >
+      <div className="grid gap-4 md:grid-cols-2">
+        <div><label className="label">Your Name *</label><input name="name" required className="input" placeholder="Full name" /></div>
+        <div><label className="label">Your Email *</label><input name="email" type="email" required className="input" placeholder="you@example.com" /></div>
+      </div>
+      <div><label className="label">Subject</label><input name="subject" className="input" placeholder="Project enquiry" /></div>
+      <div><label className="label">Message *</label><textarea name="body" required rows={5} className="input" placeholder="Tell me about your project..." /></div>
+      <button disabled={busy} className="btn-primary">{busy ? "Sending..." : "Send Message"}</button>
+      {status && <p className="font-medium">{status}</p>}
+    </form>
+  );
+}
+
+export function ProjectExplorer({ projects }: { projects: Item[] }) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const categories = ["All", ...Array.from(new Set(projects.map((p) => String(p.category || "Project"))))];
+  const filtered = projects.filter((p) => {
+    const hay = `${p.title} ${p.description} ${p.tech} ${p.category}`.toLowerCase();
+    return (category === "All" || p.category === category) && hay.includes(query.toLowerCase());
+  });
+  return (
+    <div>
+      <div className="mb-8 flex flex-col gap-3 md:flex-row">
+        <input className="input md:max-w-sm" placeholder="Search projects or tech..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <div className="flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <button key={c} onClick={() => setCategory(c)}
+              className={`rounded-full px-4 py-2 text-sm font-semibold ${category === c ? "bg-emerald2 text-white" : "border border-slate-300 dark:border-white/20"}`}>{c}</button>
+          ))}
+        </div>
+      </div>
+      {filtered.length === 0
+        ? <p className="card p-8 text-center">No projects match your search yet.</p>
+        : <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{filtered.map((p) => <ProjectCard key={p.id} project={p} />)}</div>}
+    </div>
+  );
+}

@@ -1,0 +1,10 @@
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: { remotePatterns: [{ protocol: "https", hostname: "i.ibb.co" }, { protocol: "https", hostname: "i.ibb.co.com" }] },
+  // Proxy API + auth through the client domain so auth cookies stay first-party.
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
+  },
+};
+export default nextConfig;
