@@ -192,7 +192,7 @@ export default async function HomePage() {
               system, not disconnected pieces.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {["Class 9 · Netrokona Collectorate School", "Main Founder & Developer — School Website", "Programming Hero Batch 13 — Excellence"].map((b) => <span key={b} className="chip">{b}</span>)}
+              {["Full-Stack Development", "Next.js", "UI/UX Design", "Performance Optimisation", "Class 9 · Netrokona Collectorate School", "Main Founder & Developer — School Website", "Programming Hero Batch 13 — Excellence"].map((b) => <span key={b} className="chip">{b}</span>)}
             </div>
           </div>
           <div className="grid gap-6">
@@ -328,8 +328,9 @@ router.post("/projects",
 
       {/* ===== FEATURED PROJECTS (large) ===== */}
       <section id="projects" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-8 md:px-8">
-        <Kicker>SELECTED WORKS</Kicker>
+        <Kicker>RECENT PROJECTS · SELECTED WORKS</Kicker>
         <Title pre="Featured" gold="Projects" />
+        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Recent projects built with Next.js, React, Node.js, Express.js and MongoDB — real systems with live sites and dashboards.</p>
         <div className="mt-8 grid gap-8">
           {featuredList.map((p, i) => <FeaturedProject key={p.id} project={p} flip={i % 2 === 1} />)}
         </div>
@@ -350,8 +351,10 @@ router.post("/projects",
 
       {/* ===== JOURNEY / EXPERIENCE & EDUCATION ===== */}
       <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-        <Kicker>PROFESSIONAL JOURNEY</Kicker>
-        <Title pre="Experience &" gold="Education" />
+        <Kicker>QUALIFICATION</Kicker>
+        <Title pre="Qualification &" gold="Journey" />
+        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">My Educational Journey — school, certification and real project experience, in one timeline.</p>
+        <div className="mt-5 flex flex-wrap gap-2"><span className="chip">🎓 Education</span><span className="chip">🏆 Certification</span><span className="chip">💼 Project Experience</span></div>
         <div className="relative mt-10 grid gap-6 border-l-2 border-emerald2/30 pl-6 md:ml-4">
           {experience.map((e) => (
             <div key={e.id} className="card relative p-7">
@@ -415,21 +418,27 @@ router.post("/projects",
 
       {/* ===== CONTACT ===== */}
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 md:px-8">
-        <Kicker>CONTACT</Kicker>
-        <Title pre="Get in" gold="Touch" />
+        <Kicker>CONTACT ME</Kicker>
+        <Title pre="Contact" gold="Me" />
+        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Have a project in mind? Let&apos;s connect and discuss how I can help bring your idea to life.</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
           <div className="card p-7 md:p-8">
-            <h3 className="text-2xl font-extrabold">Let&apos;s work together</h3>
+            <h3 className="text-2xl font-extrabold">Get in touch today</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">I&apos;m open to discussing new projects, creative ideas and opportunities to build premium web products.</p>
             {s.availabilityEnabled !== "no" && <p className="mt-2 font-semibold text-emerald2">● {s.availability}</p>}
             <div className="mt-5 grid gap-3">
-              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ {s.email}</a>
-              <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer" className="btn-ghost justify-start">💬 WhatsApp: {s.phone}</a>
-              <a href={s.linkedin} target="_blank" rel="noreferrer" className="btn-ghost justify-start">LinkedIn ↗</a>
-              <a href={s.facebook} target="_blank" rel="noreferrer" className="btn-ghost justify-start">Facebook ↗</a>
-              <a href={s.instagram} target="_blank" rel="noreferrer" className="btn-ghost justify-start">Instagram ↗</a>
-              <a href={s.github} target="_blank" rel="noreferrer" className="btn-ghost justify-start">GitHub ↗</a>
+              <a href={`mailto:${s.email}`} className="btn-ghost justify-start">✉️ Email Me · {s.email}</a>
+              <a href={`tel:+88${s.phone}`} className="btn-ghost justify-start">📞 Call Me · {s.phone}</a>
+              <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer" className="btn-ghost justify-start">💬 WhatsApp · {s.phone}</a>
+              <p className="btn-ghost justify-start">📍 Location · {s.location}</p>
             </div>
-            <p className="mt-5 text-slate-600 dark:text-slate-300">📍 {s.location}</p>
+            <p className="mt-6 font-bold">Connect with me</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a href={s.github} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">GitHub ↗</a>
+              <a href={s.linkedin} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">LinkedIn ↗</a>
+              <a href={s.facebook} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">Facebook ↗</a>
+              <a href={s.instagram} target="_blank" rel="noreferrer" className="social-pill !border-emerald-600/30 dark:!border-white/25">Instagram ↗</a>
+            </div>
           </div>
           <ContactForm />
         </div>

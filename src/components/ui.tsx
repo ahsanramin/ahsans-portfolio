@@ -75,11 +75,14 @@ export function Footer({ settings }: { settings: Settings }) {
         <div>
           <p className="flex items-center gap-3 text-2xl font-extrabold"><span className="logo-mark">{settings.name.charAt(0)}</span><span className="gold-text">{settings.name}</span></p>
           <p className="mt-2 text-white/80">{settings.headline} — {settings.location}</p>
+          <p className="mt-2 leading-relaxed text-white/75">Building premium, responsive, full-stack web applications with Next.js, Node.js and MongoDB.</p>
           <p className="mt-2 text-emerald-300">{settings.availability}</p>
         </div>
         <div className="flex flex-col gap-2">
-          <p className="font-bold text-gold">Quick Links</p>
-          <Link href="/projects" className="footer-link">Projects</Link><Link href="/blog" className="footer-link">Blog</Link>
+          <p className="font-bold text-gold">About</p>
+          <Link href="/#about" className="footer-link">About Me</Link><Link href="/blog" className="footer-link">Blog</Link>
+          <Link href="/projects" className="footer-link">Work</Link><Link href="/#services" className="footer-link">Services</Link>
+          <p className="mt-3 font-bold text-gold">Resources</p>
           <Link href="/contact" className="footer-link">Contact</Link><Link href="/dashboard" className="footer-link">Dashboard</Link>
         </div>
         <div className="flex flex-col gap-2">
