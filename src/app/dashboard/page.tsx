@@ -20,6 +20,8 @@ const FIELDS: Record<string, { key: string; label: string; textarea?: boolean }[
     { key: "liveUrl", label: "Live URL" }, { key: "githubUrl", label: "GitHub URL" },
     { key: "image", label: "Project Image" }, { key: "tier", label: "Tier (featured/more)" }, { key: "order", label: "Display Order (1, 2, 3...)" },
     { key: "features", label: "Key Features (comma separated, 3-5)", textarea: true },
+    { key: "problem", label: "Case Study: The Problem", textarea: true },
+    { key: "outcome", label: "Case Study: The Outcome", textarea: true },
   ],
   skills: [{ key: "name", label: "Skill Name" }, { key: "category", label: "Capability Group" }, { key: "description", label: "What I can build with it", textarea: true }],
   services: [

@@ -22,6 +22,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
           <span className="chip">{String(project.category || "Project")}</span>
           <h1 className="mt-3 text-3xl font-extrabold md:text-4xl">{String(project.title)}</h1>
           <p className="mt-4 text-lg leading-relaxed">{String(project.longDescription || project.description)}</p>
+          {project.problem ? (<>
+            <h2 className="mt-8 font-bold">The Problem</h2>
+            <p className="mt-2 leading-relaxed">{String(project.problem)}</p>
+          </>) : null}
           {project.features ? (<>
             <h2 className="mt-8 font-bold">Key Features</h2>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -29,6 +33,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
                 <li key={f} className="flex gap-2"><span className="text-emerald2">✓</span>{f}</li>
               ))}
             </ul>
+          </>) : null}
+          {project.outcome ? (<>
+            <h2 className="mt-8 font-bold">The Outcome</h2>
+            <p className="mt-2 leading-relaxed">{String(project.outcome)}</p>
           </>) : null}
           <h2 className="mt-8 font-bold">Tech Stack</h2>
           <div className="mt-2 flex flex-wrap gap-2">{tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>

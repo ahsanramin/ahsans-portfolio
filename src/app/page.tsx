@@ -174,10 +174,11 @@ export default async function HomePage() {
       </section>
 
       {/* TESTIMONIALS — only real ones */}
-      {testimonials.length > 0 && (
+      {true && (
         <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
           <SectionLabel index="08" title="Client Testimonials" />
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.length === 0 && <div className="card p-8 text-center text-slate-600 dark:text-slate-300 sm:col-span-2 lg:col-span-3">Real client testimonials will appear here as projects are delivered. No fake reviews — ever.</div>}
             {testimonials.map((t) => (
               <figure key={t.id} className="card p-6">
                 <p className="text-gold">{"★".repeat(Math.min(5, Number(t.rating) || 5))}</p>
