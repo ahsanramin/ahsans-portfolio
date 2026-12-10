@@ -18,7 +18,7 @@ const FIELDS: Record<string, { key: string; label: string; textarea?: boolean }[
     { key: "longDescription", label: "Long Description", textarea: true },
     { key: "tech", label: "Tech Stack (comma separated)" },
     { key: "liveUrl", label: "Live URL" }, { key: "githubUrl", label: "GitHub URL" },
-    { key: "image", label: "Image URL" }, { key: "tier", label: "Tier (featured/more)" }, { key: "order", label: "Display Order (1, 2, 3...)" },
+    { key: "image", label: "Project Image" }, { key: "tier", label: "Tier (featured/more)" }, { key: "order", label: "Display Order (1, 2, 3...)" },
     { key: "features", label: "Key Features (comma separated, 3-5)", textarea: true },
   ],
   skills: [{ key: "name", label: "Skill Name" }, { key: "category", label: "Capability Group" }, { key: "description", label: "What I can build with it", textarea: true }],
@@ -28,12 +28,12 @@ const FIELDS: Record<string, { key: string; label: string; textarea?: boolean }[
   ],
   testimonials: [
     { key: "name", label: "Client Name" }, { key: "role", label: "Client Role / Company" },
-    { key: "quote", label: "Quote", textarea: true }, { key: "rating", label: "Rating (1-5)" },
+    { key: "quote", label: "Quote", textarea: true }, { key: "rating", label: "Rating (1-5)" }, { key: "image", label: "Client Photo" },
   ],
   posts: [
     { key: "title", label: "Title" }, { key: "slug", label: "Slug" },
     { key: "excerpt", label: "Excerpt", textarea: true }, { key: "body", label: "Body", textarea: true },
-    { key: "date", label: "Date" }, { key: "tags", label: "Tags (comma separated)" },
+    { key: "date", label: "Date" }, { key: "tags", label: "Tags (comma separated)" }, { key: "image", label: "Cover Image" },
   ],
   experience: [
     { key: "title", label: "Title" }, { key: "organization", label: "Organization" },
@@ -61,6 +61,47 @@ async function api(path: string, method = "GET", body?: unknown) {
   const json = await res.json().catch(() => null);
   if (!json?.success) throw new Error(json?.message || `Request failed (${res.status})`);
   return json.data;
+}
+
+
+function ImageUploadField({ name, label, initial }: { name: string; label: string; initial: string }) {
+  const [url, setUrl] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const onFile = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true); setUploadError("");
+    try {
+      const form = new FormData();
+      form.append("image", file);
+      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const json = await res.json().catch(() => null);
+      if (!json?.success) throw new Error(json?.message || `Upload failed (${res.status})`);
+      setUrl(json.data.url);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : "Upload failed.");
+    } finally { setBusy(false); }
+  };
+  return (
+    <div>
+      <label className="label">{label}</label>
+      <input type="hidden" name={name} value={url} />
+      {url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={url} alt="Uploaded preview" className="mb-3 h-36 w-full rounded-xl object-cover" />
+      )}
+      <div className="flex flex-wrap items-center gap-2">
+        <label className={`btn-ghost cursor-pointer !px-4 !py-2 text-sm ${busy ? "pointer-events-none opacity-60" : ""}`}>
+          {busy ? "Uploading..." : url ? "Change Image" : "Upload Image"}
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" disabled={busy}
+            onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        {url && <button type="button" className="btn-danger" onClick={() => setUrl("")}>Remove</button>}
+      </div>
+      <input className="input mt-2" placeholder="...or paste image URL" value={url} onChange={(e) => setUrl(e.target.value)} />
+      {uploadError && <p className="mt-2 text-sm font-medium text-red-600 dark:text-red-300">{uploadError}</p>}
+    </div>
+  );
 }
 
 export default function DashboardPage() {
@@ -124,11 +165,15 @@ export default function DashboardPage() {
             <h3 className="font-bold">{creating ? `Add ${TITLES[name].slice(0, -1)}` : `Edit: ${itemTitle(formItem)}`}</h3>
             <div className="grid gap-4 md:grid-cols-2">
               {FIELDS[name].map((f) => (
-                <div key={f.key} className={f.textarea ? "md:col-span-2" : ""}>
-                  <label className="label">{f.label}</label>
-                  {f.textarea
-                    ? <textarea name={f.key} rows={4} className="input" defaultValue={String(formItem[f.key] ?? "")} />
-                    : <input name={f.key} className="input" defaultValue={String(formItem[f.key] ?? "")} />}
+                <div key={f.key} className={f.textarea || f.key === "image" ? "md:col-span-2" : ""}>
+                  {f.key === "image"
+                    ? <ImageUploadField name={f.key} label={f.label} initial={String(formItem[f.key] ?? "")} />
+                    : (<>
+                        <label className="label">{f.label}</label>
+                        {f.textarea
+                          ? <textarea name={f.key} rows={4} className="input" defaultValue={String(formItem[f.key] ?? "")} />
+                          : <input name={f.key} className="input" defaultValue={String(formItem[f.key] ?? "")} />}
+                      </>)}
                 </div>
               ))}
             </div>
@@ -285,11 +330,15 @@ export default function DashboardPage() {
               void run(() => api("/api/settings", "PUT", values), "Settings saved. The public site is updated.");
             }}>
               {(Object.keys(data.settings) as (keyof Settings)[]).map((key) => (
-                <div key={key} className={key === "about" || key === "tagline" ? "md:col-span-2" : ""}>
-                  <label className="label capitalize">{key}</label>
-                  {key === "about" || key === "tagline"
-                    ? <textarea name={key} rows={4} className="input" defaultValue={data.settings[key]} />
-                    : <input name={key} className="input" defaultValue={data.settings[key]} />}
+                <div key={key} className={key === "about" || key === "tagline" || key === "photo" ? "md:col-span-2" : ""}>
+                  {key === "photo"
+                    ? <ImageUploadField name={key} label="Profile Photo" initial={data.settings[key]} />
+                    : (<>
+                        <label className="label capitalize">{key}</label>
+                        {key === "about" || key === "tagline"
+                          ? <textarea name={key} rows={4} className="input" defaultValue={data.settings[key]} />
+                          : <input name={key} className="input" defaultValue={data.settings[key]} />}
+                      </>)}
                 </div>
               ))}
               <button className="btn-primary !py-2 md:col-span-2">Save Settings</button>
