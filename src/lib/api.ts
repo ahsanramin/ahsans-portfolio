@@ -44,7 +44,6 @@ const PROJECT_IMAGES: Record<string, string> = {
   "english-janala": "/projects/english-janala.jpg",
   "fitness": "/projects/fitness.jpg",
   "job-application-tracker": "/projects/job-application-tracker.jpg",
-  "react-fundamentals": "/projects/react-fundamentals.jpg",
   "green-earth": "/projects/green-earth.jpg",
   "knowledge-vault": "/projects/knowledge-vault.jpg",
   "hero-play-store": "/projects/hero-play-store.jpg",
@@ -59,12 +58,14 @@ const PROJECT_IMAGES: Record<string, string> = {
   "digitools": "/projects/digitools.jpg",
   "qurbanir-hat": "/projects/qurbanir-hat.jpg",
   "bpl-dream-11": "/projects/bpl-dream-11.jpg",
-  "foundation-program-assignment-1": "/projects/foundation-program-assignment-1.jpg",
   "g3-architects": "/projects/g3-architects.jpg",
 };
 export async function getCollection(name: string): Promise<Item[]> {
-  const items = await apiGet<Item[]>(`/api/content/${name}`, []);
+  let items = await apiGet<Item[]>(`/api/content/${name}`, []);
   if (name === "projects") {
+    // Removed from the portfolio at the owner's request.
+    const removed = new Set(["react-fundamentals", "foundation-program-assignment-1"]);
+    items = items.filter((item) => !removed.has(String(item.id)) && item.title !== "React Fundamentals" && item.title !== "Foundation Program Assignment 1");
     for (const item of items) {
       if (PROJECT_IMAGES[String(item.id)]) item.image = PROJECT_IMAGES[String(item.id)];
     }
