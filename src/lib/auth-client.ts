@@ -6,6 +6,6 @@ import { inferAdditionalFields } from "better-auth/client/plugins";
 // keeping session cookies first-party.
 export const authClient = createAuthClient({
   baseURL: typeof window !== "undefined" ? window.location.origin : process.env.NEXT_PUBLIC_SITE_URL,
-  plugins: [inferAdditionalFields({ user: { role: { type: "string" } } })],
+  plugins: [inferAdditionalFields({ user: { role: { type: "string", required: false } } })],
 });
-export const { signIn, signOut, useSession } = authClient;
+export const { signIn, signUp, signOut, useSession } = authClient;

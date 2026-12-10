@@ -1,6 +1,6 @@
 import type { Item, Settings } from "./types";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://ahsans-portfolio-server.vercel.app" : "http://localhost:5000");
 
 export const fallbackSettings: Settings = {
   name: "Ahsan Labib Ramin",
@@ -8,7 +8,7 @@ export const fallbackSettings: Settings = {
   tagline: "Next.js, React, Node.js, Express.js & MongoDB — premium websites, web apps, dashboards and APIs.",
   about: "Full-stack web developer from Netrokona, Bangladesh. Class 9 student at Netrokona Collectorate School and Programming Hero Complete Web Development Course (Batch 13) graduate with Certificate of Completion with Excellence.",
   location: "Netrokona, Bangladesh",
-  photo: "https://i.ibb.co/S4Q46kFP/b97c00b49bae.jpg",
+  photo: "https://github.com/ahsanramin.png",
   email: "ahsanramin25@gmail.com", phone: "01791709212",
   facebook: "https://www.facebook.com/ahsanramin25/",
   linkedin: "https://www.linkedin.com/in/ahsan-labib-ramin/",

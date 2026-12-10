@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Item, Settings } from "@/lib/types";
+import { useSession } from "@/lib/auth-client";
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
@@ -26,7 +27,8 @@ export function ThemeToggle() {
 
 export function Navbar({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false);
-  const links = [["Home", "/"], ["Projects", "/projects"], ["Blog", "/blog"], ["Contact", "/contact"], ["Dashboard", "/dashboard"]];
+  const { data: session } = useSession();
+  const links = [["Home", "/"], ["Projects", "/projects"], ["Blog", "/blog"], ["Contact", "/contact"]];
   return (
     <header className="sticky top-0 z-40 glass">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
@@ -35,7 +37,14 @@ export function Navbar({ settings }: { settings: Settings }) {
         <div className="hidden items-center gap-6 md:flex">
           {links.map(([label, href]) => <Link key={href} href={href} className="font-medium hover:text-emerald2">{label}</Link>)}
           <ThemeToggle />
-          <Link href="/contact" className="btn-primary !px-5 !py-2">Hire Me</Link>
+          {session?.user ? (
+            <Link href="/dashboard" className="btn-primary !px-5 !py-2">Dashboard</Link>
+          ) : (
+            <>
+              <Link href="/login" className="btn-ghost !px-5 !py-2">Login</Link>
+              <Link href="/register" className="btn-primary !px-5 !py-2">Register</Link>
+            </>
+          )}
         </div>
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
@@ -45,6 +54,14 @@ export function Navbar({ settings }: { settings: Settings }) {
       {open && (
         <div className="flex flex-col gap-2 px-4 pb-4 md:hidden">
           {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-medium hover:bg-emerald2/10">{label}</Link>)}
+          {session?.user ? (
+            <Link href="/dashboard" onClick={() => setOpen(false)} className="btn-primary text-center !py-2">Dashboard</Link>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <Link href="/login" onClick={() => setOpen(false)} className="btn-ghost text-center !py-2">Login</Link>
+              <Link href="/register" onClick={() => setOpen(false)} className="btn-primary text-center !py-2">Register</Link>
+            </div>
+          )}
         </div>
       )}
     </header>

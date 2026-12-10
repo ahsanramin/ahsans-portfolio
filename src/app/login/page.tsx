@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
 
@@ -49,6 +50,9 @@ export default function LoginPage() {
           {error && <p className="rounded-xl bg-red-50 p-3 font-medium text-red-700 dark:bg-red-500/10 dark:text-red-300">{error}</p>}
           <button disabled={busy} className="btn-primary w-full">{busy ? "Signing in..." : "Sign In"}</button>
         </form>
+        <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-300">
+          New here? <Link href="/register" className="font-bold text-emerald2 hover:underline">Create an account</Link>
+        </p>
       </div>
     </section>
   );

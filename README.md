@@ -19,7 +19,7 @@
 
 The **client** of Ahsan Labib Ramin's premium full-stack portfolio. A rich navy / emerald / gold design with dark & light mode, fully responsive, 100% English — and **everything is editable from a role-based dashboard**: projects, skills, services, testimonials, blog posts, experience, messages, users and profile settings.
 
-The backend lives in the companion repo: **[portfolio-server](https://github.com/ahsanramin/portfolio-server)** (Express + TypeScript + MongoDB + Better Auth).
+The backend lives in the companion repo: **[portfolio-server](https://github.com/ahsanramin/ahsans-portfolio-server)** (Express + TypeScript + MongoDB + Better Auth).
 
 ## 🚀 Features
 
@@ -57,6 +57,9 @@ Copy `.env.example` to `.env.local`:
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+# Production: NEXT_PUBLIC_API_URL=https://ahsans-portfolio-server.vercel.app
+# Production: NEXT_PUBLIC_SITE_URL=https://ahsans-portfolio-black.vercel.app
+# Live site: https://ahsans-portfolio-black.vercel.app
 ```
 
 | Variable | Description |
@@ -74,7 +77,7 @@ cp .env.example .env.local
 npm run dev        # http://localhost:3000
 ```
 
-Start the [portfolio-server](https://github.com/ahsanramin/portfolio-server) first (default `http://localhost:5000`), then log in at `/login` with the server's seed admin (`ADMIN_EMAIL` / `ADMIN_PASSWORD`).
+Start the [portfolio-server](https://github.com/ahsanramin/ahsans-portfolio-server) first (default `http://localhost:5000`), then log in at `/login` with the server's seed admin (`ADMIN_EMAIL` / `ADMIN_PASSWORD`).
 
 ```bash
 npm run typecheck  # TypeScript strict check
