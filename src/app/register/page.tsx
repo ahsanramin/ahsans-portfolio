@@ -20,7 +20,7 @@ export default function RegisterPage() {
           disabled={busy}
           onClick={async () => {
             setBusy(true); setError("");
-            const res = await signIn.social({ provider: "google", callbackURL: "/dashboard" });
+            const res = await signIn.social({ provider: "google", callbackURL: "/dashboard", errorCallbackURL: "/login" });
             if (res?.error) { setError(res.error.message || "Google sign-up failed. Please try email registration."); setBusy(false); }
           }}
         >

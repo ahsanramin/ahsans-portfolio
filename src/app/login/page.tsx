@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
@@ -8,6 +8,12 @@ export default function LoginPage() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (code) setError(code === "account_not_linked"
+      ? "Google account could not be linked. Please try Google sign-in again, or sign in with email."
+      : `Google sign-in failed (${code}). Please try again or sign in with email.`);
+  }, []);
 
   return (
     <section className="premium-bg -mb-20 px-4 py-16"><div className="mx-auto flex max-w-md flex-col">
@@ -20,7 +26,7 @@ export default function LoginPage() {
           disabled={busy}
           onClick={async () => {
             setBusy(true); setError("");
-            const res = await signIn.social({ provider: "google", callbackURL: "/dashboard" });
+            const res = await signIn.social({ provider: "google", callbackURL: "/dashboard", errorCallbackURL: "/login" });
             if (res?.error) { setError(res.error.message || "Google sign-in failed. Please try email login."); setBusy(false); }
           }}
         >
