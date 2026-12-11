@@ -56,7 +56,6 @@ const PROJECT_IMAGES: Record<string, string> = {
   "traveling-point": "/projects/traveling-point.jpg",
   "ai-hub": "/projects/ai-hub.jpg",
   "digitools": "/projects/digitools.jpg",
-  "qurbanir-hat": "/projects/qurbanir-hat.jpg",
   "bpl-dream-11": "/projects/bpl-dream-11.jpg",
   "g3-architects": "/projects/g3-architects.jpg",
 };
@@ -67,8 +66,8 @@ export async function getCollection(name: string): Promise<Item[]> {
   }
   if (name === "projects") {
     // Removed from the portfolio at the owner's request.
-    const removed = new Set(["react-fundamentals", "foundation-program-assignment-1"]);
-    items = items.filter((item) => !removed.has(String(item.id)) && item.title !== "React Fundamentals" && item.title !== "Foundation Program Assignment 1");
+    const removed = new Set(["react-fundamentals", "foundation-program-assignment-1", "qurbanir-hat"]);
+    items = items.filter((item) => !removed.has(String(item.id)) && item.title !== "React Fundamentals" && item.title !== "Foundation Program Assignment 1" && item.title !== "Qurbanir Hat");
     for (const item of items) {
       if (PROJECT_IMAGES[String(item.id)]) item.image = PROJECT_IMAGES[String(item.id)];
       if (String(item.id) === "digitools") item.liveUrl = "https://digi-tools-black.vercel.app/";

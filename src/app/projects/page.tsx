@@ -5,6 +5,7 @@ export default async function ProjectsPage() {
   const projects = await getCollection("projects");
   const byOrder = [...projects].sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
   const featured = byOrder.slice(0, 6);
+  const more = byOrder.slice(6);
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 md:px-8">
       <p className="index-pill">03 / PROJECTS</p>
@@ -14,8 +15,8 @@ export default async function ProjectsPage() {
         {featured.map((p) => <ProjectCard key={p.id} project={p} />)}
       </div>
       <h2 className="section-title mt-16">More <span className="gold-text">Projects</span></h2>
-      <p className="mt-3 text-slate-600 dark:text-slate-300">Search or filter every project by category and technology.</p>
-      <div className="mt-8"><ProjectExplorer projects={byOrder} /></div>
+      <p className="mt-3 text-slate-600 dark:text-slate-300">Search or filter the remaining projects by category and technology.</p>
+      <div className="mt-8"><ProjectExplorer projects={more} /></div>
     </section>
   );
 }
