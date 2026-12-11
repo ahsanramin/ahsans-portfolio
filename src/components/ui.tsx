@@ -36,17 +36,25 @@ export function ThemeToggle() {
   );
 }
 
+/** Hash links use a plain anchor so they always navigate home from any route
+ *  (Next Link hash navigation can stall from other pages); CSS smooth-scroll
+ *  still applies when already on the homepage. */
+function NavAnchor({ label, href, onClick }: { label: string; href: string; onClick?: () => void }) {
+  if (href.includes("#")) return <a href={href} onClick={onClick} className="nav-link">{label}</a>;
+  return <Link href={href} onClick={onClick} className="nav-link">{label}</Link>;
+}
+
 export function Navbar({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
-  const links = [["Home", "/#home"], ["About", "/#about"], ["Services", "/#services"], ["Projects", "/projects"], ["Resume", "/resume"], ["Blog", "/blog"], ["Contact", "/#contact"]];
+  const links = [["Home", "/"], ["About", "/#about"], ["Services", "/#services"], ["Projects", "/projects"], ["Resume", "/resume"], ["Blog", "/blog"], ["Contact", "/#contact"]];
   return (
     <header className="sticky top-3 z-40 px-3 md:px-6">
       <nav className="glass mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
         <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold"><LogoImage size={44} /><span>{settings.name.split(" ")[0]}<span className="gold-text">.dev</span></span>
           {settings.availabilityEnabled !== "no" && <span title={settings.availability} className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" />}</Link>
         <div className="hidden items-center gap-6 md:flex">
-          {links.map(([label, href]) => <Link key={href} href={href} className="nav-link">{label}</Link>)}
+          {links.map(([label, href]) => <NavAnchor key={href} label={label} href={href} />)}
           <ThemeToggle />
           {session?.user ? (
             <Link href="/dashboard" className="btn-primary !px-5 !py-2">Dashboard</Link>
@@ -64,7 +72,7 @@ export function Navbar({ settings }: { settings: Settings }) {
       </nav>
       {open && (
         <div className="glass mx-auto mt-2 flex max-w-7xl flex-col gap-2 rounded-3xl p-3 md:hidden">
-          {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} className="nav-link">{label}</Link>)}
+          {links.map(([label, href]) => <NavAnchor key={href} label={label} href={href} onClick={() => setOpen(false)} />)}
           {session?.user ? (
             <Link href="/dashboard" onClick={() => setOpen(false)} className="btn-primary text-center !py-2">Dashboard</Link>
           ) : (
@@ -91,8 +99,8 @@ export function Footer({ settings }: { settings: Settings }) {
         </div>
         <div className="flex flex-col gap-2">
           <p className="font-bold text-gold">About</p>
-          <Link href="/#about" className="footer-link">About Me</Link><Link href="/blog" className="footer-link">Blog</Link>
-          <Link href="/projects" className="footer-link">Work</Link><Link href="/resume" className="footer-link">Resume / CV</Link><Link href="/#services" className="footer-link">Services</Link>
+          <a href="/#about" className="footer-link">About Me</a><Link href="/blog" className="footer-link">Blog</Link>
+          <Link href="/projects" className="footer-link">Work</Link><Link href="/resume" className="footer-link">Resume / CV</Link><a href="/#services" className="footer-link">Services</a>
           <p className="mt-3 font-bold text-gold">Resources</p>
           <Link href="/contact" className="footer-link">Contact</Link><Link href="/dashboard" className="footer-link">Dashboard</Link>
         </div>

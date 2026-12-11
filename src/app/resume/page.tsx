@@ -69,7 +69,7 @@ export default async function ResumePage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <PrintButton />
-            <Link href="/#contact" className="btn-ghost !border-white/40 text-white">Hire Me →</Link>
+            <a href="/#contact" className="btn-ghost !border-white/40 text-white">Hire Me →</a>
           </div>
         </div>
       </section>
@@ -213,7 +213,7 @@ export default async function ResumePage() {
         <div className="mt-8 flex flex-wrap justify-center gap-3 print:hidden">
           <PrintButton />
           <Link href="/projects" className="btn-ghost">View Projects</Link>
-          <Link href="/#contact" className="btn-ghost">Contact Me</Link>
+          <a href="/#contact" className="btn-ghost">Contact Me</a>
         </div>
       </section>
     </div>
