@@ -5,7 +5,7 @@ import { projectCopy } from "@/lib/project-copy";
 import type { Item } from "@/lib/types";
 import { PrintButton } from "./print-button";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Resume — Ahsan Labib Ramin, Full-Stack Web Developer",
   description:
@@ -142,7 +142,7 @@ export default async function ResumePage() {
                     <div key={p.id} className="resume-row">
                       {p.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={String(p.image)} alt={String(p.title)} width={160} height={120} className="h-24 w-32 shrink-0 rounded-2xl object-cover print:hidden" />
+                        <img loading="lazy" decoding="async" src={String(p.image)} alt={String(p.title)} width={160} height={120} className="h-24 w-32 shrink-0 rounded-2xl object-cover print:hidden" />
                       ) : null}
                       <div className="min-w-0">
                         <h3 className="text-lg font-extrabold">

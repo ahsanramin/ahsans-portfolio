@@ -5,7 +5,7 @@ import { Counter, PortfolioAssistant, Reveal, RoleRotator, ScrollChrome } from "
 import type { Item } from "@/lib/types";
 import { projectCopy } from "@/lib/project-copy";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const bullets = (v: unknown) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
 
@@ -56,7 +56,7 @@ function FeaturedProject({ project, flip }: { project: Item; flip: boolean }) {
       <div className={`project-media min-h-72 ${flip ? "lg:order-2" : ""}`}>
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={String(project.image)} alt={String(project.title)} className="h-full min-h-72 w-full object-cover" />
+          <img loading="lazy" decoding="async" src={String(project.image)} alt={String(project.title)} className="h-full min-h-72 w-full object-cover" />
         ) : (
           <div className="premium-bg flex h-full min-h-72 items-center justify-center px-8 text-center text-4xl font-extrabold text-white"><span className="gold-text">{String(project.title)}</span></div>
         )}
@@ -93,7 +93,7 @@ function CompactProject({ project }: { project: Item }) {
       <div className="project-media">
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={String(project.image)} alt={String(project.title)} className="h-40 w-full object-cover" />
+          <img loading="lazy" decoding="async" src={String(project.image)} alt={String(project.title)} className="h-40 w-full object-cover" />
         ) : (
           <div className="premium-bg flex h-40 items-center justify-center px-6 text-center text-2xl font-extrabold text-white"><span className="gold-text">{String(project.title)}</span></div>
         )}
@@ -183,7 +183,7 @@ export default async function HomePage() {
           <div className="rise rise-2 relative mx-auto w-full max-w-sm">
             <div className="photo-frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/profile.jpg" alt={s.name} width={512} height={640} className="aspect-[4/5] w-full object-cover" />
+              <img src="/profile.jpg" alt={s.name} fetchPriority="high" decoding="async" width={512} height={640} className="aspect-[4/5] w-full object-cover" />
             </div>
             <p className="mt-5 text-center font-bold">{s.name} <span className="text-gold">·</span> {s.location}</p>
           </div>

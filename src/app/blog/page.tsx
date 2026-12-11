@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCollection } from "@/lib/api";
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export default async function BlogPage() {
   const posts = await getCollection("posts");
   return (

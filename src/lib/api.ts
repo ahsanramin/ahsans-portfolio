@@ -17,10 +17,10 @@ export const fallbackSettings: Settings = {
   availability: "Available for freelance projects", availabilityEnabled: "yes",
 };
 
-/** Server-side fetch from the portfolio server API (no-store: always fresh). */
+/** Server-side fetch from the portfolio server API (ISR-cached 60s; dashboard edits appear within a minute). */
 export async function apiGet<T>(path: string, fallback: T): Promise<T> {
   try {
-    const res = await fetch(`${API_URL}${path}`, { cache: "no-store" });
+    const res = await fetch(`${API_URL}${path}`, { next: { revalidate: 60 } });
     const json = await res.json().catch(() => null);
     return json?.success ? (json.data as T) : fallback;
   } catch { return fallback; }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCollection } from "@/lib/api";
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export default async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const posts = await getCollection("posts");

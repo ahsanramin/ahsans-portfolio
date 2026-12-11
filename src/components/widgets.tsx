@@ -101,7 +101,7 @@ export function RoleRotator() {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((v) => (v + 1) % roles.length), 2600);
+    const id = setInterval(() => { if (!document.hidden) setI((v) => (v + 1) % roles.length); }, 2600);
     return () => clearInterval(id);
   }, []);
   return <span className="role-rotator" aria-live="polite">{roles[i]}<span className="caret" aria-hidden="true" /></span>;
@@ -123,8 +123,9 @@ export function Reveal({ children, delay = 0 }: { children: React.ReactNode; del
 export function ScrollChrome() {
   const [p, setP] = useState(0); const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; setP(max > 0 ? h.scrollTop / max : 0); setShow(h.scrollTop > 700); };
-    on(); addEventListener("scroll", on, { passive: true }); return () => removeEventListener("scroll", on);
+    let raf = 0;
+    const on = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; setP(max > 0 ? h.scrollTop / max : 0); setShow(h.scrollTop > 700); }); };
+    on(); addEventListener("scroll", on, { passive: true }); return () => { removeEventListener("scroll", on); cancelAnimationFrame(raf); };
   }, []);
   return (<>
     <div className="scroll-progress" style={{ transform: `scaleX(${p})` }} aria-hidden="true" />

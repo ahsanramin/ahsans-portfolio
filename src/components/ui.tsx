@@ -134,7 +134,7 @@ export function ProjectCard({ project }: { project: Item }) {
       <div className="project-media">
       {project.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={String(project.image)} alt={String(project.title)} className="h-52 w-full object-cover" />
+        <img loading="lazy" decoding="async" src={String(project.image)} alt={String(project.title)} className="h-52 w-full object-cover" />
       ) : (
         <div className="premium-bg flex h-52 items-center justify-center px-6 text-center text-3xl font-extrabold text-white"><span className="gold-text">{String(project.title)}</span></div>
       )}

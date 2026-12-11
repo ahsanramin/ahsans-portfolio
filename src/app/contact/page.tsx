@@ -1,6 +1,6 @@
 import { getSettings } from "@/lib/api";
 import { ContactForm } from "@/components/ui";
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export default async function ContactPage() {
   const s = await getSettings();
   return (

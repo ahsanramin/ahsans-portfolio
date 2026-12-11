@@ -2,10 +2,14 @@ import type { Metadata, Viewport } from "next";
 
 export const viewport: Viewport = { themeColor: "#04101f", width: "device-width", initialScale: 1 };
 import "./globals.css";
+import { Inter, Sora, JetBrains_Mono } from "next/font/google";
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const sora = Sora({ subsets: ["latin"], display: "swap", variable: "--font-sora", weight: ["600","700","800"] });
+const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jbmono", weight: ["600","700"] });
 import { getSettings } from "@/lib/api";
 import { Footer, Navbar } from "@/components/ui";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -34,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${sora.variable} ${mono.variable}`}>
       <body>
         <Navbar settings={settings} />
         <main>{children}</main>

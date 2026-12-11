@@ -1,6 +1,6 @@
 import { getCollection } from "@/lib/api";
 import { ProjectCard, ProjectExplorer } from "@/components/ui";
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export default async function ProjectsPage() {
   const projects = await getCollection("projects");
   const byOrder = [...projects].sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));

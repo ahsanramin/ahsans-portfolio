@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCollection } from "@/lib/api";
 import { projectCopy } from "@/lib/project-copy";
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export default async function ProjectDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const projects = await getCollection("projects");
@@ -16,7 +16,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
       <div className="card mt-6 overflow-hidden">
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={String(project.image)} alt={String(project.title)} className="max-h-96 w-full object-cover" />
+          <img loading="lazy" decoding="async" src={String(project.image)} alt={String(project.title)} className="max-h-96 w-full object-cover" />
         ) : (
           <div className="premium-bg flex h-56 items-center justify-center px-6 text-center text-3xl font-extrabold text-white">{String(project.title)}</div>
         )}
