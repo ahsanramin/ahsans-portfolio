@@ -94,3 +94,40 @@ export function PortfolioAssistant({ data }: { data: AssistantData }) {
     </div>
   );
 }
+
+/** Rotating role line (Rifad/Saidee/Khalid idea) — honest roles only. */
+export function RoleRotator() {
+  const roles = ["Full-Stack Developer", "Next.js & React Builder", "Dashboard & API Developer", "Premium UI Craftsman"];
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setI((v) => (v + 1) % roles.length), 2600);
+    return () => clearInterval(id);
+  }, []);
+  return <span className="role-rotator" aria-live="polite">{roles[i]}<span className="caret" aria-hidden="true" /></span>;
+}
+
+/** Scroll-reveal wrapper: adds .revealed once visible. */
+export function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.classList.add("revealed"); return; }
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { el.classList.add("revealed"); io.disconnect(); } }, { threshold: 0.12 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className="reveal" style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+}
+
+/** Reading progress bar + back-to-top (SaaS polish). */
+export function ScrollChrome() {
+  const [p, setP] = useState(0); const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; setP(max > 0 ? h.scrollTop / max : 0); setShow(h.scrollTop > 700); };
+    on(); addEventListener("scroll", on, { passive: true }); return () => removeEventListener("scroll", on);
+  }, []);
+  return (<>
+    <div className="scroll-progress" style={{ transform: `scaleX(${p})` }} aria-hidden="true" />
+    {show && <button className="back-top" aria-label="Back to top" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>↑</button>}
+  </>);
+}

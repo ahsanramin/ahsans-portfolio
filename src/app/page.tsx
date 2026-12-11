@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCollection, getSettings } from "@/lib/api";
 import { ContactForm } from "@/components/ui";
-import { Counter, PortfolioAssistant } from "@/components/widgets";
+import { Counter, PortfolioAssistant, Reveal, RoleRotator, ScrollChrome } from "@/components/widgets";
 import type { Item } from "@/lib/types";
 import { projectCopy } from "@/lib/project-copy";
 
@@ -143,6 +143,7 @@ export default async function HomePage() {
 
   return (
     <div>
+      <ScrollChrome />
       {/* ===== HERO — name marquee, availability, Hey intro, photo, stats ===== */}
       <section id="home" className="premium-bg text-white">
         <div className="name-marquee" aria-hidden="true">
@@ -157,7 +158,7 @@ export default async function HomePage() {
             <h1 className="rise rise-1 mt-1 text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.2rem]">
               I&apos;m <span className="gold-text">{s.name}</span>
             </h1>
-            <p className="rise rise-2 mt-5 text-2xl font-extrabold md:text-3xl"><span className="text-gold">&lt;/&gt;</span> Full-Stack Developer</p>
+            <p className="rise rise-2 mt-5 text-2xl font-extrabold md:text-3xl"><span className="text-gold">&lt;/&gt;</span> <RoleRotator /></p>
             <p className="rise rise-2 mt-2 font-mono text-sm font-bold tracking-[0.2em] text-emerald-300">NEXT.JS • REACT • NODE.JS • EXPRESS.JS • MONGODB</p>
             <p className="rise rise-2 mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
               I build complete, production-ready web systems — premium Next.js interfaces, secure Express
@@ -519,6 +520,51 @@ export function requireRole(...roles) {
               <Link href={`/blog/${post.slug || post.id}`} className="mt-4 inline-block font-bold text-emerald2">Read more →</Link>
             </article>
           ))}
+        </div>
+      </section>
+
+
+      {/* ===== WHY HIRE ME + ENGINEERING PRINCIPLES (Khalid + Rabbani ideas) ===== */}
+      <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
+        <Kicker>Why Work With Me</Kicker>
+        <Title pre="Built Like a" gold="Product" />
+        <Sub>Honest positioning, real proof: live systems, a working role-based dashboard on this very site, and scope agreed in writing before code.</Sub>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["🎯","Problem First","Every project starts from the user's problem and business goal — stack comes second, outcomes first."],
+            ["🔐","Security by Default","Server-side role checks, protected routes and validated inputs on every dashboard and API I ship."],
+            ["⚡","Performance Budget","Server-rendered pages, optimized images and restrained motion — premium without the lag."],
+            ["🧭","Clear Process","Discovery, design, development, launch — you always know what is done, next and delivered."],
+          ].map(([icon,title,desc],i)=>(
+            <Reveal key={title} delay={i*90}><div className="card principle-card h-full p-6">
+              <p className="text-3xl" aria-hidden="true">{icon}</p>
+              <h3 className="mt-3 text-lg font-extrabold">{title}</h3>
+              <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">{desc}</p>
+            </div></Reveal>
+          ))}
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          <Reveal><div className="card h-full p-7">
+            <p className="font-mono text-xs font-bold tracking-[0.25em] text-emerald2">GITHUB PROOF</p>
+            <h3 className="mt-2 text-xl font-extrabold">{projects.length} real projects, public code</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">School systems, booking platforms, dashboards and stores — browse the source and live links.</p>
+            <a href={s.github} target="_blank" rel="noreferrer" className="btn-primary mt-5 !px-5 !py-2.5 text-sm">View GitHub ↗</a>
+          </div></Reveal>
+          <Reveal delay={90}><div className="card h-full p-7">
+            <p className="font-mono text-xs font-bold tracking-[0.25em] text-emerald2">LIVE FLAGSHIP</p>
+            <h3 className="mt-2 text-xl font-extrabold">Netrokona Collectorate School</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">Admission information, notices, teachers, gallery and an admin dashboard — built for my own school.</p>
+            <a href="https://netrokona-collectorate-school.vercel.app" target="_blank" rel="noreferrer" className="btn-ghost mt-5 !px-5 !py-2.5 text-sm">Open Live Site ↗</a>
+          </div></Reveal>
+          <Reveal delay={180}><div className="card h-full p-7">
+            <p className="font-mono text-xs font-bold tracking-[0.25em] text-emerald2">FASTEST REPLY</p>
+            <h3 className="mt-2 text-xl font-extrabold">WhatsApp or email</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">Tell me your idea in two lines — I reply with honest scope, timeline and next steps.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer" className="btn-primary !px-5 !py-2.5 text-sm">WhatsApp ↗</a>
+              <a href={`mailto:${s.email}`} className="btn-ghost !px-5 !py-2.5 text-sm">Email ↗</a>
+            </div>
+          </div></Reveal>
         </div>
       </section>
 
