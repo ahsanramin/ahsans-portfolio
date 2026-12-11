@@ -50,7 +50,7 @@ export function Navbar({ settings }: { settings: Settings }) {
   const links = [["Home", "/"], ["About", "/#about"], ["Services", "/#services"], ["Projects", "/projects"], ["Resume", "/resume"], ["Blog", "/blog"], ["Contact", "/#contact"]];
   return (
     <header className="sticky top-3 z-40 px-3 md:px-6">
-      <nav className="glass mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
+      <nav className="glass nav-shell mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
         <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold"><LogoImage size={44} /><span>{settings.name.split(" ")[0]}<span className="gold-text">.dev</span></span>
           {settings.availabilityEnabled !== "no" && <span title={settings.availability} className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" />}</Link>
         <div className="hidden items-center gap-6 md:flex">
@@ -89,7 +89,7 @@ export function Navbar({ settings }: { settings: Settings }) {
 
 export function Footer({ settings }: { settings: Settings }) {
   return (
-    <footer className="premium-bg mt-24 text-white">
+    <footer className="premium-bg footer-luxe mt-24 text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4 md:px-8">
         <div>
           <p className="flex items-center gap-3 text-2xl font-extrabold"><LogoImage size={52} /><span className="gold-text">{settings.name}</span></p>

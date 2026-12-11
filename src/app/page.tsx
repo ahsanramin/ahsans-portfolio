@@ -145,7 +145,8 @@ export default async function HomePage() {
     <div>
       <ScrollChrome />
       {/* ===== HERO — name marquee, availability, Hey intro, photo, stats ===== */}
-      <section id="home" className="premium-bg text-white">
+      <section id="home" className="premium-bg hero-luxe text-white">
+        <div className="orb orb-a" aria-hidden="true" /><div className="orb orb-b" aria-hidden="true" />
         <div className="name-marquee" aria-hidden="true">
           <div className="marquee-track flex w-max whitespace-nowrap">
             {Array.from({ length: 8 }).map((_, i) => <span key={i} className="name-outline">{firstName} <span className="name-solid">—</span>&nbsp;</span>)}
@@ -155,7 +156,7 @@ export default async function HomePage() {
           <div>
             {s.availabilityEnabled !== "no" && <span className="eyebrow rise"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> Available for new projects</span>}
             <p className="rise rise-1 mt-7 text-3xl font-extrabold text-white/90">Hey,</p>
-            <h1 className="rise rise-1 mt-1 text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.2rem]">
+            <h1 className="hero-name rise rise-1 mt-1 text-[3.1rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.2rem]">
               I&apos;m <span className="gold-text">{s.name}</span>
             </h1>
             <p className="rise rise-2 mt-5 text-2xl font-extrabold md:text-3xl"><span className="text-gold">&lt;/&gt;</span> <RoleRotator /></p>
@@ -180,7 +181,7 @@ export default async function HomePage() {
               <a className="social-pill" href={s.instagram} target="_blank" rel="noreferrer">Instagram</a>
             </div>
           </div>
-          <div className="rise rise-2 relative mx-auto w-full max-w-sm">
+          <div className="photo-wrap rise rise-2 relative mx-auto w-full max-w-sm">
             <div className="photo-frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/profile.jpg" alt={s.name} fetchPriority="high" decoding="async" width={512} height={640} className="aspect-[4/5] w-full object-cover" />
