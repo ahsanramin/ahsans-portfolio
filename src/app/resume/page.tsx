@@ -1,65 +1,82 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCollection, getSettings } from "@/lib/api";
-import { projectCopy } from "@/lib/project-copy";
-import type { Item } from "@/lib/types";
 import { PrintButton } from "./print-button";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Resume — Ahsan Labib Ramin, Full-Stack Web Developer",
   description:
-    "Curriculum Vitae of Ahsan Labib Ramin: full-stack web developer from Netrokona, Bangladesh. Next.js, React, Node.js, Express.js and MongoDB. Programming Hero Batch 13, Certificate of Completion with Excellence.",
+    "Resume of Ahsan Labib Ramin: full-stack web developer from Netrokona, Bangladesh. Next.js, React, Node.js, Express.js and MongoDB. Programming Hero Batch 13, Certificate of Completion with Excellence.",
 };
 
-const bullets = (v: unknown) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
+const linkCls = "text-[#1a4fa0] hover:underline";
 
-/** Truthful fallback so the CV is complete even if the API is unreachable. */
-const fallbackProjects = [
-  { id: "netrokona-collectorate-school", title: "Netrokona Collectorate School", category: "School Website", tech: "Next.js, TypeScript, React, Node.js, Express.js, MongoDB, Tailwind CSS", liveUrl: "https://netrokona-collectorate-school.vercel.app", githubUrl: "https://github.com/ahsanramin/Netrokona-Collectorate-School", image: "/projects/netrokona-collectorate-school.jpg", order: "1" },
-  { id: "oasis-biam-laboratory-school", title: "Oasis Biam Laboratory School", category: "School Website", tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS", liveUrl: "https://oasis-biam-laboratory-school.vercel.app", githubUrl: "https://github.com/ahsanramin/Oasis-Biam-Laboratory-School", image: "/projects/oasis-biam-laboratory-school.jpg", order: "2" },
-  { id: "legalease", title: "LegalEase", category: "Web Application", tech: "React, Node.js, Express.js, MongoDB, Firebase Auth", liveUrl: "https://legalease-client-side.vercel.app", githubUrl: "https://github.com/ahsanramin/LEGALEASE-CLIENT-SIDE", image: "/projects/legalease.jpg", order: "3" },
-  { id: "docappoint", title: "DocAppoint", category: "Booking System", tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS", liveUrl: "https://doc-appoint-client-one.vercel.app", githubUrl: "https://github.com/ahsanramin/DocAppoint-client", image: "/projects/docappoint.jpg", order: "4" },
-  { id: "book-vibe", title: "BOOK-VIBE", category: "Web Application", tech: "React, React Router, Tailwind CSS, JavaScript", liveUrl: "https://book-vibe-lime-delta.vercel.app/", githubUrl: "https://github.com/ahsanramin/BOOK-VIBE", image: "/projects/book-vibe.jpg", order: "5" },
-  { id: "hero-io", title: "HERO.IO", category: "Web Application", tech: "React, React Router, Tailwind CSS, Recharts", liveUrl: "https://hero-io-jade.vercel.app/", githubUrl: "https://github.com/ahsanramin/HERO.IO", image: "/projects/hero-io.jpg", order: "6" },
-  { id: "ahsans-portfolio", title: "Ahsan Labib Ramin — Portfolio", category: "Portfolio Website", tech: "Next.js, TypeScript, Tailwind CSS, Express.js, MongoDB, Better Auth", liveUrl: "https://ahsans-labib-ramin-portfolio.vercel.app", githubUrl: "https://github.com/ahsanramin/ahsans-portfolio", image: "/projects/ahsans-portfolio.jpg", order: "7" },
-] as Item[];
-
-const fallbackSkills = [
-  ["Frontend", "HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS"],
-  ["Backend", "Node.js, Express.js, REST APIs, Authentication & Roles"],
-  ["Database", "MongoDB"],
-  ["Tools", "Git & GitHub, Vercel Deployment"],
-] as const;
-
-function SectionHead({ no, title }: { no: string; title: string }) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-4">
-      <span className="resume-no">{no}</span>
-      <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">{title}</h2>
-      <span className="h-[2px] flex-1 rounded bg-gradient-to-r from-emerald-500 via-gold to-transparent" />
+    <section className="mt-6">
+      <h2 className="border-b border-neutral-400 pb-1 font-serif text-xl font-bold text-neutral-900">{title}</h2>
+      <div className="mt-2.5">{children}</div>
+    </section>
+  );
+}
+
+function Row({ left, right }: { left: React.ReactNode; right: React.ReactNode }) {
+  return (
+    <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-4">
+      <p className="font-bold text-neutral-900">{left}</p>
+      <p className="shrink-0 text-sm text-neutral-500">{right}</p>
     </div>
   );
 }
 
-export default async function ResumePage() {
-  const [s, projects, skills, services] = await Promise.all([
-    getSettings(), getCollection("projects"), getCollection("skills"), getCollection("services"),
-  ]);
-  const projectList = (projects.length ? projects : fallbackProjects)
-    .slice().sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99)).slice(0, 7);
-  const skillGroups = skills.length
-    ? Array.from(new Set(skills.map((x) => String(x.category || "Skills")))).map((g) => [
-        g, skills.filter((x) => String(x.category || "Skills") === g).map((x) => String(x.name)).join(", "),
-      ] as const)
-    : fallbackSkills;
-  const serviceList = services.length
-    ? services.map((x) => String(x.title))
-    : ["Premium Websites", "Full-Stack Web Applications", "Dashboards & Admin Panels", "Backend APIs", "E-commerce & Booking", "School & Coaching Systems", "Bug Fixing & Features", "Redesign & Optimisation"];
+const projects = [
+  {
+    title: "1. Netrokona Collectorate School — Full-Stack School Website",
+    live: "https://netrokona-collectorate-school.vercel.app",
+    github: "https://github.com/ahsanramin/Netrokona-Collectorate-School",
+    bullets: [
+      "Built a premium school platform using Next.js, TypeScript, Express.js and MongoDB, with online admission and mandatory document uploads, notices, teachers, gallery and reviews.",
+      "Implemented Better Auth Google + email sign-in and a role-based admin dashboard for managing all school content.",
+    ],
+  },
+  {
+    title: "2. Oasis Biam Laboratory School — Full-Stack School Web Application",
+    live: "https://oasis-biam-laboratory-school.vercel.app",
+    github: "https://github.com/ahsanramin/Oasis-Biam-Laboratory-School",
+    bullets: [
+      "Developed public pages, notices, gallery, teachers and administration features with a separate client and Express.js / MongoDB server architecture.",
+    ],
+  },
+  {
+    title: "3. LegalEase — Legal Services Web Application",
+    live: "https://legalease-client-side.vercel.app",
+    github: "https://github.com/ahsanramin/LEGALEASE-CLIENT-SIDE",
+    bullets: [
+      "Built a legal services platform with React.js, Node.js, Express.js and MongoDB, including authentication, service listings and user workflows.",
+    ],
+  },
+  {
+    title: "4. DocAppoint — Doctor Appointment Booking System",
+    live: "https://doc-appoint-client-one.vercel.app",
+    github: "https://github.com/ahsanramin/DocAppoint-client",
+    bullets: [
+      "Developed a doctor appointment booking system with React.js, Express.js and MongoDB, featuring doctor listings, booking flows and responsive UI.",
+    ],
+  },
+];
 
+const skills: [string, string][] = [
+  ["Programming Languages:", "JavaScript (ES6+), TypeScript"],
+  ["Frontend:", "React.js, Next.js, HTML5, CSS3, Tailwind CSS"],
+  ["Backend:", "Node.js, Express.js, REST APIs, Authentication & Authorization (Better Auth)"],
+  ["Databases:", "MongoDB"],
+  ["Tools & Platforms:", "Git, GitHub, Vercel"],
+];
+
+export default function ResumePage() {
   return (
     <div className="resume-page">
-      {/* ===== CV header band ===== */}
+      {/* Premium site shell header */}
       <section className="premium-bg text-white print:hidden">
         <div className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-5 px-4 pb-10 pt-12 md:px-8">
           <div>
@@ -74,142 +91,97 @@ export default async function ResumePage() {
         </div>
       </section>
 
-      {/* ===== CV sheet ===== */}
+      {/* Clean resume sheet — classic format */}
       <section className="mx-auto max-w-5xl px-4 py-10 md:px-8 print:p-0">
-        <article className="card resume-sheet overflow-hidden">
-          {/* Identity */}
-          <header className="resume-head">
-            <div className="flex flex-wrap items-center gap-6">
-              <span className="logo-photo !h-28 !w-28 shrink-0 md:!h-32 md:!w-32">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/profile.jpg" alt={s.name} width={128} height={128} />
-              </span>
-              <div className="min-w-64 flex-1">
-                <p className="font-mono text-xs font-bold tracking-[0.3em] text-emerald-300">INDEX // CURRICULUM VITAE</p>
-                <h2 className="mt-1 text-3xl font-extrabold leading-tight text-white md:text-[2.6rem]">{s.name}</h2>
-                <p className="mt-1 text-lg font-extrabold"><span className="gold-text">{s.headline}</span></p>
-                <p className="mt-2 max-w-2xl leading-relaxed text-white/85">
-                  Full-stack web developer from {s.location}. I build complete, production-ready web systems —
-                  premium Next.js interfaces, secure Express REST APIs, MongoDB data, Google + email
-                  authentication and role-based dashboards — and deploy them live on Vercel.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
-                  <span className="chip">● {s.availability}</span>
-                  <span className="chip">📍 {s.location}</span>
-                  <span className="chip">🏆 Programming Hero · Batch 13</span>
-                </div>
-              </div>
-            </div>
-            <div className="mt-6 grid gap-2 border-t border-white/15 pt-5 text-sm font-semibold text-white/90 sm:grid-cols-2 lg:grid-cols-3">
-              <a href={`mailto:${s.email}`}>✉️ {s.email}</a>
-              <a href={`tel:+88${s.phone}`}>📞 +88 {s.phone}</a>
-              <a href={`https://wa.me/88${s.phone}`} target="_blank" rel="noreferrer">💬 WhatsApp: {s.phone}</a>
-              <a href={s.github} target="_blank" rel="noreferrer">🐙 github.com/ahsanramin</a>
-              <a href={s.linkedin} target="_blank" rel="noreferrer">💼 linkedin.com/in/ahsan-labib-ramin</a>
-              <a href="https://ahsans-labib-ramin-portfolio.vercel.app" target="_blank" rel="noreferrer">🌐 ahsans-labib-ramin-portfolio.vercel.app</a>
-            </div>
+        <article className="resume-sheet rounded-2xl bg-white px-6 py-8 font-serif text-[15px] leading-relaxed text-neutral-800 shadow-2xl md:px-12 md:py-10 print:shadow-none">
+          <header className="text-center">
+            <h2 className="text-3xl font-bold tracking-wide text-neutral-900 md:text-4xl">AHSAN LABIB RAMIN</h2>
+            <p className="mt-1 text-base tracking-[0.18em] text-neutral-700 md:text-lg">FULL-STACK WEB DEVELOPER</p>
+            <p className="mt-2 text-sm md:text-[15px]">
+              Netrokona, Bangladesh •{" "}
+              <a className={linkCls} href="tel:+8801791709212">+8801791709212</a> •{" "}
+              <a className={linkCls} href="mailto:ahsanramin25@gmail.com">ahsanramin25@gmail.com</a> •{" "}
+              <a className={linkCls} href="https://github.com/ahsanramin" target="_blank" rel="noreferrer">GitHub</a> •{" "}
+              <a className={linkCls} href="https://www.linkedin.com/in/ahsan-labib-ramin" target="_blank" rel="noreferrer">LinkedIn</a> •{" "}
+              <a className={linkCls} href="https://ahsans-labib-ramin-portfolio.vercel.app" target="_blank" rel="noreferrer">Portfolio</a>
+            </p>
           </header>
 
-          <div className="grid gap-10 p-6 md:p-10">
-            {/* 01 Experience & Education */}
-            <section>
-              <SectionHead no="01" title="Experience & Education" />
-              <div className="mt-6 grid gap-4">
-                {[
-                  ["Main Founder & Developer — Netrokona Collectorate School Website", "Designed, built and deployed the school's live full-stack web application: online admission with document uploads, notices, teachers, gallery, events, reviews, Google sign-in and a role-based admin dashboard used by the school.", "Live · Next.js · Express · MongoDB"],
-                  ["Full-Stack Project Developer", "Built and deployed complete client + server systems — school platforms, a legal services app, a doctor booking system, and this portfolio with its own role-based dashboard, image upload and contact inbox.", `${projects.length || 25} real projects · Vercel`],
-                  ["Programming Hero — Complete Web Development Course (Batch 13)", "Certificate of Completion with Excellence. HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB.", "Certified · Excellence"],
-                  ["Class 9 — Netrokona Collectorate School", "Student at Netrokona Collectorate School, Netrokona, Bangladesh, building real production software alongside studies.", "Netrokona, Bangladesh"],
-                ].map(([title, body, tag]) => (
-                  <div key={title} className="resume-row">
-                    <div>
-                      <h3 className="text-lg font-extrabold">{title}</h3>
-                      <p className="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">{body}</p>
-                    </div>
-                    <span className="chip h-fit shrink-0">{tag}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
+          <Section title="Career Objective">
+            <p className="text-justify">
+              Full-stack web developer passionate about building modern, responsive and premium websites and
+              web applications that deliver real value. Experienced with <strong>Next.js</strong>, <strong>React.js</strong>,{" "}
+              <strong>TypeScript</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, <strong>MongoDB</strong> and{" "}
+              <strong>Better Auth</strong> — from polished user interfaces and secure authentication to role-based
+              dashboards, REST APIs and live deployment on Vercel.
+            </p>
+          </Section>
 
-            {/* 02 Projects */}
-            <section>
-              <SectionHead no="02" title="Projects" />
-              <div className="mt-6 grid gap-4">
-                {projectList.map((p, i) => {
-                  const copy = projectCopy(p);
-                  return (
-                    <div key={p.id} className="resume-row">
-                      {p.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img loading="lazy" decoding="async" src={String(p.image)} alt={String(p.title)} width={160} height={120} className="h-24 w-32 shrink-0 rounded-2xl object-cover print:hidden" />
-                      ) : null}
-                      <div className="min-w-0">
-                        <h3 className="text-lg font-extrabold">
-                          <span className="mr-2 font-mono text-sm text-emerald2">{String(i + 1).padStart(2, "0")}</span>
-                          {String(p.title)}
-                          <span className="ml-2 align-middle text-xs font-bold uppercase tracking-wider text-slate-500">{copy.kind} · {String(p.category || "Project")}</span>
-                        </h3>
-                        <p className="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">{copy.description}</p>
-                        {copy.features.length ? (
-                          <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
-                            {copy.features.map((f) => <li key={f}>✓ {f}</li>)}
-                          </ul>
-                        ) : null}
-                        <p className="mt-2 font-mono text-xs font-bold text-emerald2">{bullets(p.tech).join(" · ")}</p>
-                      </div>
-                      <div className="flex shrink-0 flex-col gap-2 text-sm font-bold print:hidden">
-                        {p.liveUrl ? <a className="btn-primary !px-4 !py-2" href={String(p.liveUrl)} target="_blank" rel="noreferrer">Live ↗</a> : null}
-                        {p.githubUrl ? <a className="btn-ghost !px-4 !py-2" href={String(p.githubUrl)} target="_blank" rel="noreferrer">Code ↗</a> : null}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+          <Section title="Experience">
+            <Row left="• Lead Developer | Netrokona Collectorate School Website, Netrokona" right="2026 - Present" />
+            <p className="ml-4 text-justify">
+              Designed, built and deployed the school&apos;s live full-stack web application: online admission with
+              document uploads, notices, teachers, gallery, events, reviews, Google sign-in and a role-based
+              admin dashboard used by the school.
+            </p>
+            <Row left="• Developer | Oasis Biam Laboratory School Web Application" right="2026" />
+            <p className="ml-4 text-justify">
+              Built a full-stack school web application with public pages, notices, gallery, teachers and
+              administration features, with a separate <strong>Express.js</strong> and <strong>MongoDB</strong> backend.
+            </p>
+          </Section>
 
-            {/* 03 Summary & Capabilities */}
-            <section>
-              <SectionHead no="03" title="Summary & Capabilities" />
-              <p className="mt-5 leading-relaxed text-slate-600 dark:text-slate-300">
-                Product-minded full-stack developer who ships complete systems, not disconnected pieces:
-                premium responsive frontend, optimized REST APIs, secure authentication with admin / editor /
-                member roles, MongoDB data modeling, admin dashboards with image upload, and Vercel deployment
-                with live verification. {s.availability} — websites, web apps, dashboards, booking and
-                e-commerce systems, APIs, redesigns and bug fixing.
-              </p>
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                {skillGroups.map(([group, list]) => (
-                  <div key={group} className="resume-skill">
-                    <h3 className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-emerald2">{group}</h3>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {bullets(list).map((t) => <span key={t} className="chip">{t}</span>)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <h3 className="mt-7 font-mono text-xs font-bold uppercase tracking-[0.25em] text-emerald2">Services</h3>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {serviceList.map((t) => <span key={t} className="chip">{t}</span>)}
-              </div>
-            </section>
+          <Section title="Technical Skills">
+            <dl className="grid gap-y-1.5 sm:grid-cols-[190px_1fr]">
+              {skills.map(([k, v]) => (
+                <div key={k} className="contents">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
 
-            {/* Contact footer */}
-            <footer className="resume-foot">
-              <div>
-                <p className="font-mono text-xs font-bold tracking-[0.3em] text-emerald-300">COMMUNICATIONS DOSSIER</p>
-                <p className="mt-1 text-xl font-extrabold text-white">Let&apos;s build something premium.</p>
-                <p className="mt-1 text-sm text-white/85">{s.email} · +88 {s.phone} · {s.location}</p>
+          <Section title="Projects">
+            {projects.map((p) => (
+              <div key={p.title}>
+                <Row
+                  left={p.title}
+                  right={
+                    <>
+                      <a className={`${linkCls} font-bold`} href={p.live} target="_blank" rel="noreferrer">Live</a>
+                      {" | "}
+                      <a className={`${linkCls} font-bold`} href={p.github} target="_blank" rel="noreferrer">GitHub</a>
+                    </>
+                  }
+                />
+                <ul className="ml-5 list-disc space-y-1">
+                  {p.bullets.map((b) => (
+                    <li key={b} className="text-justify">{b}</li>
+                  ))}
+                </ul>
               </div>
-              <div className="flex flex-wrap gap-2 text-sm font-bold print:hidden">
-                <a className="social-pill" href={s.github} target="_blank" rel="noreferrer">GitHub</a>
-                <a className="social-pill" href={s.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-                <a className="social-pill" href={s.facebook} target="_blank" rel="noreferrer">Facebook</a>
-                <a className="social-pill" href={s.instagram} target="_blank" rel="noreferrer">Instagram</a>
-              </div>
-            </footer>
-          </div>
+            ))}
+          </Section>
+
+          <Section title="Education">
+            <Row left="Netrokona Collectorate School" right="Present" />
+            <p>Class 9 — Netrokona, Bangladesh</p>
+          </Section>
+
+          <Section title="Certifications">
+            <Row
+              left="• Complete Web Development Course, Batch 13 — Certificate of Completion with Excellence"
+              right="Programming Hero | 2026"
+            />
+            <p className="ml-4">HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB.</p>
+          </Section>
+
+          <Section title="Languages">
+            <p className="font-bold text-neutral-900">Fluent Bangla • Communicative English</p>
+          </Section>
         </article>
+
         <div className="mt-8 flex flex-wrap justify-center gap-3 print:hidden">
           <PrintButton />
           <Link href="/projects" className="btn-ghost">View Projects</Link>
