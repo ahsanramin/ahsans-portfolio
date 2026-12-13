@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 /** Animated counter that counts up once when scrolled into view. */
 export function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -13,6 +13,7 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
+      setN(0);
       const start = performance.now();
       const tick = (t: number) => {
         const p = Math.min(1, (t - start) / 1200);
