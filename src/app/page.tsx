@@ -144,41 +144,40 @@ export default async function HomePage() {
   return (
     <div>
       <ScrollChrome />
-      {/* ===== HERO — name marquee, availability, Hey intro, photo, stats ===== */}
+      {/* ===== HERO — Arafat-style: Hello I'm, role, Download CV, stats, photo ===== */}
       <section id="home" className="premium-bg hero-luxe text-white">
         <div className="orb orb-a" aria-hidden="true" /><div className="orb orb-b" aria-hidden="true" />
-        <div className="name-marquee" aria-hidden="true">
-          <div className="marquee-track flex w-max whitespace-nowrap">
-            {Array.from({ length: 8 }).map((_, i) => <span key={i} className="name-outline">{firstName} <span className="name-solid">—</span>&nbsp;</span>)}
-          </div>
-        </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-8 md:grid-cols-[1.15fr_.85fr] md:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 md:grid-cols-[1.1fr_.9fr] md:px-8 lg:pt-20">
           <div>
             {s.availabilityEnabled !== "no" && <span className="eyebrow rise"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> Available for new projects</span>}
-            <p className="rise rise-1 mt-7 text-3xl font-extrabold text-white/90">Hey,</p>
-            <h1 className="hero-name rise rise-1 mt-1 text-[3.1rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.2rem]">
-              I&apos;m <span className="gold-text">{s.name}</span>
+            <p className="rise rise-1 mt-8 text-xl font-bold text-emerald-300">Hello I&apos;m</p>
+            <h1 className="hero-name rise rise-1 mt-2 text-[3rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.6rem]">
+              <span className="gold-text">{s.name}</span>
             </h1>
-            <p className="rise rise-2 mt-5 text-2xl font-extrabold md:text-3xl"><span className="text-gold">&lt;/&gt;</span> <RoleRotator /></p>
-            <p className="rise rise-2 mt-2 font-mono text-sm font-bold tracking-[0.2em] text-emerald-300">NEXT.JS • REACT • NODE.JS • EXPRESS.JS • MONGODB</p>
+            <p className="rise rise-2 mt-4 text-2xl font-extrabold md:text-3xl">Full-Stack Web Developer</p>
             <p className="rise rise-2 mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
-              I build complete, production-ready web systems — premium Next.js interfaces, secure Express
-              REST APIs, MongoDB data, Google + email authentication and role-based dashboards that real
-              people use every day.
+              Building clean, responsive and scalable web applications with Next.js, React, TypeScript,
+              Node.js, Express.js and MongoDB — premium interfaces, REST APIs, authentication and
+              role-based dashboards, deployed live for real users.
             </p>
-            <p className="rise rise-2 mt-2 max-w-2xl text-white/75">{s.tagline}</p>
             <div className="rise rise-3 mt-8 flex flex-wrap gap-3">
-              <Link href="#contact" className="btn-primary">Let&apos;s Collaborate →</Link>
-              <Link href="#projects" className="btn-ghost !border-white/40 text-white">Explore Selected Works</Link>
-              <Link href="/resume" className="btn-ghost !border-gold/70 text-white">📄 View Resume</Link>
-              <a href={s.github} target="_blank" rel="noreferrer" className="btn-ghost !border-white/40 text-white">GitHub ↗</a>
+              <Link href="/resume" className="btn-primary">⬇ Download CV</Link>
+              <Link href="#projects" className="btn-ghost !border-white/40 text-white">View My Work</Link>
+              <Link href="#contact" className="btn-ghost !border-gold/70 text-white">Let&apos;s Collaborate →</Link>
             </div>
             <div className="rise rise-4 mt-7 flex flex-wrap items-center gap-2 text-sm font-bold text-white/80">
-              <span>Follow me:</span>
               <a className="social-pill" href={s.github} target="_blank" rel="noreferrer">GitHub</a>
               <a className="social-pill" href={s.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
               <a className="social-pill" href={s.facebook} target="_blank" rel="noreferrer">Facebook</a>
               <a className="social-pill" href={s.instagram} target="_blank" rel="noreferrer">Instagram</a>
+            </div>
+            <div className="rise rise-4 mt-10 grid max-w-xl grid-cols-2 gap-6 sm:grid-cols-4">
+              {stats.slice(0, 4).map(([, n, suffix, label]) => (
+                <div key={label}>
+                  <p className="gold-text text-3xl font-extrabold"><Counter value={n} suffix={suffix} /></p>
+                  <p className="mt-1 text-xs font-semibold leading-snug text-white/75">{label}</p>
+                </div>
+              ))}
             </div>
           </div>
           <div className="photo-wrap rise rise-2 relative mx-auto w-full max-w-sm">
@@ -187,18 +186,6 @@ export default async function HomePage() {
               <img src="/profile.jpg" alt={s.name} fetchPriority="high" decoding="async" width={512} height={640} className="aspect-[4/5] w-full object-cover" />
             </div>
             <p className="mt-5 text-center font-bold">{s.name} <span className="text-gold">·</span> {s.location}</p>
-          </div>
-        </div>
-        {/* animated stats grid */}
-        <div className="relative border-t border-white/10 bg-black/20 backdrop-blur">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 sm:grid-cols-4 md:px-8">
-            {stats.map(([icon, n, suffix, label], i) => (
-              <div key={label} className="stat-pop px-3 py-6 text-center" style={{ animationDelay: `${i * 0.08}s` }}>
-                <p className="text-xl" aria-hidden="true">{icon}</p>
-                <p className="gold-text mt-1 text-3xl font-extrabold"><Counter value={n} suffix={suffix} /></p>
-                <p className="mt-1 text-sm font-semibold text-white/80">{label}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
