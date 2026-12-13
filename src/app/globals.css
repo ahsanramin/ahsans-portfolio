@@ -522,3 +522,21 @@ body{background-image:radial-gradient(1000px 520px at 4% -10%,rgba(16,185,129,.2
 .dash-hero,.resume-head,.auth-brand{box-shadow:0 40px 90px -34px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18)}
 h1,h2{letter-spacing:-.025em}
 @media(max-width:640px){.photo-wrap::before{inset:-12px}.orb-a{width:210px;height:210px}}
+
+/* ===== ARAFAT-SAME HERO: burgundy + rose, mono, circular portrait ===== */
+.arafat-hero{position:relative;overflow:hidden;background:radial-gradient(900px 560px at 82% 38%,rgba(244,63,94,.22),transparent 62%),radial-gradient(700px 480px at 8% 0%,rgba(136,19,55,.5),transparent 60%),#23040f;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.arafat-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.arafat-eyebrow{color:#fb7185;font-size:.82rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase}
+.arafat-hello{font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;color:#fff}
+.arafat-name{font-size:clamp(3.2rem,7.2vw,6rem);font-weight:800;line-height:.98;letter-spacing:-.02em;color:#f43f5e;text-shadow:0 18px 55px rgba(244,63,94,.35)}
+.arafat-cv{display:inline-flex;align-items:center;gap:.6rem;border:1.5px solid #f43f5e;border-radius:99px;padding:.85rem 2rem;font-weight:700;color:#fda4af;transition:background .25s ease,color .25s ease,transform .25s ease}
+.arafat-cv:hover{background:#f43f5e;color:#fff;transform:translateY(-2px)}
+.arafat-social{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1.5px solid rgba(244,63,94,.75);border-radius:99px;color:#fda4af;font-size:.8rem;font-weight:800;transition:background .25s ease,color .25s ease,transform .25s ease}
+.arafat-social:hover{background:#f43f5e;color:#fff;transform:translateY(-3px)}
+.arafat-photo{position:relative;width:min(420px,82vw);aspect-ratio:1;margin-inline:auto}
+.arafat-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:99px;border:3px solid rgba(244,63,94,.55);box-shadow:0 40px 90px -30px rgba(244,63,94,.55)}
+.arafat-orbit{position:absolute;inset:-26px;pointer-events:none;animation:arafat-spin 46s linear infinite}
+@keyframes arafat-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.arafat-orbit{animation:none}}
+.arafat-stat-num{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;line-height:1;color:#f43f5e}
+.arafat-stat-label{margin-top:.45rem;font-size:.82rem;font-weight:600;line-height:1.35;color:rgba(255,255,255,.85);max-width:9rem}

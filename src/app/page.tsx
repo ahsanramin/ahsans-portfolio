@@ -144,48 +144,53 @@ export default async function HomePage() {
   return (
     <div>
       <ScrollChrome />
-      {/* ===== HERO — Arafat-style: Hello I'm, role, Download CV, stats, photo ===== */}
-      <section id="home" className="premium-bg hero-luxe text-white">
-        <div className="orb orb-a" aria-hidden="true" /><div className="orb orb-b" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 md:grid-cols-[1.1fr_.9fr] md:px-8 lg:pt-20">
-          <div>
-            {s.availabilityEnabled !== "no" && <span className="eyebrow rise"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" /> Available for new projects</span>}
-            <p className="rise rise-1 mt-8 text-xl font-bold text-emerald-300">Hello I&apos;m</p>
-            <h1 className="hero-name rise rise-1 mt-2 text-[3rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.6rem]">
-              <span className="gold-text">{s.name}</span>
-            </h1>
-            <p className="rise rise-2 mt-4 text-2xl font-extrabold md:text-3xl">Full-Stack Web Developer</p>
-            <p className="rise rise-2 mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
-              Building clean, responsive and scalable web applications with Next.js, React, TypeScript,
-              Node.js, Express.js and MongoDB — premium interfaces, REST APIs, authentication and
-              role-based dashboards, deployed live for real users.
-            </p>
-            <div className="rise rise-3 mt-8 flex flex-wrap gap-3">
-              <Link href="/resume" className="btn-primary">⬇ Download CV</Link>
-              <Link href="#projects" className="btn-ghost !border-white/40 text-white">View My Work</Link>
-              <Link href="#contact" className="btn-ghost !border-gold/70 text-white">Let&apos;s Collaborate →</Link>
-            </div>
-            <div className="rise rise-4 mt-7 flex flex-wrap items-center gap-2 text-sm font-bold text-white/80">
-              <a className="social-pill" href={s.github} target="_blank" rel="noreferrer">GitHub</a>
-              <a className="social-pill" href={s.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-              <a className="social-pill" href={s.facebook} target="_blank" rel="noreferrer">Facebook</a>
-              <a className="social-pill" href={s.instagram} target="_blank" rel="noreferrer">Instagram</a>
-            </div>
-            <div className="rise rise-4 mt-10 grid max-w-xl grid-cols-2 gap-6 sm:grid-cols-4">
-              {stats.slice(0, 4).map(([, n, suffix, label]) => (
-                <div key={label}>
-                  <p className="gold-text text-3xl font-extrabold"><Counter value={n} suffix={suffix} /></p>
-                  <p className="mt-1 text-xs font-semibold leading-snug text-white/75">{label}</p>
+      {/* ===== HERO — same design as Easin Arafat: burgundy, rose, mono, circular portrait ===== */}
+      <section id="home" className="arafat-hero">
+        <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-16 md:px-8 lg:pt-24">
+          <div className="grid items-center gap-14 lg:grid-cols-[55%_45%]">
+            <div>
+              <p className="arafat-eyebrow rise">Full-Stack Web Developer</p>
+              <p className="arafat-hello rise rise-1 mt-6">Hello I&apos;m</p>
+              <h1 className="arafat-name rise rise-1 mt-2">Ahsan Labib<br />Ramin</h1>
+              <p className="rise rise-2 mt-7 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+                I build modern, responsive and scalable web applications with Next.js, React, TypeScript,
+                Node.js, Express.js and MongoDB — premium interfaces, REST APIs, authentication and
+                role-based dashboards, deployed live for real users. My live work includes the Netrokona
+                Collectorate School website with online admission and an admin dashboard. Class 9 student,
+                Programming Hero Batch 13 — Certificate of Completion with Excellence.
+              </p>
+              <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-6">
+                <Link href="/resume" className="arafat-cv">Download CV <span aria-hidden="true">↓</span></Link>
+                <div className="flex items-center gap-3">
+                  <a className="arafat-social" href={s.github} target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                  <a className="arafat-social" href={s.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+                  <a className="arafat-social" href={s.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
+                  <a className="arafat-social" href={s.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
                 </div>
-              ))}
+              </div>
+            </div>
+            <div className="rise rise-2">
+              <div className="arafat-photo">
+                <svg className="arafat-orbit" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48.5" stroke="#f43f5e" strokeWidth="0.7" strokeDasharray="7 5" strokeLinecap="round" opacity="0.85" />
+                </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hero-portrait.svg" alt={s.name} fetchPriority="high" decoding="async" width={840} height={840} />
+              </div>
             </div>
           </div>
-          <div className="photo-wrap rise rise-2 relative mx-auto w-full max-w-sm">
-            <div className="photo-frame">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/profile.jpg" alt={s.name} fetchPriority="high" decoding="async" width={512} height={640} className="aspect-[4/5] w-full object-cover" />
-            </div>
-            <p className="mt-5 text-center font-bold">{s.name} <span className="text-gold">·</span> {s.location}</p>
+          <div className="rise rise-4 mt-16 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+            {([
+              [projects.length, "+", "Projects Completed"],
+              [skills.length, "+", "Technologies & Tools"],
+              [services.length, "", "Services Offered"],
+              [2, "", "Live School Websites"],
+            ] as [number, string, string][]).map(([n, suffix, label]) => (
+              <div key={label}>
+                <p className="arafat-stat-num"><Counter value={n} suffix={suffix} /></p>
+                <p className="arafat-stat-label">{label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
