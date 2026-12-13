@@ -745,3 +745,33 @@ html{scrollbar-color:#e11d48 #2a0510}.dark{scrollbar-color:#10b981 #02120a}
 .dark .arafat-photo img{border-color:rgba(16,185,129,.6);box-shadow:0 40px 90px -30px rgba(16,185,129,.55)}
 .dark .arafat-orbit circle{stroke:#10b981}
 .dark .arafat-stat-num{color:#10b981}
+
+/* ===== SAME RED AS HERO everywhere (light/default) =====
+   Whole site = hero palette: deep burgundy #23040F, rose #F43F5E, off-white.
+   Dark mode stays green (rules above). */
+:root{
+  --color-slate-50:#fff5f6;--color-slate-100:#ffe9ec;--color-slate-200:#f6d3d9;--color-slate-300:#eec3cb;
+  --color-slate-400:#d9a3ad;--color-slate-500:#c98a96;--color-slate-600:#e3bcc3;--color-slate-700:#f3d9de;
+  --color-slate-800:#fdf2f3;--color-slate-900:#ffffff;--color-slate-950:#ffffff;
+}
+body{background-color:#23040f;color:#fdf2f3;background-image:radial-gradient(1000px 560px at 82% -6%,rgba(244,63,94,.22),transparent 62%),radial-gradient(800px 520px at 4% 0%,rgba(136,19,55,.45),transparent 60%),radial-gradient(900px 620px at 50% 118%,rgba(76,5,25,.55),transparent 62%)}
+.dark body{background-color:#02120a;color:#e3efe7}
+.glass,.card{background:linear-gradient(150deg,rgba(62,7,24,.96),rgba(42,5,16,.94) 55%,rgba(76,5,25,.9));color:#fdf2f3;border-color:rgba(244,63,94,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 44px -24px rgba(0,0,0,.85)}
+.card h1,.card h2,.card h3,.card h4{color:#fff}
+.card::after{background:linear-gradient(155deg,rgba(255,255,255,.12),transparent 36%,transparent 70%,rgba(244,63,94,.16))}
+.btn-ghost{background:linear-gradient(150deg,rgba(62,7,24,.88),rgba(42,5,16,.8));border-color:rgba(244,63,94,.4);color:#fdf2f3}
+.btn-ghost:hover{color:#fecdd3;border-color:#f43f5e}
+.input{background:linear-gradient(150deg,rgba(62,7,24,.95),rgba(35,4,15,.93));border-color:rgba(244,63,94,.32);color:#fdf2f3;color-scheme:dark}
+.input::placeholder{color:#c98a96}
+.chip{color:#fecdd3;background:linear-gradient(95deg,rgba(136,19,55,.65),rgba(76,5,25,.6));border-color:rgba(244,63,94,.45)}
+.band{background:radial-gradient(800px 380px at 6% 0%,rgba(244,63,94,.14),transparent 60%),radial-gradient(800px 380px at 96% 100%,rgba(225,29,72,.1),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border-block:1px solid rgba(244,63,94,.24)}
+.index-pill{color:#fb7185;background:linear-gradient(95deg,rgba(136,19,55,.5),rgba(76,5,25,.45));border-color:rgba(244,63,94,.4)}
+.nav-shell{box-shadow:0 26px 60px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(244,63,94,.24)}
+.nav-link:hover{color:#fecdd3;background:linear-gradient(95deg,rgba(244,63,94,.18),rgba(225,29,72,.14))}
+.auth-form-panel{color:#fdf2f3;background:linear-gradient(160deg,rgba(62,7,24,.97),rgba(42,5,16,.96) 55%,rgba(76,5,25,.92))}
+.auth-google{color:#fdf2f3;background:linear-gradient(150deg,rgba(62,7,24,.95),rgba(35,4,15,.92));border-color:rgba(244,63,94,.35)}
+.resume-row,.resume-skill{background:linear-gradient(150deg,rgba(62,7,24,.65),rgba(76,5,25,.45));border-color:rgba(244,63,94,.26)}
+.dash-empty{background:radial-gradient(420px 200px at 50% -20%,rgba(244,63,94,.18),transparent 65%),linear-gradient(150deg,rgba(62,7,24,.6),rgba(76,5,25,.4))}
+.dash-alert-ok{color:#fecdd3;background:linear-gradient(120deg,rgba(136,19,55,.6),rgba(76,5,25,.5))}
+.dash-stat-num{background:linear-gradient(92deg,#fda4af,#fb7185 45%,#f43f5e);-webkit-background-clip:text;background-clip:text}
+.bg-white\/60,.bg-white\/50{background-color:rgba(62,7,24,.75)!important;color:#fdf2f3}
