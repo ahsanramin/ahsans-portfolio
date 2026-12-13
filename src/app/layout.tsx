@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
-export const viewport: Viewport = { themeColor: "#04101f", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#23040f", width: "device-width", initialScale: 1 };
 import "./globals.css";
 import { Inter, Sora, JetBrains_Mono } from "next/font/google";
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });

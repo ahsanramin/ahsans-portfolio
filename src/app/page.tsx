@@ -24,7 +24,7 @@ const capabilities = [
   ["🧩", "Interactive Next.js Systems", "Server-rendered full-stack websites and web apps with React, Next.js and TypeScript — fast first paint, clean component architecture."],
   ["🔐", "Secure APIs & Session Control", "REST APIs with Express, email + Google sign-in, and role-based access for admin, editor and member dashboards."],
   ["🗄️", "Database Modeling", "MongoDB collections designed around real workflows — content, users, messages and settings that stay easy to manage."],
-  ["🎨", "Premium Responsive UI", "Navy, emerald and gold premium design with glass, glow and motion — readable in dark and light, phone to desktop."],
+  ["🎨", "Premium Responsive UI", "Red premium design in light mode, green in dark mode with glass, glow and motion — readable in dark and light, phone to desktop."],
   ["🚀", "Deployment & Performance", "Vercel deployment for client and server, image upload, caching and performance tuning for real visitors."],
   ["🛠️", "Bug Fixing & Features", "React / Next.js bug diagnosis, responsive fixes and new features added to existing projects without breaking them."],
 ];
