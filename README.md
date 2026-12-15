@@ -24,11 +24,11 @@ The backend lives in the companion repo: **[portfolio-server](https://github.com
 ## 🚀 Features
 
 - **Hero** with photo, headline, availability and live stats
-- **About** — Class 9, Netrokona Collectorate School; Programming Hero Batch 13 (Certificate of Completion with Excellence)
+- **About** — Programming Hero Batch 13 (Certificate of Completion with Excellence)
 - **Skills** as grouped capabilities (no percentage bars), tech marquee, numbered editorial sections (01 / About …), 4-step client process, journey/certificate timeline linked to real projects
 - **Service packages** with deliverable bullets and pricing; availability badge toggleable from dashboard settings
 - **Two-tier projects** — Featured case studies + More Projects, dashboard order control, feature-rich cards (category, 3–5 real features, tech chips, Live + Code), search/filter, detail pages
-- **Experience & education** timeline cards
+- **Experience & certification** timeline cards
 - **Testimonials** (honest empty state until real client feedback is added)
 - **Blog** with article pages
 - **Contact form** → saved to the dashboard inbox (+ optional SMTP email notification from the server)

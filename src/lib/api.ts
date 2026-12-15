@@ -6,7 +6,7 @@ export const fallbackSettings: Settings = {
   name: "Ahsan Labib Ramin",
   headline: "Full-Stack Web Developer",
   tagline: "Next.js, React, Node.js, Express.js & MongoDB — premium websites, web apps, dashboards and APIs.",
-  about: "Full-stack web developer from Netrokona, Bangladesh. Class 9 student at Netrokona Collectorate School and Programming Hero Complete Web Development Course (Batch 13) graduate with Certificate of Completion with Excellence.",
+  about: "Full-stack web developer from Netrokona, Bangladesh. Programming Hero Complete Web Development Course (Batch 13) graduate with Certificate of Completion with Excellence.",
   location: "Netrokona, Bangladesh",
   photo: "/profile.jpg",
   email: "ahsanramin25@gmail.com", phone: "01791709212",

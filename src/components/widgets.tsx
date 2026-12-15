@@ -44,14 +44,14 @@ function answer(q: string, d: AssistantData): string {
   if (/(contact|email|phone|whatsapp|reach)/.test(s))
     return `Email: ${d.email} · Phone/WhatsApp: ${d.phone} · GitHub: ${d.github}`;
   if (/(school|education|study|certificate|course|class)/.test(s))
-    return "Ahsan studies in Class 9 at Netrokona Collectorate School and completed the Programming Hero Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence.";
+    return "Ahsan completed the Programming Hero Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence.";
   if (/(location|where|based|country)/.test(s))
     return `Based in ${d.location}, working remotely with clients everywhere.`;
   if (/(available|availability|open)/.test(s))
     return "Yes — Ahsan is available for new projects. Use the contact form below to start.";
   if (/(hello|hi|hey)/.test(s))
     return `Hello! Ask me about ${d.name.split(" ")[0]}'s projects, skills, services or contact details.`;
-  return "I can answer about projects, skills, services, education, availability and contact details. Try one of the quick questions below.";
+  return "I can answer about projects, skills, services, certification, availability and contact details. Try one of the quick questions below.";
 }
 
 /** Simple rule-based portfolio assistant — answers from real portfolio data, no AI. */

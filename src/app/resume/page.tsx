@@ -111,15 +111,14 @@ export default async function ResumePage() {
           </header>
 
           <div className="grid gap-10 p-6 md:p-10">
-            {/* 01 Experience & Education */}
+            {/* 01 Experience & Certification */}
             <section>
-              <SectionHead no="01" title="Experience & Education" />
+              <SectionHead no="01" title="Experience & Certification" />
               <div className="mt-6 grid gap-4">
                 {[
                   ["Main Founder & Developer — Netrokona Collectorate School Website", "Designed, built and deployed the school's live full-stack web application: online admission with document uploads, notices, teachers, gallery, events, reviews, Google sign-in and a role-based admin dashboard used by the school.", "Live · Next.js · Express · MongoDB"],
                   ["Full-Stack Project Developer", "Built and deployed complete client + server systems — school platforms, a legal services app, a doctor booking system, and this portfolio with its own role-based dashboard, image upload and contact inbox.", `${projects.length || 25} real projects · Vercel`],
                   ["Programming Hero — Complete Web Development Course (Batch 13)", "Certificate of Completion with Excellence. HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB.", "Certified · Excellence"],
-                  ["Class 9 — Netrokona Collectorate School", "Student at Netrokona Collectorate School, Netrokona, Bangladesh, building real production software alongside studies.", "Netrokona, Bangladesh"],
                 ].map(([title, body, tag]) => (
                   <div key={title} className="resume-row">
                     <div>
