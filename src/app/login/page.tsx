@@ -39,7 +39,7 @@ export default function LoginPage() {
         if (res?.error) setError(res.error.message || "Invalid email or password.");
         else { router.push("/dashboard"); router.refresh(); }
       }}>
-        <AuthField name="email" label="Email" type="email" icon="✉️" placeholder="you@example.com" autoComplete="email" />
+        <AuthField name="email" label="Email" type="email" icon="mail" placeholder="you@example.com" autoComplete="email" />
         <PasswordField name="password" label="Password" placeholder="Your password" autoComplete="current-password" />
         <AuthAlert message={error} />
         <button disabled={busy} className="btn-primary auth-submit w-full">{busy ? "Signing in..." : "Sign In to Dashboard →"}</button>

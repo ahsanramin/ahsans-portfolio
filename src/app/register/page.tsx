@@ -38,8 +38,8 @@ export default function RegisterPage() {
         if (res?.error) setError(res.error.message || "Registration failed. This email may already be registered.");
         else { router.push("/dashboard"); router.refresh(); }
       }}>
-        <AuthField name="name" label="Full Name" icon="👤" placeholder="Your full name" autoComplete="name" minLength={2} />
-        <AuthField name="email" label="Email" type="email" icon="✉️" placeholder="you@example.com" autoComplete="email" />
+        <AuthField name="name" label="Full Name" icon="user" placeholder="Your full name" autoComplete="name" minLength={2} />
+        <AuthField name="email" label="Email" type="email" icon="mail" placeholder="you@example.com" autoComplete="email" />
         <div className="grid gap-4 sm:grid-cols-2">
           <PasswordField name="password" label="Password" placeholder="Minimum 8 characters" autoComplete="new-password" minLength={8} />
           <PasswordField name="confirmPassword" label="Confirm Password" placeholder="Repeat your password" autoComplete="new-password" minLength={8} />

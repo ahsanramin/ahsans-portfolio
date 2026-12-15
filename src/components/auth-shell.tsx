@@ -2,6 +2,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { LogoImage } from "@/components/ui";
+import { Check, Lock, Eye, EyeOff, Mail, User, ArrowRight, TriangleAlert } from "lucide-react";
 
 export function GoogleMark() {
   return (
@@ -35,7 +36,7 @@ export function AuthShell({ mode, title, accent, subtitle, children, footer }: {
               <LogoImage size={56} />
               <div>
                 <p className="font-display text-xl font-extrabold leading-tight">Ahsan Labib Ramin</p>
-                <p className="text-sm font-semibold text-emerald-200">FULL STACK DEVELOPER // NEXT.JS · NODE · MONGODB</p>
+                <p className="text-sm font-semibold text-rose-200 dark:text-emerald-200">FULL STACK DEVELOPER // NEXT.JS · NODE · MONGODB</p>
               </div>
             </div>
             <h2 className="mt-8 text-4xl font-extrabold leading-[1.05] md:text-5xl">
@@ -47,7 +48,7 @@ export function AuthShell({ mode, title, accent, subtitle, children, footer }: {
             <ul className="mt-7 grid gap-3">
               {features.map((f) => (
                 <li key={f} className="auth-feature">
-                  <span className="auth-check">✓</span>{f}
+                  <span className="auth-check"><Check size={15} strokeWidth={3.2} /></span>{f}
                 </li>
               ))}
             </ul>
@@ -58,7 +59,7 @@ export function AuthShell({ mode, title, accent, subtitle, children, footer }: {
               <img src="/profile.jpg" alt="Ahsan Labib Ramin" className="h-36 w-32 object-cover md:h-44 md:w-40" />
             </div>
             <div className="grid gap-2 text-right">
-              <span className="eyebrow"><span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />Available for new projects</span>
+              <span className="eyebrow"><span className="pulse-dot h-2 w-2 rounded-full bg-rose-400 dark:bg-emerald-400" />Available for new projects</span>
               <p className="font-mono text-xs tracking-[0.22em] text-white/70">[ {mode === "login" ? "01" : "02"} / 02 ] // {mode === "login" ? "LOGIN" : "REGISTER"}</p>
               <p className="text-sm font-semibold text-white/85">Netrokona, Bangladesh · Programming Hero Batch 13</p>
             </div>
@@ -70,16 +71,16 @@ export function AuthShell({ mode, title, accent, subtitle, children, footer }: {
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight">{title} <span className="gold-text">{accent}</span></h1>
           <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">{subtitle}</p>
           {children}
-          <div className="mt-7 border-t border-emerald-600/20 pt-5 text-center text-sm text-slate-600 dark:text-slate-300">{footer}</div>
+          <div className="mt-7 border-t border-rose-500/25 dark:border-emerald-500/25 pt-5 text-center text-sm text-slate-600 dark:text-slate-300">{footer}</div>
           <p className="mt-4 text-center font-mono text-[0.68rem] tracking-[0.24em] text-slate-500">
             SECURED BY BETTER AUTH · GOOGLE + EMAIL
           </p>
         </div>
       </div>
       <p className="relative mx-auto mt-6 max-w-6xl text-center text-sm text-white/75">
-        <Link href="/" className="font-bold text-emerald-300 hover:text-amber-200 hover:underline">← Back to portfolio</Link>
+        <Link href="/" className="font-bold text-rose-300 hover:text-white dark:text-emerald-300 hover:underline">Back to portfolio</Link>
         <span className="mx-3 text-white/40">·</span>
-        <Link href="/resume" className="font-bold text-emerald-300 hover:text-amber-200 hover:underline">View Resume</Link>
+        <Link href="/resume" className="font-bold text-rose-300 hover:text-white dark:text-emerald-300 hover:underline">View Resume</Link>
       </p>
     </section>
   );
@@ -90,7 +91,7 @@ export function GoogleButton({ busy, label, onClick }: { busy: boolean; label: s
     <button type="button" disabled={busy} onClick={onClick} className="auth-google">
       <span className="auth-google-mark"><GoogleMark /></span>
       {busy ? "Connecting to Google..." : label}
-      <span aria-hidden="true" className="ml-auto font-extrabold text-emerald-600 dark:text-emerald-300">→</span>
+      <ArrowRight size={18} aria-hidden="true" className="ml-auto text-rose-400 dark:text-emerald-300" />
     </button>
   );
 }
@@ -107,7 +108,7 @@ export function AuthDivider() {
 
 export function AuthAlert({ message }: { message: string }) {
   if (!message) return null;
-  return <p role="alert" className="auth-alert">⚠ {message}</p>;
+  return <p role="alert" className="auth-alert flex items-center gap-2"><TriangleAlert size={18} className="shrink-0" /> {message}</p>;
 }
 
 export function PasswordField({ name, label, placeholder, autoComplete, minLength }: {
@@ -118,24 +119,24 @@ export function PasswordField({ name, label, placeholder, autoComplete, minLengt
     <div>
       <label className="label" htmlFor={name}>{label}</label>
       <div className="auth-input-wrap">
-        <span className="auth-input-icon" aria-hidden="true">🔒</span>
+        <span className="auth-input-icon" aria-hidden="true"><Lock size={17} /></span>
         <input id={name} name={name} type={show ? "text" : "password"} required minLength={minLength}
           className="input auth-input" placeholder={placeholder} autoComplete={autoComplete} />
         <button type="button" className="auth-eye" aria-label={show ? "Hide password" : "Show password"}
-          onClick={() => setShow(!show)}>{show ? "🙈" : "👁️"}</button>
+          onClick={() => setShow(!show)}>{show ? <EyeOff size={18} /> : <Eye size={18} />}</button>
       </div>
     </div>
   );
 }
 
 export function AuthField({ name, label, type = "text", placeholder, autoComplete, icon, minLength }: {
-  name: string; label: string; type?: string; placeholder: string; autoComplete?: string; icon: string; minLength?: number;
+  name: string; label: string; type?: string; placeholder: string; autoComplete?: string; icon: "mail" | "user"; minLength?: number;
 }) {
   return (
     <div>
       <label className="label" htmlFor={name}>{label}</label>
       <div className="auth-input-wrap">
-        <span className="auth-input-icon" aria-hidden="true">{icon}</span>
+        <span className="auth-input-icon" aria-hidden="true">{icon === "mail" ? <Mail size={17} /> : <User size={17} />}</span>
         <input id={name} name={name} type={type} required minLength={minLength}
           className="input auth-input" placeholder={placeholder} autoComplete={autoComplete} />
       </div>
