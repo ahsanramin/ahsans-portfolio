@@ -156,7 +156,7 @@ export default async function HomePage() {
                 I build modern, responsive and scalable web applications with Next.js, React, TypeScript,
                 Node.js, Express.js and MongoDB — premium interfaces, REST APIs, authentication and
                 role-based dashboards, deployed live for real users. My live work includes the Netrokona
-                Collectorate School website with online admission and an admin dashboard. Programming Hero Batch 13 — Certificate of Completion with Excellence.
+                Collectorate School website with online admission and an admin dashboard. I am a Class 9 student at Netrokona Collectorate School. Programming Hero Batch 13 — Certificate of Completion with Excellence.
               </p>
               <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-6">
                 <Link href="/resume" className="arafat-cv">Download CV <span aria-hidden="true">↓</span></Link>
@@ -240,7 +240,7 @@ export default async function HomePage() {
             </div>
             <div className="card p-6">
               <p className="text-3xl">🎓</p><h3 className="mt-2 text-lg font-extrabold">Certification</h3>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">Programming Hero Complete Web Development Course, Batch 13 — Certificate of Completion with Excellence.</p>
+              <p className="mt-1 text-slate-600 dark:text-slate-300">Class 9 student at Netrokona Collectorate School. Programming Hero Complete Web Development Course, Batch 13 — Certificate of Completion with Excellence.</p>
             </div>
           </div>
         </div>

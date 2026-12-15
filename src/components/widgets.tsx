@@ -44,7 +44,7 @@ function answer(q: string, d: AssistantData): string {
   if (/(contact|email|phone|whatsapp|reach)/.test(s))
     return `Email: ${d.email} · Phone/WhatsApp: ${d.phone} · GitHub: ${d.github}`;
   if (/(school|education|study|certificate|course|class)/.test(s))
-    return "Ahsan completed the Programming Hero Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence.";
+    return "Ahsan is a Class 9 student at Netrokona Collectorate School. He completed the Programming Hero Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence.";
   if (/(location|where|based|country)/.test(s))
     return `Based in ${d.location}, working remotely with clients everywhere.`;
   if (/(available|availability|open)/.test(s))

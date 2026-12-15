@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Resume — Ahsan Labib Ramin, Full-Stack Web Developer",
   description:
-    "Curriculum Vitae of Ahsan Labib Ramin: full-stack web developer from Netrokona, Bangladesh. Next.js, React, Node.js, Express.js and MongoDB. Programming Hero Batch 13, Certificate of Completion with Excellence.",
+    "Curriculum Vitae of Ahsan Labib Ramin: full-stack web developer from Netrokona, Bangladesh. Next.js, React, Node.js, Express.js and MongoDB. Class 9 student at Netrokona Collectorate School. Programming Hero Batch 13, Certificate of Completion with Excellence.",
 };
 
 const bullets = (v: unknown) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
@@ -97,6 +97,7 @@ export default async function ResumePage() {
                   <span className="chip">● {s.availability}</span>
                   <span className="chip">📍 {s.location}</span>
                   <span className="chip">🏆 Programming Hero · Batch 13</span>
+                  <span className="chip">🎓 Class 9 · Netrokona Collectorate School</span>
                 </div>
               </div>
             </div>
@@ -118,6 +119,7 @@ export default async function ResumePage() {
                 {[
                   ["Main Founder & Developer — Netrokona Collectorate School Website", "Designed, built and deployed the school's live full-stack web application: online admission with document uploads, notices, teachers, gallery, events, reviews, Google sign-in and a role-based admin dashboard used by the school.", "Live · Next.js · Express · MongoDB"],
                   ["Full-Stack Project Developer", "Built and deployed complete client + server systems — school platforms, a legal services app, a doctor booking system, and this portfolio with its own role-based dashboard, image upload and contact inbox.", `${projects.length || 25} real projects · Vercel`],
+                  ["Education — Netrokona Collectorate School", "Class 9 student at Netrokona Collectorate School, Netrokona, Bangladesh.", "Class 9 · Education"],
                   ["Programming Hero — Complete Web Development Course (Batch 13)", "Certificate of Completion with Excellence. HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB.", "Certified · Excellence"],
                 ].map(([title, body, tag]) => (
                   <div key={title} className="resume-row">
