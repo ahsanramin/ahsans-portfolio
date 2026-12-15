@@ -6,3 +6,4 @@ data/db.json
 *.log
 .DS_Store
 tsconfig.tsbuildinfo
+.generated-scripts/

@@ -5,7 +5,8 @@ import { Counter, PortfolioAssistant, Reveal, RoleRotator, ScrollChrome } from "
 import type { Item } from "@/lib/types";
 import { projectCopy } from "@/lib/project-copy";
 import { Blocks, ShieldCheck, Database, Palette, Rocket, Wrench, Zap, Server, Search, Landmark, Code2, Sparkles, MapPin, CircleCheck, GraduationCap, Trophy, Mail, Phone, MessageCircle, Download, ArrowRight, ArrowUpRight, Check, Target, Gauge, Compass, LayoutDashboard, Globe, Layers, ShoppingCart, CalendarCheck, LayoutGrid } from "lucide-react";
-const PremiumIcon = ({ icon: Icon, size = 30 }: { icon: any; size?: number }) => (
+import type { LucideIcon } from "lucide-react";
+const PremiumIcon = ({ icon: Icon, size = 30 }: { icon: LucideIcon; size?: number }) => (
   <span className="premium-icon"><Icon size={size} strokeWidth={1.8} aria-hidden="true" /></span>
 );
 const BrandIcon = ({ d }: { d: string }) => (<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d} /></svg>);
@@ -43,7 +44,7 @@ function Sub({ children }: { children: React.ReactNode }) {
   return <p className="mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300">{children}</p>;
 }
 
-const capabilities: [any, string, string][] = [
+const capabilities: [LucideIcon, string, string][] = [
   [Blocks, "Interactive Next.js Systems", "Server-rendered full-stack websites and web apps with React, Next.js and TypeScript — fast first paint, clean component architecture."],
   [ShieldCheck, "Secure APIs & Session Control", "REST APIs with Express, email + Google sign-in, and role-based access for admin, editor and member dashboards."],
   [Database, "Database Modeling", "MongoDB collections designed around real workflows — content, users, messages and settings that stay easy to manage."],
@@ -51,7 +52,7 @@ const capabilities: [any, string, string][] = [
   [Rocket, "Deployment & Performance", "Vercel deployment for client and server, image upload, caching and performance tuning for real visitors."],
   [Wrench, "Bug Fixing & Features", "React / Next.js bug diagnosis, responsive fixes and new features added to existing projects without breaking them."],
 ];
-const engine: [any, string, string][] = [
+const engine: [LucideIcon, string, string][] = [
   [Zap, "Scalable APIs", "Express routes split by resource — content, auth, upload, messages — with validation and clear error responses."],
   [ShieldCheck, "Secure Auth", "Better Auth sessions, Google + email/password sign-in, and server-side role checks on every protected action."],
   [Database, "Data Modeling", "MongoDB documents shaped for the dashboard first, so adding, editing and deleting content stays simple."],
@@ -469,7 +470,7 @@ export function requireRole(...roles) {
               [ShieldCheck, "Authentication first", "Google and email/password sign-in with first-party session cookies, so login works smoothly on the live domain."],
               [LayoutDashboard, "Dashboard-managed content", "Projects, skills, services, blog and messages are edited from the dashboard — this page reads them live from the API."],
               [Palette, "Image upload pipeline", "Admins upload project images from the dashboard; the server validates type and size before storing them."],
-            ] as [any, string, string][]).map(([icon, title, desc]) => (
+            ] as [LucideIcon, string, string][]).map(([icon, title, desc]) => (
               <div key={title} className="card p-6">
                 <div className="flex items-center gap-3"><PremiumIcon icon={icon} size={22} /><h3 className="text-lg font-extrabold"><span className="gold-text">{title}</span></h3></div>
                 <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">{desc}</p>
@@ -567,7 +568,7 @@ export function requireRole(...roles) {
             [ShieldCheck,"Security by Default","Server-side role checks, protected routes and validated inputs on every dashboard and API I ship."],
             [Gauge,"Performance Budget","Server-rendered pages, optimized images and restrained motion — premium without the lag."],
             [Compass,"Clear Process","Discovery, design, development, launch — you always know what is done, next and delivered."],
-          ] as [any, string, string][]).map(([icon,title,desc],i)=>(
+          ] as [LucideIcon, string, string][]).map(([icon,title,desc],i)=>(
             <Reveal key={title} delay={i*90}><div className="card principle-card h-full p-6">
               <PremiumIcon icon={icon} size={26} />
               <h3 className="mt-3 text-lg font-extrabold">{title}</h3>

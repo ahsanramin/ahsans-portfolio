@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node scripts/generate-icons.mjs"
+    "prebuild": "tsc scripts/generate-assets.mts --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir .generated-scripts --skipLibCheck && node .generated-scripts/generate-assets.mjs"
   },
   "dependencies": {
     "better-auth": "^1.7.30",
