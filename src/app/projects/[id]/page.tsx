@@ -25,11 +25,11 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
           <h1 className="mt-3 text-3xl font-extrabold md:text-4xl">{String(project.title)}</h1>
           <p className="mt-4 text-lg leading-relaxed">{copy.description}</p>
           {project.problem ? (<>
-            <h2 className="mt-8 font-bold">The Problem</h2>
+            <h2 className="case-h"><span>01</span>The Problem</h2>
             <p className="mt-2 leading-relaxed">{String(project.problem)}</p>
           </>) : null}
           {copy.features.length ? (<>
-            <h2 className="mt-8 font-bold">Key Features</h2>
+            <h2 className="case-h"><span>02</span>What I Built</h2>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
               {copy.features.map((f) => (
                 <li key={f} className="flex gap-2"><span className="text-emerald2">✓</span>{f}</li>
@@ -37,10 +37,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
             </ul>
           </>) : null}
           {project.outcome ? (<>
-            <h2 className="mt-8 font-bold">The Outcome</h2>
+            <h2 className="case-h"><span>03</span>The Outcome</h2>
             <p className="mt-2 leading-relaxed">{String(project.outcome)}</p>
           </>) : null}
-          <h2 className="mt-8 font-bold">Tech Stack</h2>
+          <h2 className="case-h"><span>04</span>Tech Stack</h2>
           <div className="mt-2 flex flex-wrap gap-2">{tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-primary">Live Website ↗</a> : null}

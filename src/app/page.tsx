@@ -48,7 +48,7 @@ const fallbackProcess = [
   { id: "4", step: "04", title: "Launch", description: "Testing, deployment and live verification, then handover with guidance.", deliverables: "Live website,Checks,Support" },
 ] as Item[];
 
-function FeaturedProject({ project, flip }: { project: Item; flip: boolean }) {
+function FeaturedProject({ project, flip, index }: { project: Item; flip: boolean; index: number }) {
   const tech = bullets(project.tech);
   const copy = projectCopy(project);
   return (
@@ -63,7 +63,7 @@ function FeaturedProject({ project, flip }: { project: Item; flip: boolean }) {
         <span className="chip absolute left-4 top-4 z-[1] !bg-[#04101f]/75 !text-emerald-300 backdrop-blur">{copy.kind} · {String(project.category || "Featured")}</span>
       </div>
       <div className="flex flex-col gap-4 p-7 md:p-10">
-        <p className="font-mono text-xs font-bold tracking-[0.25em] text-emerald2">FEATURED PROJECT</p>
+        <p className="case-kicker"><span>{String(index+1).padStart(2,"0")}</span> Featured Case Study</p>
         <h3 className="text-3xl font-extrabold leading-tight">{String(project.title)}</h3>
         <p className="leading-relaxed text-slate-600 dark:text-slate-300">{copy.description}</p>
         {project.problem ? <p className="text-sm leading-relaxed"><b className="text-emerald2">Problem:</b> {String(project.problem)}</p> : null}
@@ -384,7 +384,7 @@ router.post("/projects",
         <Sub>Real projects built with Next.js, React, Node.js, Express.js and MongoDB — live systems with dashboards, booking flows and APIs.</Sub>
         <h3 className="mt-10 font-mono text-sm font-bold uppercase tracking-[0.25em] text-emerald2">Featured Projects</h3>
         <div className="mt-5 grid gap-8">
-          {featuredList.map((p, i) => <FeaturedProject key={p.id} project={p} flip={i % 2 === 1} />)}
+          {featuredList.map((p, i) => <Reveal key={p.id} delay={Math.min(i,2)*70}><FeaturedProject project={p} flip={i % 2 === 1} index={i} /></Reveal>)}
         </div>
         {more.length > 0 && (
           <>
@@ -392,8 +392,15 @@ router.post("/projects",
               <h3 className="font-mono text-sm font-bold uppercase tracking-[0.25em] text-emerald2">More Projects</h3>
               <Link href="/projects" className="btn-ghost !py-2">Search &amp; Filter All →</Link>
             </div>
-            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {more.map((p) => <CompactProject key={p.id} project={p} />)}
+            <div className="archive-list mt-5">
+              {more.map((p, i) => { const c = projectCopy(p); return (
+                <article key={p.id} className="archive-row">
+                  <span className="archive-no">{String(i+7).padStart(2,"0")}</span>
+                  <div className="min-w-0 flex-1"><h4><Link href={`/projects/${p.id}`} className="archive-title">{String(p.title)} <span aria-hidden="true">→</span></Link></h4>
+                  <p className="archive-desc">{c.description}</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">{bullets(p.tech).slice(0,4).map((t)=><span key={t} className="chip">{t}</span>)}</div></div>
+                  <div className="archive-links">{p.liveUrl ? <a href={String(p.liveUrl)} target="_blank" rel="noreferrer">Live ↗</a> : null}{p.githubUrl ? <a href={String(p.githubUrl)} target="_blank" rel="noreferrer">Code ↗</a> : null}</div>
+                </article>); })}
             </div>
           </>
         )}
@@ -505,11 +512,11 @@ export function requireRole(...roles) {
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {posts.slice(0, 3).map((post) => (
-            <article key={post.id} className="card p-7">
+            <article key={post.id} className="card blog-card p-7">
               <p className="text-sm font-semibold text-emerald2">{String(post.date || "")}</p>
               <h3 className="mt-2 text-lg font-extrabold">{String(post.title)}</h3>
               <p className="mt-2 text-slate-600 dark:text-slate-300">{String(post.excerpt)}</p>
-              <Link href={`/blog/${post.slug || post.id}`} className="mt-4 inline-block font-bold text-emerald2">Read more →</Link>
+              <Link href={`/blog/${post.slug || post.id}`} className="read-more mt-4 inline-block font-bold text-emerald2">Read article <span aria-hidden="true">→</span></Link>
             </article>
           ))}
         </div>
