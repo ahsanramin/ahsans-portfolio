@@ -10,7 +10,7 @@ export function LogoImage({ size = 44, className = "" }: { size?: number; classN
   return (
     <span className={`logo-photo ${className}`} style={{ width: size, height: size }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.svg?v=3" alt="Ahsan Labib Ramin" width={size} height={size} />
+      <img src="/logo.svg?v=4" alt="Ahsan Labib Ramin" width={size} height={size} />
     </span>
   );
 }

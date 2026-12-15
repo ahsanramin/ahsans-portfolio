@@ -174,7 +174,7 @@ export default async function HomePage() {
                   <circle cx="50" cy="50" r="48.5" stroke="#f43f5e" strokeWidth="0.7" strokeDasharray="7 5" strokeLinecap="round" opacity="0.85" />
                 </svg>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/hero-portrait.svg" alt={s.name} fetchPriority="high" decoding="async" width={840} height={840} />
+                <img src="/banner.webp?v=4" alt={s.name} fetchPriority="high" decoding="async" width={840} height={840} />
               </div>
             </div>
           </div>
