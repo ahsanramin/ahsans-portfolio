@@ -18,7 +18,7 @@ const FIELDS: Record<string, { key: string; label: string; textarea?: boolean }[
     { key: "longDescription", label: "Long Description", textarea: true },
     { key: "tech", label: "Tech Stack (comma separated)" },
     { key: "liveUrl", label: "Live URL" }, { key: "githubUrl", label: "GitHub URL" },
-    { key: "image", label: "Project Image" }, { key: "tier", label: "Tier (featured/more)" }, { key: "order", label: "Display Order (1, 2, 3...)" },
+    { key: "image", label: "Project Image" }, { key: "featured", label: "Featured on Homepage (yes/no — max 5 shown, in Display Order)" }, { key: "order", label: "Display Order (1, 2, 3...)" },
     { key: "features", label: "Key Features (comma separated, 3-5)", textarea: true },
     { key: "problem", label: "Case Study: The Problem", textarea: true },
     { key: "outcome", label: "Case Study: The Outcome", textarea: true },
@@ -157,6 +157,7 @@ export default function DashboardPage() {
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><p className="dossier-label">CONTROL ROOM // {TITLES[name].toUpperCase()}</p><h2 className="mt-1 text-3xl font-extrabold">{TITLES[name]} <span className="chip align-middle">{items.length}</span></h2></div>
+          {name === "projects" && <span className="chip">★ {items.filter((x) => ["yes","true","1"].includes(String(x.featured ?? "").toLowerCase())).length}/5 featured on homepage</span>}
           {canEdit && <button className="btn-primary !py-2" onClick={() => { setCreating(true); setEditing(null); }}>+ Add New</button>}
         </div>
         {!canEdit && <p className="mt-3 rounded-xl bg-amber-50 p-3 font-medium text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">You have member (read-only) access. Ask the admin for editor access to make changes.</p>}
@@ -167,6 +168,13 @@ export default function DashboardPage() {
             onSubmit={(e) => {
               e.preventDefault();
               const values = Object.fromEntries(new FormData(e.currentTarget).entries());
+              if (name === "projects") {
+                const wants = ["yes", "true", "1", "on"].includes(String(values.featured ?? "").toLowerCase());
+                values.featured = wants ? "yes" : "no";
+                values.tier = wants ? "featured" : "more";
+                const others = (data.projects || []).filter((x) => x.id !== formItem.id && ["yes", "true", "1"].includes(String(x.featured ?? "").toLowerCase()));
+                if (wants && others.length >= 5) { setError("Already 5 featured projects selected. Turn one off first — homepage shows max 5."); return; }
+              }
               void run(
                 () => api(`/api/content/${name}`, creating ? "POST" : "PUT", creating ? values : { ...values, id: formItem.id }),
                 creating ? "Added successfully." : "Updated successfully.",
@@ -202,7 +210,14 @@ export default function DashboardPage() {
                 <p className="font-bold">{itemTitle(item)}</p>
                 <p className="text-sm text-slate-500">{String(item.category || item.organization || item.role || item.date || item.level || "")}</p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                {name === "projects" && canEdit && (() => { const isF = ["yes", "true", "1"].includes(String(item.featured ?? "").toLowerCase()); return (
+                  <button className={isF ? "btn-primary !px-4 !py-2 text-sm" : "btn-ghost !px-4 !py-2 text-sm"} aria-pressed={isF}
+                    onClick={() => {
+                      const others = data.projects.filter((x) => x.id !== item.id && ["yes", "true", "1"].includes(String(x.featured ?? "").toLowerCase()));
+                      if (!isF && others.length >= 5) { setError("Already 5 featured projects selected. Turn one off first — homepage shows max 5."); return; }
+                      void run(() => api(`/api/content/projects`, "PUT", { ...item, featured: isF ? "no" : "yes", tier: isF ? "more" : "featured" }), isF ? "Removed from featured." : "Featured on homepage (max 5, in Display Order).");
+                    }}>{isF ? "★ Featured" : "☆ Feature"}</button>); })()}
                 {canEdit && <button className="btn-ghost !px-4 !py-2 text-sm" onClick={() => { setEditing(item); setCreating(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button>}
                 {canDelete && (
                   <button className="btn-danger" onClick={() => {

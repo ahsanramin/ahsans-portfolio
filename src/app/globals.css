@@ -825,3 +825,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #f43f5e;outline-offset:3p
 @keyframes welcome-loader-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes welcome-loader-out{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media (prefers-reduced-motion:reduce){.welcome-loader{display:none}}
+
+/* Premium lucide icons — rose/burgundy, green in dark */
+.premium-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#4c0519,#9f1239 55%,#f43f5e);box-shadow:0 14px 34px -12px rgba(244,63,94,.65),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s ease,box-shadow .3s ease}
+.card:hover .premium-icon{transform:translateY(-3px) scale(1.05)}
+.dark .premium-icon{background:linear-gradient(135deg,#022c22,#065f46 55%,#10b981);box-shadow:0 14px 34px -12px rgba(16,185,129,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.about-photo img{aspect-ratio:1/1;object-position:center 18%}
+.arafat-stat-icon{display:inline-flex;color:#fb7185;margin-bottom:.45rem}
+.dark .arafat-stat-icon{color:#34d399}
+.btn-ghost svg,.btn-primary svg,.chip svg{flex-shrink:0}
+@media (prefers-reduced-motion:reduce){.premium-icon{transition:none}}
