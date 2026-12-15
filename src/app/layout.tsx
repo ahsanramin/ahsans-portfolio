@@ -41,6 +41,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${sora.variable} ${mono.variable}`}>
       <body>
+        <div className="welcome-loader" aria-hidden="true">
+          <div className="welcome-loader-inner">
+            <p className="welcome-loader-line">Welcome to</p>
+            <p className="welcome-loader-name">Ahsan&apos;s Portfolio</p>
+            <div className="welcome-loader-track"><span className="welcome-loader-bar" /></div>
+          </div>
+        </div>
         <Navbar settings={settings} />
         <main>{children}</main>
         <Footer settings={settings} />
