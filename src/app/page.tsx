@@ -20,6 +20,17 @@ const serviceIcons = [Globe, LayoutDashboard, ShoppingCart, CalendarCheck, Serve
 export const revalidate = 60;
 
 const bullets = (v: unknown) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
+const TECH_LOGOS: Record<string,string> = {
+  html:"/tech/html5.svg", html5:"/tech/html5.svg", css:"/tech/css3.svg", css3:"/tech/css3.svg",
+  javascript:"/tech/javascript.svg", typescript:"/tech/typescript.svg",
+  "react.js":"/tech/react.svg", react:"/tech/react.svg", "next.js":"/tech/nextjs.svg", nextjs:"/tech/nextjs.svg",
+  "tailwind css":"/tech/tailwind.svg", tailwind:"/tech/tailwind.svg", "node.js":"/tech/nodejs.svg", nodejs:"/tech/nodejs.svg",
+  "express.js":"/tech/express.svg", express:"/tech/express.svg", mongodb:"/tech/mongodb.svg",
+  "rest apis":"/tech/rest-api.svg", "authentication & roles":"/tech/auth.svg",
+  "git & github":"/tech/git.svg", github:"/tech/git.svg", "vercel deployment":"/tech/vercel.svg", vercel:"/tech/vercel.svg",
+};
+const techLogo = (skill: Item) => String(skill.logo || TECH_LOGOS[String(skill.name||"").trim().toLowerCase()] || "");
+const TECH_ORDER = ["HTML","CSS","JavaScript","TypeScript","React.js","Next.js","Tailwind CSS","Node.js","Express.js","MongoDB","REST APIs","Authentication & Roles","Git & GitHub","Vercel Deployment"];
 
 /** MH Shanto-style section label: small kicker above a big two-tone title. */
 function Kicker({ children }: { children: React.ReactNode }) {
@@ -139,6 +150,7 @@ export default async function HomePage() {
   const selectedFeatured = byOrder.filter((p) => ["yes", "true", "1"].includes(String(p.featured ?? "").toLowerCase()) || String(p.tier ?? "").toLowerCase() === "featured");
   const featuredList = (selectedFeatured.length ? [...selectedFeatured, ...byOrder.filter((p) => !selectedFeatured.includes(p))] : byOrder).slice(0, 5);
   const skillGroups = Array.from(new Set(skills.map((x) => String(x.category || "Skills"))));
+  const techSkills = [...skills].sort((a,b)=>{const ai=TECH_ORDER.indexOf(String(a.name));const bi=TECH_ORDER.indexOf(String(b.name));return (ai<0?99:ai)-(bi<0?99:bi);});
   const firstName = s.name.split(" ")[0].toUpperCase();
   const steps = process.length ? [...process].sort((a, b) => String(a.step).localeCompare(String(b.step))) : fallbackProcess;
   // Truthful stats only — counts from real dashboard data, no invented metrics.
@@ -339,19 +351,34 @@ router.post("/projects",
       </section>
 
       {/* ===== TECHNICAL EXPERTISE / TECH STACK ===== */}
-      <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
-        <Kicker>Technical Expertise</Kicker>
-        <Title pre="My Tech" gold="Stack" />
-        <Sub>Tools and technologies I use to build modern, scalable applications.</Sub>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {skillGroups.map((group) => (
-            <div key={group} className="card p-6">
-              <div className="flex items-center gap-3"><PremiumIcon icon={LayoutGrid} size={20} /><h3 className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-emerald2">{group}</h3></div>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {skills.filter((x) => x.category === group).map((skill) => <span key={skill.id} className="chip">{String(skill.name)}</span>)}
+      <section id="tech" className="tech-stack-section scroll-mt-28 py-16">
+        <div className="mx-auto max-w-7xl px-4 text-center md:px-8">
+          <Kicker>Technical Expertise</Kicker>
+          <h2 className="section-title mt-3">My Tech <span className="gold-text">Stack</span></h2>
+          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300">Tools and technologies I use to build modern, scalable applications.</p>
+        </div>
+        <div className="tech-marquee mt-10" aria-label="My tech stack">
+          <div className="tech-marquee-track">
+            {[0,1].map((copy) => (
+              <div key={copy} className="tech-marquee-group" aria-hidden={copy===1}>
+                {techSkills.map((skill) => {
+                  const logo = techLogo(skill);
+                  return (
+                    <article key={`${copy}-${skill.id}`} className="tech-logo-card">
+                      <span className="tech-logo-plate">
+                        {logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img loading="lazy" decoding="async" src={logo} alt={`${String(skill.name)} logo`} width={96} height={96} />
+                        ) : <LayoutGrid size={54} aria-hidden="true" />}
+                      </span>
+                      <h3>{String(skill.name)}</h3>
+                      <p>{String(skill.category || "Technology")}</p>
+                    </article>
+                  );
+                })}
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

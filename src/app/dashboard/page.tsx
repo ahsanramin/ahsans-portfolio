@@ -30,7 +30,7 @@ const FIELDS: Record<string, { key: string; label: string; textarea?: boolean }[
     { key: "problem", label: "Case Study: The Problem", textarea: true },
     { key: "outcome", label: "Case Study: The Outcome", textarea: true },
   ],
-  skills: [{ key: "name", label: "Skill Name" }, { key: "category", label: "Capability Group" }, { key: "description", label: "What I can build with it", textarea: true }],
+  skills: [{ key: "name", label: "Skill Name" }, { key: "category", label: "Capability Group" }, { key: "logo", label: "Technology Logo (upload or paste logo URL — homepage My Tech Stack)" }, { key: "description", label: "What I can build with it", textarea: true }],
   services: [
     { key: "title", label: "Title" }, { key: "icon", label: "Icon (emoji)" },
     { key: "description", label: "Description", textarea: true }, { key: "deliverables", label: "Deliverables (comma separated)", textarea: true },
@@ -242,8 +242,8 @@ export default function DashboardPage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {FIELDS[name].map((f) => (
-                <div key={f.key} className={f.textarea || f.key === "image" ? "md:col-span-2" : ""}>
-                  {f.key === "image"
+                <div key={f.key} className={f.textarea || f.key === "image" || f.key === "logo" ? "md:col-span-2" : ""}>
+                  {f.key === "image" || f.key === "logo"
                     ? <ImageUploadField name={f.key} label={f.label} initial={String(formItem[f.key] ?? "")} />
                     : (<>
                         <label className="label">{f.label}</label>
@@ -271,9 +271,9 @@ export default function DashboardPage() {
           {visible.map((item, i) => (
             <div key={item.id} className="card dash-row">
               <span className="dash-row-no">{String(i + 1).padStart(2, "0")}</span>
-              {typeof item.image === "string" && item.image ? (
+              {typeof (item.logo || item.image) === "string" && (item.logo || item.image) ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.image} alt="" className="dash-row-thumb" loading="lazy" />
+                <img src={String(item.logo || item.image)} alt="" className="dash-row-thumb" loading="lazy" />
               ) : (
                 <span className="dash-row-icon"><Icon size={20} /></span>
               )}

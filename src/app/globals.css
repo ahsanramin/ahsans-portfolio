@@ -1000,3 +1000,22 @@ button.dash-stat:disabled{cursor:default}
 .auth-eye{display:inline-flex;color:#fda4af}
 .dark .auth-eye{color:#6ee7b7}
 .auth-check svg{display:block}
+
+/* My Tech Stack logo marquee (screenshot style, CSS transform only) */
+.tech-stack-section{overflow:hidden}
+.tech-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tech-marquee-track{display:flex;width:max-content;animation:tech-marquee 38s linear infinite;will-change:transform}
+.tech-marquee:hover .tech-marquee-track{animation-play-state:paused}
+.tech-marquee-group{display:flex;gap:1.4rem;padding-right:1.4rem}
+.tech-logo-card{width:190px;flex:0 0 auto;text-align:center;padding:1.2rem 1rem 1.1rem;border-radius:1.8rem;background:linear-gradient(155deg,rgba(62,7,24,.96),rgba(35,4,15,.94));border:1px solid rgba(244,63,94,.32);box-shadow:0 24px 50px -28px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .3s ease,border-color .3s ease}
+.tech-logo-card:hover{transform:translateY(-6px);border-color:#f43f5e}
+.dark .tech-logo-card{background:linear-gradient(155deg,rgba(6,46,32,.96),rgba(2,18,10,.94));border-color:rgba(52,211,153,.32)}
+.dark .tech-logo-card:hover{border-color:#34d399}
+.tech-logo-plate{display:flex;align-items:center;justify-content:center;height:150px;border-radius:1.4rem;background:linear-gradient(150deg,#f8f7f5,#d9d7d4);color:#881337;box-shadow:inset 0 1px 0 #fff,0 16px 34px -20px rgba(0,0,0,.65)}
+.tech-logo-plate img{width:96px;height:96px;object-fit:contain}
+.tech-logo-card h3{margin-top:1rem;font-size:1.08rem;font-weight:850;color:#fff}
+.tech-logo-card p{margin-top:.2rem;font-family:var(--font-mono);font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fb7185}
+.dark .tech-logo-card p{color:#34d399}
+@keyframes tech-marquee{to{transform:translateX(-50%)}}
+@media(max-width:640px){.tech-logo-card{width:150px}.tech-logo-plate{height:118px}.tech-logo-plate img{width:76px;height:76px}.tech-marquee-group{gap:1rem;padding-right:1rem}}
+@media(prefers-reduced-motion:reduce){.tech-marquee-track{animation:none}.tech-logo-card{transition:none}.tech-logo-card:hover{transform:none}}
