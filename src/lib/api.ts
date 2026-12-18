@@ -52,7 +52,6 @@ const PROJECT_IMAGES: Record<string, string> = {
   "techwave": "/projects/techwave.jpg",
   "bangladesh-2-0": "/projects/bangladesh-2-0.jpg",
   "teaverse": "/projects/teaverse.jpg",
-  "assignment-07": "/projects/assignment-07.jpg",
   "traveling-point": "/projects/traveling-point.jpg",
   "ai-hub": "/projects/ai-hub.jpg",
   "digitools": "/projects/digitools.jpg",
