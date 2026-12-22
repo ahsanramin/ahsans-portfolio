@@ -225,7 +225,7 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   box-shadow: 0 14px 32px -12px rgba(16,185,129,0.75), inset 0 1px 0 rgba(255,255,255,0.4);
   border: 1px solid rgba(212,175,55,0.5);
 }
-.nav-link { position: relative; padding: 0.5rem 0.95rem; border-radius: 99px; font-weight: 700; transition: all 0.25s ease; }
+.nav-link { position: relative; padding: 0.45rem 0.55rem; border-radius: 99px; font-size: 0.9rem; font-weight: 700; white-space: nowrap; transition: all 0.25s ease; } @media (min-width:1536px){.nav-link{padding:.5rem .8rem;font-size:1rem}}
 .nav-link:hover { color: #047857; background: linear-gradient(95deg, rgba(16,185,129,0.14), rgba(212,175,55,0.16)); }
 .dark .nav-link:hover { color: #6ee7b7; }
 .project-media { position: relative; overflow: hidden; }

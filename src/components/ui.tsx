@@ -26,7 +26,7 @@ export function ThemeToggle() {
   return (
     <button
       aria-label="Toggle dark mode"
-      className="rounded-full border border-emerald-600/30 dark:border-white/20 bg-white/60 dark:bg-white/5 px-3.5 py-1.5 text-sm font-bold shadow-sm transition hover:border-gold hover:shadow-glow"
+      className="shrink-0 whitespace-nowrap rounded-full border border-emerald-600/30 dark:border-white/20 bg-white/60 dark:bg-white/5 px-2.5 py-1.5 text-xs font-bold shadow-sm transition hover:border-gold hover:shadow-glow 2xl:px-3.5 2xl:text-sm"
       onClick={() => {
         const next = !dark; setDark(next);
         document.documentElement.classList.toggle("dark", next);
@@ -50,28 +50,28 @@ export function Navbar({ settings }: { settings: Settings }) {
   const links = [["Home", "/"], ["About", "/#about"], ["Skills", "/#skills"], ["Education", "/#education"], ["Experience", "/#experience"], ["Projects", "/projects"], ["Resume", "/resume"], ["Contact", "/#contact"]];
   return (
     <header className="sticky top-3 z-40 px-3 md:px-6">
-      <nav className="glass nav-shell mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
-        <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold"><LogoImage size={44} /><span>{settings.name.split(" ")[0]}<span className="gold-text">.dev</span></span>
+      <nav className="glass nav-shell mx-auto flex w-full max-w-7xl items-center justify-between gap-2 rounded-full py-2 pl-3 pr-3">
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-base font-extrabold whitespace-nowrap 2xl:text-lg"><LogoImage size={40} /><span>{settings.name.split(" ")[0]}<span className="gold-text">.dev</span></span>
           {settings.availabilityEnabled !== "no" && <span title={settings.availability} className="pulse-dot h-2.5 w-2.5 rounded-full bg-emerald-400" />}</Link>
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-2">
           {links.map(([label, href]) => <NavAnchor key={href} label={label} href={href} />)}
           <ThemeToggle />
           {session?.user ? (
-            <Link href="/dashboard" className="btn-primary !px-5 !py-2">Dashboard</Link>
+            <Link href="/dashboard" className="btn-primary shrink-0 whitespace-nowrap !px-4 !py-2 text-sm">Dashboard</Link>
           ) : (
             <>
-              <Link href="/login" className="btn-ghost !px-5 !py-2">Login</Link>
-              <Link href="/register" className="btn-primary !px-5 !py-2">Register</Link>
+              <Link href="/login" className="btn-ghost shrink-0 whitespace-nowrap !px-3 !py-2 text-sm">Login</Link>
+              <Link href="/register" className="btn-primary shrink-0 whitespace-nowrap !px-3 !py-2 text-sm">Register</Link>
             </>
           )}
         </div>
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button aria-label="Menu" className="rounded-lg border px-3 py-1.5" onClick={() => setOpen(!open)}>☰</button>
         </div>
       </nav>
       {open && (
-        <div className="glass mx-auto mt-2 flex max-w-7xl flex-col gap-2 rounded-3xl p-3 md:hidden">
+        <div className="glass mx-auto mt-2 flex max-w-7xl flex-col gap-2 rounded-3xl p-3 xl:hidden">
           {links.map(([label, href]) => <NavAnchor key={href} label={label} href={href} onClick={() => setOpen(false)} />)}
           {session?.user ? (
             <Link href="/dashboard" onClick={() => setOpen(false)} className="btn-primary text-center !py-2">Dashboard</Link>
