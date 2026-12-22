@@ -47,7 +47,7 @@ function NavAnchor({ label, href, onClick }: { label: string; href: string; onCl
 export function Navbar({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
-  const links = [["Home", "/"], ["About", "/#about"], ["Services", "/#services"], ["Projects", "/projects"], ["Resume", "/resume"], ["Blog", "/blog"], ["Contact", "/#contact"]];
+  const links = [["Home", "/"], ["About", "/#about"], ["Skills", "/#skills"], ["Education", "/#education"], ["Experience", "/#experience"], ["Projects", "/projects"], ["Resume", "/resume"], ["Contact", "/#contact"]];
   return (
     <header className="sticky top-3 z-40 px-3 md:px-6">
       <nav className="glass nav-shell mx-auto flex max-w-7xl items-center justify-between rounded-full py-2.5 pl-3 pr-3 md:pl-4 md:pr-4">
@@ -152,7 +152,7 @@ export function ProjectCard({ project }: { project: Item }) {
         ) : <span className="flex-1" />}
         <div className="flex flex-wrap gap-1.5">{tech.slice(0, 5).map((t) => <span key={t} className="chip">{t}</span>)}</div>
         <div className="flex flex-wrap gap-2 pt-2">
-          <Link href={`/projects/${project.id}`} className="btn-primary !px-4 !py-2 text-sm">Details</Link>
+          <Link href={`/projects/${project.id}`} className="btn-primary !px-4 !py-2 text-sm">View More / Details</Link>
           {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Live Site ↗</a> : null}
           {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Code ↗</a> : null}
         </div>

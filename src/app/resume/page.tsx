@@ -68,7 +68,7 @@ export default async function ResumePage() {
             <p className="mt-3 max-w-xl text-white/85">Full-stack web developer — premium websites, web apps, dashboards and APIs, built end to end and deployed live.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <PrintButton />
+            <a href="/Ahsan-Labib-Ramin-Resume.pdf" download className="btn-primary">Download Resume (PDF)</a><PrintButton />
             <a href="/#contact" className="btn-ghost !border-white/40 text-white">Hire Me →</a>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default async function ResumePage() {
           </div>
         </article>
         <div className="mt-8 flex flex-wrap justify-center gap-3 print:hidden">
-          <PrintButton />
+          <a href="/Ahsan-Labib-Ramin-Resume.pdf" download className="btn-primary">Download Resume (PDF)</a><PrintButton />
           <Link href="/projects" className="btn-ghost">View Projects</Link>
           <a href="/#contact" className="btn-ghost">Contact Me</a>
         </div>

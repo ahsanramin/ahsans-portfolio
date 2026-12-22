@@ -101,7 +101,7 @@ function FeaturedProject({ project, flip, index }: { project: Item; flip: boolea
         {project.outcome ? <p className="text-sm leading-relaxed"><b className="text-emerald2">Outcome:</b> {String(project.outcome)}</p> : null}
         <div className="mt-auto flex flex-wrap gap-1.5 pt-2">{tech.slice(0, 6).map((t) => <span key={t} className="chip">{t}</span>)}</div>
         <div className="flex flex-wrap gap-2">
-          <Link href={`/projects/${project.id}`} className="btn-primary !px-5 !py-2.5 text-sm">Case Study →</Link>
+          <Link href={`/projects/${project.id}`} className="btn-primary !px-5 !py-2.5 text-sm">View More / Details →</Link>
           {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-5 !py-2.5 text-sm">Live Site ↗</a> : null}
           {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-5 !py-2.5 text-sm">GitHub ↗</a> : null}
         </div>
@@ -133,7 +133,7 @@ function CompactProject({ project }: { project: Item }) {
         </ul>
         <div className="flex flex-wrap gap-1.5">{bullets(project.tech).slice(0, 5).map((t) => <span key={t} className="chip">{t}</span>)}</div>
         <div className="flex flex-wrap gap-2 pt-1">
-          <Link href={`/projects/${project.id}`} className="btn-primary !px-4 !py-2 text-sm">Details</Link>
+          <Link href={`/projects/${project.id}`} className="btn-primary !px-4 !py-2 text-sm">View More / Details</Link>
           {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Live ↗</a> : null}
           {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2 text-sm">Code ↗</a> : null}
         </div>
@@ -184,7 +184,7 @@ export default async function HomePage() {
                 Collectorate School website with online admission and an admin dashboard. I am a Class 9 student at Netrokona Collectorate School. Programming Hero Batch 13 — Certificate of Completion with Excellence.
               </p>
               <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-6">
-                <Link href="/resume" className="arafat-cv">Download CV <Download size={17} aria-hidden="true" /></Link>
+                <a href="/Ahsan-Labib-Ramin-Resume.pdf" download className="arafat-cv">Download Resume <Download size={17} aria-hidden="true" /></a><Link href="/resume" className="arafat-cv">View Resume</Link>
                 <div className="flex items-center gap-3">
                   <a className="arafat-social" href={s.github} target="_blank" rel="noreferrer" aria-label="GitHub"><BrandIcon d={brandPaths.github} /></a>
                   <a className="arafat-social" href={s.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><BrandIcon d={brandPaths.linkedin} /></a>
@@ -237,6 +237,10 @@ export default async function HomePage() {
               is built the same way: clear hierarchy, readable design in dark and light, and code structured
               to stay maintainable as it grows.
             </p>
+            <h3 className="mt-6 text-xl font-extrabold">My Programming Journey</h3>
+            <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">I started with HTML, CSS and JavaScript, then completed Programming Hero&apos;s Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence. Step by step I moved from small frontend projects to complete full-stack systems — React and Next.js on the client, Node.js and Express APIs, MongoDB data, authentication, role-based dashboards and live deployment. Building the website for my own school taught me the most: real users, real content and real responsibility.</p>
+            <h3 className="mt-5 text-xl font-extrabold">Work I Enjoy &amp; Beyond Programming</h3>
+            <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">I enjoy turning an idea into a premium, fast and useful product — especially dashboards, booking and admission systems, and interfaces that feel polished on every screen. Outside programming, I love learning new technologies, exploring how good products are designed, helping my school community with technology, and explaining what I learn to other beginners. That curiosity keeps me building, improving and sharing.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-3xl border border-emerald-600/25 bg-emerald-500/10 p-5 dark:border-white/15">
                 <PremiumIcon icon={ShieldCheck} size={26} />
@@ -352,7 +356,7 @@ router.post("/projects",
       </section>
 
       {/* ===== TECHNICAL EXPERTISE / TECH STACK ===== */}
-      <section id="tech" className="tech-stack-section scroll-mt-28 py-16">
+      <section id="skills" className="tech-stack-section scroll-mt-28 py-16">
         <div className="mx-auto max-w-7xl px-4 text-center md:px-8">
           <Kicker>Technical Expertise</Kicker>
           <h2 className="section-title mt-3">My Tech <span className="gold-text">Stack</span></h2>
@@ -481,7 +485,7 @@ export function requireRole(...roles) {
       </section>
 
       {/* ===== ACADEMIC EXCELLENCE ===== */}
-      <section className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl rounded-[2.5rem] px-4 py-14 md:px-8">
+      <section id="education" className="band mx-auto my-6 w-[calc(100%-1.5rem)] max-w-7xl scroll-mt-28 rounded-[2.5rem] px-4 py-14 md:px-8">
         <Kicker>Academic Excellence</Kicker>
         <Title pre="Consistency is" gold="Key" />
         <Sub>Dedication and performance during specialized training at Programming Hero — verified by certificate, not invented scores.</Sub>
@@ -508,7 +512,7 @@ export function requireRole(...roles) {
       </section>
 
       {/* ===== EVOLUTION / JOURNEY ===== */}
-      <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
+      <section id="experience" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-12 md:px-8">
         <Kicker>Evolution</Kicker>
         <Title pre="Journey &" gold="Milestones" />
         <Sub>From first projects to full-stack codebases — a continuous journey of learning and building.</Sub>

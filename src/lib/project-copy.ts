@@ -6,7 +6,7 @@ import type { Item } from "./types";
  * links and image; this only enriches display copy for known projects and
  * supplements feature lists that have fewer than four bullets.
  */
-const COPY: Record<string, { kind: string; description: string; features: string[] }> = {
+const COPY: Record<string, { kind: string; description: string; features: string[]; challenges?: string; future?: string }> = {
   "netrokona-collectorate-school": {
     kind: "Full Stack",
     description:
@@ -57,9 +57,16 @@ export function projectCopy(project: Item) {
   const known = COPY[String(project.id)] || COPY[String(project.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-")];
   const features = [...split(project.features)];
   for (const f of known?.features || []) if (!features.includes(f)) features.push(f);
+  const fullStack = split(project.tech).some((t) => /node|express|mongo/i.test(t));
   return {
-    kind: known?.kind || (split(project.tech).some((t) => /node|express|mongo/i.test(t)) ? "Full Stack" : "Frontend"),
+    kind: known?.kind || (fullStack ? "Full Stack" : "Frontend"),
     description: String(project.longDescription || known?.description || project.description || ""),
     features: features.slice(0, 4),
+    challenges: String(project.challenges || known?.challenges || (fullStack
+      ? "Keeping the client, server, authentication and database in sync while making every dashboard action role-safe, and verifying the exact live flow after each deployment instead of trusting a passing build."
+      : "Making the interface fully responsive and readable in both themes, handling loading, empty and error states, and keeping search and detail navigation fast on a normal mobile connection.")),
+    future: String(project.futurePlans || project.future || known?.future || (fullStack
+      ? "Add richer analytics, email notifications and more automated tests, then keep improving performance and accessibility from real user feedback."
+      : "Add more personalisation, better filtering and accessibility improvements, and expand the content from real user feedback.")),
   };
 }

@@ -40,11 +40,15 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
             <h2 className="case-h"><span>03</span>The Outcome</h2>
             <p className="mt-2 leading-relaxed">{String(project.outcome)}</p>
           </>) : null}
-          <h2 className="case-h"><span>04</span>Tech Stack</h2>
+          <h2 className="case-h"><span>04</span>Challenges Faced</h2>
+          <p className="mt-2 leading-relaxed">{copy.challenges}</p>
+          <h2 className="case-h"><span>05</span>Future Plans &amp; Improvements</h2>
+          <p className="mt-2 leading-relaxed">{copy.future}</p>
+          <h2 className="case-h"><span>06</span>Tech Stack</h2>
           <div className="mt-2 flex flex-wrap gap-2">{tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl ? <a href={String(project.liveUrl)} target="_blank" rel="noreferrer" className="btn-primary">Live Website ↗</a> : null}
-            {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost">View Code on GitHub ↗</a> : null}
+            {project.githubUrl ? <a href={String(project.githubUrl)} target="_blank" rel="noreferrer" className="btn-ghost">GitHub Repository (Client) ↗</a> : null}
             <Link href="/contact" className="btn-ghost">Build Something Like This</Link>
           </div>
         </div>
